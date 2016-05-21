@@ -1,4 +1,5 @@
-The DataTreeGrab module contains of two main classes: the **DataTreeGrab.HTMLtree** class and the **DataTreeGrab.JSONtree** class. They read a given HTML or JSON page into a tree of nodes with properties and both derive from the **DataTreeGrab.DATAtree** class. Similar there are the **DataTreeGrab.HTMLnode**, **DataTreeGrab.JSONnode** and **DataTreeGrab.DATAnode** classes, but the normally will only get called internally. The **DataTreeGrab.NULLnode** class is used to indicate a Null search result.  
+The DataTreeGrab module contains of two main classes: the **DataTreeGrab.HTMLtree** class and the **DataTreeGrab.JSONtree** class. They read a given HTML or JSON page into a tree of nodes with properties and both derive from the **DataTreeGrab.DATAtree** class.  
+Similar there are the **DataTreeGrab.HTMLnode**, **DataTreeGrab.JSONnode** and **DataTreeGrab.DATAnode** classes, but they normally will only get called internally. The **DataTreeGrab.NULLnode** class is used to indicate a Null search result. At present most errors are silently handled internally. An error class is forthcoming.  
 For HTML every tag represents a node with the following properties:
  * tag: the tag-name: always lower-case
  * text: any containing text
