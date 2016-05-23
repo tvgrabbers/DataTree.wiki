@@ -22,16 +22,24 @@ The output used for the two previous settings and containing the parameter given
 True for JSON and False for HTML
  * **.result** = []  
 The result of a search
- * **.month_names** = []
- * **.weekdays** = []
- * **.relative_weekdays** = {}
- * **.datetimestring** = u"%Y-%m-%d %H:%M:%S"
- * **.time_splitter** = u':'
- * **.date_sequence** = ["y","m","d"]
- * **.date_splitter** = u'-'
- * **.utc** = pytz.utc
- * **.timezone** = pytz.utc
- * **.value_filters** = {}
+ * **.month_names** = []  
+ * **.weekdays** = []  
+ * **.relative_weekdays** = {}  
+See the [["relative-weekday"|data_def_language#type]] keyword  
+ * **.datetimestring** = u"%Y-%m-%d %H:%M:%S"  
+See the [["datetimestring"|data_def_language#type]] keyword  
+ * **.time_splitter** = u':'  
+See the [["time"|data_def_language#type]] keyword  
+ * **.date_sequence** = ["y","m","d"]  
+See the [["date"|data_def_language#type]] keyword  
+ * **.date_splitter** = u'-'  
+See the [["date"|data_def_language#type]] keyword  
+ * **.utc** = pytz.utc  
+See the [["timestamp" and "datetimestring"|data_def_language#type]] keyword  
+ * **.timezone** = pytz.utc  
+See the [["datetimestring"|data_def_language#type]] keyword  
+ * **.value_filters** = {}  
+See the [["member-off"|data_def_language#member-off]] keyword  
 
 And some functions:
  * **.find_start_node**([[[data_def|data_def_language#the-data_def-language]]=None])  
