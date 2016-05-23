@@ -23,6 +23,7 @@ True for JSON and False for HTML
  * **.result** = []  
 The result of a search
  * **.month_names** = []  
+A list of the month-names. As the first month is 1, they first item should be a dummy one.  
 See the [["date"|data_def_language#type]] keyword  
  * **.weekdays** = []  
  * **.relative_weekdays** = {}  
