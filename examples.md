@@ -46,7 +46,7 @@ The dataset being queried:
 ```
 As no further data definition is added, the link will contain the default being the key value. Next in the abstracts and seasons list, the dict containing this value under the abstract_key/season_key is selected.
 ##Example 2
-Retrieve the same value both from the current JSON-list item and the next. Do not use this on JSON dicts as Python does randomize the order of items in a dict. See the dataset in the previous example.
+Retrieve the same value both from the current JSON-list item and the next. Do not use this on JSON dicts as Python does randomize the order of items in a dict. See the dataset in the previous example. Here the index value is selected to be stored in the link, going to the next item in the list.
 ```
 [{"key":"unixtime", "type":"timestamp"}],
 [{"select":"index", "link":1},
@@ -77,7 +77,7 @@ With the following dataset:
 </div>
 ```
 ##Example 3
-Linking two tags as a name/value pair
+Linking two tags as a name/value pair. The text content of the label tag is stored in lower-case and with the trailing ":" removed. The name definition seems on the wrong place as you would expect it in the `{"tag":"label"}` node_def. On thinking deeper you will realize that youŕe still in the parent node at that moment.
 ```
 [{"tag":"div", "attrs":{"class":null}},
 	{"tag":"label"},
