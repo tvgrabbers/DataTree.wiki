@@ -1,0 +1,28 @@
+##Example1
+Example of linking to a subdata-list in JSON
+```
+[{"key":"abstract_key", "link":1},
+	{"path":"root"},
+	{"key":"library"},
+	{"path":"all"},
+	{"key":"abstracts"},
+	{"keys":{"abstract_key":{"link":1}}},
+	{"key":"name","default":""}],
+[{"key":"season_key", "link":2},
+	{"path":"root"},
+	{"key":"library"},
+	{"path":"all"},
+	{"key":"seasons"},
+	{"keys":{"season_key":{"link":2}}},
+	{"key":"season_number","default":0, "type":"int"}],
+
+```
+##Example2
+Retrieve the same value both from the current list item and the next. Do not use this on JSON dicts as Python does randomize the order of items in a dict.
+```
+[{"key":"unixtime", "type":"timestamp"}],
+[{"select":"index", "link":1},
+	{"path":"parent"}, 
+	{"index":{"link":1,"calc":["plus",1]}},
+	{"key":"unixtime", "type":"timestamp"}], 
+```
