@@ -1,7 +1,7 @@
 #The syntax
-* **node_def**  
+* **[[node_def|data_def_language#node_def]]**  
 A dict containing parameters defining zero or more nodes.
-* **path_def**  
+* **[[path_def|data_def_language#path_def]]**  
 A list of node_defs to follow to zero or more end points.
 * **[[data_def|data_def_language#the-data_def-language]]**  
 The full data definition consisting of several path_defs and node_defs.
@@ -34,11 +34,11 @@ The result of a search
  * **.value_filters** = {}
 
 And some functions:
- * **.find_start_node**([data_def=None])  
+ * **.find_start_node**([[[data_def|data_def_language#the-data_def-language]]=None])  
 By default the start_node for any search is the root. This function lets you define another start_node. It looks in `data_def` for an "init-path" keyword containing the list of node-definitions to follow. 
- * **.find_data_value**(path_def[, start_node=None, link_values=None])  
+ * **.find_data_value**([[path_def|data_def_language#path_def]][, start_node=None, link_values=None])  
 This function lets you extract a list of zero or more data-values and is used by the next function. `path_def` is a list of node definitions to follow. `start_node` if undefined is either the root or the one set through the above function. If defined it should be one of the DATAnodes in the tree. `link_values` is used to store values during a search as defined by the "link" keyword.
- * **.extract_datalist**([data_def=None])  
+ * **.extract_datalist**([[[data_def|data_def_language#the-data_def-language]]=None])  
 This is the main function. It looks in data_def for first the "key-path" keyword to find the keynodes and next the "values" keyword to find the corresponding values. A list of multiple "key-path", "values" sets can be contained within the "iter" keyword.
 
 ###DataTreeGrab.HTMLtree(data[, autoclose_tags=[], print_tags=False, output=sys.stdout])
@@ -72,9 +72,9 @@ The basic node definition, containing the basic properties and several search fu
  * **.print_tree**()
 
 Functions detailed in the subclasses:
- * **.match_node**([node_def=None, link_values=None])
- * **.find_name**(node_def)
- * **.find_value**([node_def=None])
+ * **.match_node**([[[node_def|data_def_language#node_def]]=None, link_values=None])
+ * **.find_name**([[node_def|data_def_language#node_def]])
+ * **.find_value**([[[node_def|data_def_language#node_def]]=None])
  * **.print_node**([print_all=False])
 
 ###DataTreeGrab.HTMLnode(dtree[, data=None, parent=None])
@@ -82,7 +82,7 @@ Functions detailed in the subclasses:
  * **.text** = u''
  * **.tail** = u''
  * **.attributes** = {}
- * **.match_node**([tag=None, attributes=None, node_def=None, link_values=None])
+ * **.match_node**([tag=None, attributes=None, [[node_def|data_def_language#node_def]]=None, link_values=None])
  * **.get_child**(self, tag = None, attributes = None)
  * **.get_attribute**(name)
  * **.is_attribute**(name[, value=None])
