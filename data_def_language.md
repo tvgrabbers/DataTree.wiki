@@ -21,6 +21,8 @@ This can have the following values:
 
 ###"index":`<value>|dict`
 This can either contain an absolute child_index value or a dict with at least the **"link"** keyword pointing to an earlier saved value. Additional this dict can contain the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
+###"link":`<integer>`
+Store the value of this node under this number to be referenced later. Use [[final node_def|data_def_language#the-final-node_def]] syntax to define the value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
 ###"name":dict
 This is a special keyword. The containing dict follows the syntax for the [[final node_def|data_def_language#the-final-node_def]] and the resulting value is stored. When at the end of the [[path_def|data_def_language#path_def]] the final value is retrieved it will be put in a dict with this stored name as a keyword. This is especially handy where in HTML the name and value are stored in 'independent' tags. See [[Example 3|examples#example-3]]
 ###"--remark--":`<text>`
