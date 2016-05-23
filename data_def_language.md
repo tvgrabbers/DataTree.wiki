@@ -1,10 +1,22 @@
 #The data_def language
-`data_def` is a dict named "data" which can contain the following keywords. Unknown keywords will be ignored:
- * "init-path" containing a [[path_def|data_def_language#path_def]] to the `start_node`
- * "iter" containing a list of dicts with a "key-path" and a "values" keyword. Can be omitted if only a single set is needed.
- * "key-path" containing a [[path_def|data_def_language#path_def]] to a set of keynodes
- * "values" containing a list of [[path_def|data_def_language#path_def]]s to the data values to be linked to every keynode. They are numberd from 1 up, with the keynode itself being number 0.
- * [["--remark--"|data_def_language#--remark--text]]
+`data_def` is a dict containing a **"data"** keyword which can contain the following keywords. Unknown keywords will be ignored:
+   * **"init-path"** containing a [[path_def|data_def_language#path_def]] to the `start_node`
+   * **"iter"** containing a list of dicts with each a **"key-path"** and a **"values"** keyword. Can be omitted if only a single set is needed.
+   * **"key-path"** containing a [[path_def|data_def_language#path_def]] to a set of keynodes
+   * **"values"** containing a list of [[path_def|data_def_language#path_def]]s to the data values to be linked to every keynode. They are numberd from 1 up, with the keynode itself being number 0.
+   * [["--remark--"|data_def_language#--remark--text]]  
+
+Next to the "data" keyword it can contain the following property values:
+ * **"month-names"**
+ * **"weekdays"**
+ * **"relative-weekdays"**
+ * **"datetimestring"**
+ * **"time-splitter"**
+ * **"date-sequence"**
+ * **"date-splitter"**
+ * **"timezone"**
+ * **"value-filters"**
+
 
 ##path_def
 A `path_def` is a list of [[node_def|data_def_language#node_def]]s. When walking through this list every [[node_def|data_def_language#node_def]] is evaluated to a list of zero or more nodes relative to the current node. On every node in this list the next [[node_def|data_def_language#node_def]] is applied, until either no node is found or the last [[node_def|data_def_language#node_def]] is reached. In the end this results in a list of zero or more nodes. In special situations this can be the [[NULLnode()|Syntax#datatreegrabnullnode]]. If relevant the final [[node_def|data_def_language#node_def]] can contain data_manipulation functions and a pointer to the kind of data to be fetched. If missing this will be for HTML the `text` property and for JSON the `value` property. This [[final node_def|data_def_language#the-final-node_def]] can be either a separate one without node selection parameters or can be contained in the last [[node_def|data_def_language#node_def]].
@@ -50,7 +62,7 @@ or the data definition in the last node_def. This can either be joined with the 
 ###Selection statements
 First there is the selection of what data is returned. Only one selection can be made. If omitted this defaults to `"select":"text"` for HTML and `"select":"value"` for JSON. This both if no selection statement is given or an invalid value is given to "select". The first in the order listed below will be used and any later one ignored. The resulting value can be string, numeric, boolean or None/null. 
 ####"value":`<text>`
-Return the contained value, but only if the node was found.
+Return this text, but only if the node was found.
 ####"attr":`<name>`
 Return the content of the named attribute.
 ####"select":`<keyword>`
