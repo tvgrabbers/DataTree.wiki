@@ -117,7 +117,7 @@ Where `ts` is either defined within the `node_def` through the **"time-splitter"
 Apply:  
 `value = datetime.timedelta(seconds = int(value))`  
  * **"date"**  
-Similar to the time function, but using **"date-splitter"/self.date_splitter** to split the value and **"date-sequence"/self.date_sequence** to define the order and returning a datetime.date object. A missing day/month/year value is replaced with the current one.  
+Similar to the time function, but using **"date-splitter"/self.date_splitter** to split the value and **"date-sequence"/self.date_sequence** to define the order and returning a datetime.date object. Conversion from month-names to month numbers can be defined in the **self.month_names** property, adding the month-names as keyword with the number as value. Multiple names can be defined for any of the 12 months. A missing day/month/year value is replaced with the current one.  
  * **"datestamp"**  
 Apply:  
 `value = datetime.date.fromtimestamp(float(value))`
