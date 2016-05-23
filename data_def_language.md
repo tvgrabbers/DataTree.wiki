@@ -17,12 +17,15 @@ A `node_def` is a dict defining zero or more nodes relative to the current node.
 This can have the following values:
  * "all", selecting all child-nodes
  * "parent", selecting the parent-node
- * "root", jumping to the root-node. This can be relevant where in JSON a main-list contains pointers to other data-lists.
+ * "root", jumping to the root-node. This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
 
 ###"index":`<value>|dict`
-This can either contain an absolute child_index value or a dict with at least the **"link"** keyword pointing to an earlier saved value. Additional this dict can contain the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.  See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
+This can either contain an absolute child_index value or a dict with at least the **"link"** keyword pointing to an earlier saved value. Additional this dict can contain the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
+###"name":dict
+This is a special keyword. The containing dict follows the syntax for the [[final node_def|data_def_language#the-final-node_def]] and the resulting value is stored. When at the end of the [[path_def|data_def_language#path_def]] the final value is retrieved it will be put in a dict with this stored name as a keyword. This is especially handy where in HTML the name and value are stored in 'independent' tags. See [[Example 3|examples#example-3]]
 ###"--remark--":`<text>`
 While any unknown keyword will be ignored and could be used to add clarification remarks, use this one to avoid it clashing with future keywords. In general any keyword in form of `"--*****--"` will suffice.  
+
 **HTML:**
 ###"tag":`<name>`
 Select the tag(s) with this name. tag-names are always lower-case.
@@ -31,9 +34,11 @@ A dict of attribute names and contents. Use None/Null to not select on the conte
 ###"text":`<text>`
 Select on tags containing this text. Case-sensitive
 ###"tail":`<text>`
-Select on tags containing this tailing text. Case-sensitive
+Select on tags containing this tailing text. Case-sensitive  
+
 **JSON:**
-###"key":
+###"key":`<value>`
+Select the child with this key value. Be aware that here JSON-dict and JSON-lists are treated the same, list-value having the list index as a key. The only difference being that a dict has an alpha-numerical key and a list an integer key.
 
 ###"keys":
 
