@@ -33,3 +33,12 @@ And similar on HTML code
 	{"tag":"div", "attrs":{"class":"program"}, "index":{"link":1,"calc":["plus",1]}},
 	{"tag":"div", "attrs":{"class":"time"}, "type":"time"}],
 ```
+##Example 3
+Linking two tags as a name/value pair
+```
+[{"tag":"div", "attrs":{"class":null}},
+	{"tag":"label"},
+	{"path":"parent", "name":{"select":"text", "rstrip":":", "lower":""}},
+	{"tag":"span", "select":"text"}]
+
+```
