@@ -19,7 +19,7 @@ This can have the following values:
  * "root", jumping to the root-node. This can be relevant where in JSON a main-list contains pointers to other data-lists.
 
 ###"index":
-This can either contain an absolute child_index value or a dict with at least the **"link"** keyword pointing to an earlier saved value. Additional this dict can contain the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.  See [[Example 1|examples#example1]] and [[Example 2|examples#example2]]
+This can either contain an absolute child_index value or a dict with at least the **"link"** keyword pointing to an earlier saved value. Additional this dict can contain the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.  See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
 **HTML:**
 ###"tag":
 ###"attrs":
