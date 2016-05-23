@@ -111,7 +111,7 @@ On the following dataset:
 </div>
 ```
 ##Example 4
-An example of using the "member-off" keyword. Any resulting value of this selection not in the **self.value_filters["channelid"]** list will result in this keyword being dumped.
+An example of using the "member-off" keyword. Any resulting value of this selection not in the **self.value_filters["channelid"]** list will result in the containing keynode being dumped.
 ```
 "values":[
 	[{"path":"parent"},
