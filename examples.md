@@ -77,7 +77,7 @@ With the following dataset:
 </div>
 ```
 ##Example 3
-Linking two tags as a name/value pair. The text content of the label tag is stored in lower-case and with the trailing ":" removed. The name definition seems on the wrong place as you would expect it in the `{"tag":"label"}` node_def. On thinking deeper you will realize that youŕe still in the parent node at that moment.
+Linking two tags as a name/value pair. The text content of the label tag is stored in lower-case and with the trailing ":" removed. The name definition seems on the wrong place as you would expect it in the `{"tag":"label"}` node_def. On thinking deeper you will realize that you're still in the parent node at that moment.
 ```
 [{"tag":"div", "attrs":{"class":null}},
 	{"tag":"label"},
