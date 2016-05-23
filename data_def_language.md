@@ -140,7 +140,7 @@ A simpler variant to the **"ascii-replace"** function:
    * remove `!(),`
    * remove any accents by replacing for instance á with a
    * replace `@` with `a`
-   * apply `value = value.encode('ascii','replace')` replacing any non-ascii character wit a `?`
+   * apply `value = value.encode('ascii','replace')` replacing any non-ascii character with a `?`
 
 ####"member-off":
 
