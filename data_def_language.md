@@ -32,7 +32,7 @@ While any unknown keyword will be ignored and could be used to add clarification
 ###"tag":`<name>`
 Select the tag(s) with this name. tag-names are always lower-case.
 ###"attrs":dict
-A dict of attribute names and contents. Use None/Null to not select on the content of the attribute. Attribute-names are always lower-case.
+A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case.
 ###"text":`<text>`
 Select on tags containing this text. Case-sensitive
 ###"tail":`<text>`
@@ -42,6 +42,7 @@ Select on tags containing this tailing text. Case-sensitive
 ###"key":`<value>`
 Select the child with this key value. Be aware that here JSON-dict and JSON-lists are treated the same, list-value having the list index as a key. The only difference being that a dict has an alpha-numerical key and a list an integer key.
 
-###"keys":
+###"keys":dict
+Select the child(s) containing these key/value pairs
 
 ##The final node_def
