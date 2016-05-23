@@ -41,8 +41,9 @@ Select on tags containing this tailing text. Case-sensitive
 **JSON:**
 ###"key":`<value>`
 Select the child with this key value. Be aware that here JSON-dict and JSON-lists are treated the same, list-value having the list index as a key. The only difference being that a dict has an alpha-numerical key and a list an integer key.
-
+###"keys":list
+If you want to select multiple children on key value. Use this.
 ###"keys":dict
-Select the child(s) containing these key/value pairs
+Select the child(s) containing these key/value pairs in the dict. Be aware of the difference with the previous two. These are the keys contained in the child dict/list, while the previous two look in the nodes own key-list.
 
 ##The final node_def
