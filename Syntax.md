@@ -11,7 +11,7 @@ The node to start any search. By default the root-node.
 ##The classes
 
 ###DataTreeGrab.DATAtree([output=sys.stdout])
-This is the class [[HTMLtree|Syntax#DataTreeGrab.HTMLtree(data[,_autoclose_tags=[],_print_tags=False,_output=sys.stdout])]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
+This is the class [[HTMLtree|Syntax#DataTreeGrab.HTMLtree(data[,_autoclose_tags=[],_print_tags=False,_output=sys.stdout])]] and [[JSONtree|Syntax#DataTreeGrab.JSONtree(data[,_output=sys.stdout])]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
  * **.print_searchtree** = False  
 Debug setting. If set to True the result of every step through the tree is send to .fle
  * **.show_result** = False  
@@ -41,7 +41,7 @@ This function lets you extract a list of zero or more data-values and is used by
  * **.extract_datalist**([data_def=None])  
 This is the main function. It looks in data_def for first the "key-path" keyword to find the keynodes and next the "values" keyword to find the corresponding values. A list of multiple "key-path", "values" sets can be contained within the "iter" keyword.
 
-###DataTreeGrab.HTMLtree (data[, autoclose_tags=[], print_tags=False, output=sys.stdout])
+###DataTreeGrab.HTMLtree(data[, autoclose_tags=[], print_tags=False, output=sys.stdout])
 This is the wrapper around `DATAtree` to read in the HTMLpage and to deal with the specific HTML properties. It contains the following additional properties:
  * **.print_tags** = print_tags  
 Debug setting. If set to True the result of parsing through the HTML page is send to .fle
