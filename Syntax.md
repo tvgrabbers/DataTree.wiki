@@ -1,0 +1,98 @@
+#The syntax
+* **node_def**  
+A dict containing parameters defining zero or more nodes.
+* **path_def**  
+A list of node_defs to follow to zero or more end points.
+* **data_def**  
+The full data definition consisting of several path_defs and node_defs.
+* **start_node**
+The node to start any search. By default the root-node.
+
+##The classes
+
+###DataTreeGrab.DATAtree([output=sys.stdout])
+This is the class HTMLtree and JSONtree are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
+ * **.print_searchtree** = False  
+Debug setting. If set to True the result of every step through the tree is send to .fle
+ * **.show_result** = False  
+Debug setting. If set to True the end result is send to .fle
+ * **.fle** = output  
+The output used for the two previous settings and containing the parameter given on creation. This should be a pointer to a file object opened earlier.
+ * **.extract_from_parent** = False  
+True for JSON and False for HTML
+ * **.result** = []  
+The result of a search
+ * **.month_names** = []
+ * **.weekdays** = []
+ * **.relative_weekdays** = {}
+ * **.datetimestring** = u"%Y-%m-%d %H:%M:%S"
+ * **.time_splitter** = u':'
+ * **.date_sequence** = ["y","m","d"]
+ * **.date_splitter** = u'-'
+ * **.utc** = pytz.utc
+ * **.timezone** = pytz.utc
+ * **.value_filters** = {}
+
+And some functions:
+ * **.find_start_node**([data_def=None])  
+By default the start_node for any search is the root. This function lets you define another start_node. It looks in `data_def` for an "init-path" keyword containing the list of node-definitions to follow. 
+ * **.find_data_value**(path_def[, start_node=None, link_values=None])  
+This function lets you extract a list of zero or more data-values and is used by the next function. `path_def` is a list of node definitions to follow. `start_node` if undefined is either the root or the one set through the above function. If defined it should be one of the DATAnodes in the tree. `link_values` is used to store values during a search as defined by the "link" keyword.
+ * **.extract_datalist**([data_def=None])  
+This is the main function. It looks in data_def for first the "key-path" keyword to find the keynodes and next the "values" keyword to find the corresponding values. A list of multiple "key-path", "values" sets can be contained within the "iter" keyword.
+
+###DataTreeGrab.HTMLtree(data[, autoclose_tags=[], print_tags=False, output=sys.stdout])
+This is the wrapper around `DATAtree` to read in the HTMLpage and to deal with the specific HTML properties. It contains the following additional properties:
+ * **.print_tags** = print_tags  
+Debug setting. If set to True the result of parsing through the HTML page is send to .fle
+ * **.autoclose_tags** = autoclose_tags  
+The page is checked for an unbalance between opening and closing tags. Those will be added to this list. On calling you can already add tags you know having this problem 
+ * **.root** = HTMLnode(self, 'root')  
+The root node from where to build the tree
+ * **.start_node** = self.root  
+The node to start any search
+
+###DataTreeGrab.JSONtree(data[, output=sys.stdout])
+This is the wrapper around `DATAtree` to read in the JSONpage and to deal with the specific JSON properties. At present it only accepts, trough the jsonparser, converted data.  It contains the following additional properties:
+ * **.root** = JSONnode(self, data, key='ROOT')  
+The root node from where to build the tree.
+ * **.start_node** = self.root  
+The node to start any search
+
+###DataTreeGrab.DATAnode(dtree[, parent=None])
+The basic node definition, containing the basic properties and several search function. In part these are empty functions defined in the subClasses.
+ * **.dtree** = dtree
+ * **.parent** = parent
+ * **.children** = []
+ * **.value** = None
+ * **.child_index** = 0
+ * **.level** = 0
+ * **.is_root** = bool(self.parent==None)
+ * **.get_children**([data_def=None, link_values=None])
+ * **.print_tree**()
+
+Functions detailed in the subclasses:
+ * **.match_node**([node_def=None, link_values=None])
+ * **.find_name**(node_def)
+ * **.find_value**([node_def=None])
+ * **.print_node**([print_all=False])
+
+###DataTreeGrab.HTMLnode(dtree[, data=None, parent=None])
+ * **.tag** = u''
+ * **.text** = u''
+ * **.tail** = u''
+ * **.attributes** = {}
+ * **.match_node**([tag=None, attributes=None, node_def=None, link_values=None])
+ * **.get_child**(self, tag = None, attributes = None)
+ * **.get_attribute**(name)
+ * **.is_attribute**(name[, value=None])
+
+###DataTreeGrab.JSONnode(dtree[, data=None, parent=None, key=None])
+ * **.type** = "value"
+ * **.key** = key
+ * **.keys** = []
+ * **.key_index** = {}
+ * **.value** = None
+ * **.get_child**(key)
+
+###DataTreeGrab.NULLnode()
