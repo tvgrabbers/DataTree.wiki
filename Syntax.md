@@ -19,7 +19,7 @@ Debug setting. If set to True the end result is send to .fle
  * **.fle** = output  
 The output used for the two previous settings and containing the parameter given on creation. This should be a pointer to a file object opened earlier.
  * **.extract_from_parent** = False  
-True for JSON and False for HTML
+True for JSON and False for HTML. This is to equalize the behaviour of the two tree-types and has to do with JSON data being only present at the end-point, without any children, while in HTML data can be present everywhere. Only potentially relevant on creating your own tree definition.
  * **.result** = []  
 The result of a search
  * **.month_names** = []  
