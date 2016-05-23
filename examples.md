@@ -1,4 +1,4 @@
-##Example1
+##Example 1
 Example of linking to a subdata-list in JSON
 ```
 [{"key":"abstract_key", "link":1},
@@ -17,7 +17,7 @@ Example of linking to a subdata-list in JSON
 	{"key":"season_number","default":0, "type":"int"}],
 
 ```
-##Example2
+##Example 2
 Retrieve the same value both from the current list item and the next. Do not use this on JSON dicts as Python does randomize the order of items in a dict.
 ```
 [{"key":"unixtime", "type":"timestamp"}],
