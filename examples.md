@@ -110,3 +110,11 @@ On the following dataset:
     </div>
 </div>
 ```
+##Example 4
+An example of using the "member-off" keyword. Any resulting value of this selection not in the self.value_filters["channelid"] list will result in this keyword being dumped.
+```
+"values":[
+	[{"path":"parent"},
+		{"path":"parent"},
+		{"path":"parent","attr":"class","split":[["\\s",0]],"member-off":"channelid"}],
+```
