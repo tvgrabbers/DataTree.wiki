@@ -26,3 +26,10 @@ Retrieve the same value both from the current list item and the next. Do not use
 	{"index":{"link":1,"calc":["plus",1]}},
 	{"key":"unixtime", "type":"timestamp"}], 
 ```
+And similar on HTML code
+```
+[{"path":"parent","select":"index", "link":1}, 
+	{"path":"parent"}, 
+	{"tag":"div", "attrs":{"class":"program"}, "index":{"link":1,"calc":["plus",1]}},
+	{"tag":"div", "attrs":{"class":"time"}, "type":"time"}],
+```
