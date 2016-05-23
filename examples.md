@@ -111,7 +111,7 @@ On the following dataset:
 </div>
 ```
 ##Example 4
-An example of using the "member-off" keyword. Any resulting value of this selection not in the **self.value_filters["channelid"]** list will result in the containing keynode being dumped.
+An example of using the "member-off" keyword. Any resulting value of this selection not in the **self.value_filters["channelid"]** list will result in the containing keynode being dumped. As this value is retrieved from a node way up the tree, covering multiple desired keynodes, it can not be used as a keynode. You can of cause filter the resulting data afterwards, but by doing this early, you reduce the amount of data retrieved and probably reduce on needed memory and time. 
 ```
 "values":[
 	[{"path":"parent"},
