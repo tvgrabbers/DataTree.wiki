@@ -23,6 +23,7 @@ True for JSON and False for HTML
  * **.result** = []  
 The result of a search
  * **.month_names** = []  
+See the [["date"|data_def_language#type]] keyword  
  * **.weekdays** = []  
  * **.relative_weekdays** = {}  
 See the [["relative-weekday"|data_def_language#type]] keyword  
