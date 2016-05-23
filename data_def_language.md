@@ -142,5 +142,7 @@ A simpler variant to the **"ascii-replace"** function:
    * replace `@` with `a`
    * apply `value = value.encode('ascii','replace')` replacing any non-ascii character with a `?`
 
-####"member-off":
+####"member-off":`<value_filters key-value>`
+[[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]] contains a property **self.value_filters**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing keynode is flagged invalid and dumped. Further value searching around this keynode is stoped. See [[Example 4|examples#example-4]].  
+This can be relevant if this node can not be used to select the keynodes, because it is to high up in the tree.
 
