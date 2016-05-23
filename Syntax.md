@@ -72,11 +72,15 @@ The basic node definition, containing the basic properties and several search fu
 The first [[node_def|data_def_language#node_def]] in the [[path_def|data_def_language#path_def]] is used and then subtracted on further calls. This is the main function used by the tree-functions.
  * **.print_tree**()
 
-Functions detailed in the subclasses:
- * **.match_node**([[[node_def|data_def_language#node_def]]=None, link_values=None])
- * **.find_name**([[node_def|data_def_language#node_def]])
- * **.find_value**([[[node_def|data_def_language#node_def]]=None])
- * **.print_node**([print_all=False])
+Functions detailed in the subclasses and used by `get_children`:
+ * **.match_node**([[[node_def|data_def_language#node_def]]=None, link_values=None])  
+Check if the node matches the node_def returning True or False
+ * **.find_name**([[node_def|data_def_language#node_def]])  
+Check and retrieve a value for the [["name"|data_def_language#namedict]] keyword
+ * **.find_value**([[[node_def|data_def_language#node_def]]=None])  
+Retrieve the value for the [[final node_def|data_def_language#the-final-node_def]]
+ * **.print_node**([print_all=False])  
+Used by the debug functionality
 
 ###DataTreeGrab.HTMLnode(dtree[, data=None, parent=None])
  * **.tag** = u''
