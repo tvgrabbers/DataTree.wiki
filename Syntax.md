@@ -3,7 +3,7 @@
 A dict containing parameters defining zero or more nodes.
 * **path_def**  
 A list of node_defs to follow to zero or more end points.
-* **data_def**  
+* **[[data_def|data_def_language#the-data_def-language]]**  
 The full data definition consisting of several path_defs and node_defs.
 * **start_node**
 The node to start any search. By default the root-node.
@@ -11,7 +11,7 @@ The node to start any search. By default the root-node.
 ##The classes
 
 ###DataTreeGrab.DATAtree([output=sys.stdout])
-This is the class [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] and [[JSONtree|Syntax#DataTreeGrab.JSONtree(data[,_output=sys.stdout])]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
+This is the class [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] and [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
  * **.print_searchtree** = False  
 Debug setting. If set to True the result of every step through the tree is send to .fle
  * **.show_result** = False  
