@@ -15,10 +15,38 @@ Example of linking to a subdata-list in JSON
 	{"key":"seasons"},
 	{"keys":{"season_key":{"link":2}}},
 	{"key":"season_number","default":0, "type":"int"}],
+```
+The dataset being queried:
+```
+{
+    "schedule": [
+        {"abstract_key":"132237",
+            "season_key":"351987",
+            "episode_key":"352024",
+            "station":"RTL4",
+            "rerun":false,
+            "unixtime":1454800860},
+...
+    ],
+    "library": [{
+        "abstracts": [
+            {"abstract_key":"132237",
+                "name":"RTL Nieuws"},
+...
+        ],
+        "seasons": [
+            {"season_key":"351987",
+                "season_number":"84",
+                "name":"Seizoen 84"},
+...
+        ]
+    }]
+}
 
 ```
+As no further data definition is added, the link will contain the default being the key value. Next in the abstracts and seasons list, the dict containing this value under the abstract_key/season_key is selected.
 ##Example 2
-Retrieve the same value both from the current JSON-list item and the next. Do not use this on JSON dicts as Python does randomize the order of items in a dict.
+Retrieve the same value both from the current JSON-list item and the next. Do not use this on JSON dicts as Python does randomize the order of items in a dict. See the dataset in the previous example.
 ```
 [{"key":"unixtime", "type":"timestamp"}],
 [{"select":"index", "link":1},
@@ -33,6 +61,21 @@ And similar on HTML code
 	{"tag":"div", "attrs":{"class":"program"}, "index":{"link":1,"calc":["plus",1]}},
 	{"tag":"div", "attrs":{"class":"time"}, "type":"time"}],
 ```
+With the following dataset:
+```
+<div class="program">
+	<div class="time">09:00</div>
+	<div class="title">
+		<a href="http://www.nieuwsblad.be/tv-gids/een/gisteren/zomerbeelden">Zomerbeelden</a>
+	</div>
+</div>
+<div class="program">
+	<div class="time">10:00</div>
+	<div class="title">
+		<a href="http://www.nieuwsblad.be/tv-gids/een/gisteren/radio-2-op-een">Radio 2 op &#233;&#233;n</a>
+	</div>
+</div>
+```
 ##Example 3
 Linking two tags as a name/value pair
 ```
@@ -40,5 +83,30 @@ Linking two tags as a name/value pair
 	{"tag":"label"},
 	{"path":"parent", "name":{"select":"text", "rstrip":":", "lower":""}},
 	{"tag":"span", "select":"text"}]
-
+```
+On the following dataset:
+```
+    <div class='details'>
+        <div class='program-details-title'>
+            <label>Programmanaam:</label>
+            <span> Vranckx</span>
+        </div>
+        <div class='program-details-time'>
+            <label>Datum en tijd:</label>
+            <span> 29-11-2015, 19u30 - 20u00</span>
+        </div>
+        <div class='program-details-genre'>
+            <label>Genre:</label>
+            <span> reportage</span>
+        </div>
+        <div class='program-details-genre'>
+            <label>Zender:</label>
+            <span> Canvas</span>
+        </div>
+        <div class='program-details-presentation'>
+            <label>Presentatie:</label>
+            <span> Rudi Vranckx</span>
+        </div>
+    </div>
+</div>
 ```
