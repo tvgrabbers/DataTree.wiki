@@ -70,7 +70,8 @@ The basic node definition, containing the basic properties and several search fu
  * **.is_root** = bool(self.parent==None)
  * **.get_children**([[[path_def|data_def_language#path_def]]=None, link_values=None])  
 The first [[node_def|data_def_language#node_def]] in the [[path_def|data_def_language#path_def]] is used and then subtracted on further calls. This is the main function used by the tree-functions.
- * **.print_tree**()
+ * **.print_tree**()  
+Used by the print_searchtree property
 
 Functions detailed in the subclasses and used by `get_children`:
  * **.match_node**([[[node_def|data_def_language#node_def]]=None, link_values=None])  
@@ -80,7 +81,7 @@ Check and retrieve a value for the [["name"|data_def_language#namedict]] keyword
  * **.find_value**([[[node_def|data_def_language#node_def]]=None])  
 Retrieve the value for the [[final node_def|data_def_language#the-final-node_def]]
  * **.print_node**([print_all=False])  
-Used by the debug functionality
+Used by the print_tree function and the show_result property
 
 ###DataTreeGrab.HTMLnode(dtree[, data=None, parent=None])
  * **.tag** = u''
