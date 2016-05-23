@@ -4,7 +4,16 @@ A dict containing parameters defining zero or more nodes.
 * **[[path_def|data_def_language#path_def]]**  
 A list of node_defs to follow to zero or more end points.
 * **[[data_def|data_def_language#the-data_def-language]]**  
-The full data definition consisting of several path_defs and node_defs.
+The full data definition consisting of several path_defs and node_defs under the **"data"** keyword. Next it also can contain keywords to fill the properties in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]]. These are:
+   * **"month-names"**
+   * **"weekdays"**
+   * **"relative-weekdays"**
+   * **"datetimestring"**
+   * **"time-splitter"**
+   * **"date-sequence"**
+   * **"date-splitter"**
+   * **"timezone"**
+   * **"value-filters"**
 * **start_node**
 The node to start any search. By default the root-node.
 
@@ -23,10 +32,13 @@ True for JSON and False for HTML. This is to equalize the behaviour of the two t
  * **.result** = []  
 The result of a search
  * **.month_names** = []  
-A list of the month-names. As the first month is 1, they first item should be a dummy one.  
+A list of the month-names. This can be either short or long names, just what this page uses. As the first month is 1, they first item should be a dummy one.  
 See the [["date"|data_def_language#type]] keyword  
  * **.weekdays** = []  
+A list of weekday starting with Monday. This can be either short or long names, just what this page uses.  
  * **.relative_weekdays** = {}  
+A dict with daynames like "today", "yesterday" as key and their relative position to today as value.  
+eg. `{"yesterday":-1,"today":0,:"tomorrow":1}`. This dict will be updated with the weekdays above and their relative position for today up to a week in the future.  
 See the [["relative-weekday"|data_def_language#type]] keyword  
  * **.datetimestring** = u"%Y-%m-%d %H:%M:%S"  
 See the [["datetimestring"|data_def_language#type]] keyword  
@@ -39,17 +51,20 @@ See the [["date"|data_def_language#type]] keyword
  * **.utc** = pytz.utc  
 See the [["timestamp" and "datetimestring"|data_def_language#type]] keyword  
  * **.timezone** = pytz.utc  
+Any datetime will be stored in the result as an utc timezone value. However the time extracted from the page can be given in another timezone. That timezone should be stored in this property.  
 See the [["datetimestring"|data_def_language#type]] keyword  
  * **.value_filters** = {}  
 See the [["member-off"|data_def_language#member-off]] keyword  
 
 And some functions:
+ * **.check_data_def**([[data_def|data_def_language#the-data_def-language]])  
+Store a data_def and extract any values to fill the above properties.  
  * **.find_start_node**([[[data_def|data_def_language#the-data_def-language]]=None])  
-By default the start_node for any search is the root. This function lets you define another start_node. It looks in `data_def` for an "init-path" keyword containing the list of node-definitions to follow. 
+By default the start_node for any search is the root. This function lets you define another start_node. It looks in `data_def` for an "init-path" keyword containing a [[path_def|data_def_language#path_def]] leading to the new start_node. If [[data_def|data_def_language#the-data_def-language]] is omitted an earlier stored data_def is used.  
  * **.find_data_value**([[path_def|data_def_language#path_def]][, start_node=None, link_values=None])  
-This function lets you extract a list of zero or more data-values and is used by the next function. `path_def` is a list of node definitions to follow. `start_node` if undefined is either the root or the one set through the above function. If defined it should be one of the DATAnodes in the tree. `link_values` is used to store values during a search as defined by the "link" keyword.
+This function lets you extract a list of zero or more data-values and is used by the next function. [[path_def|data_def_language#path_def]] is a list of [[node_def|data_def_language#node_def]]s to follow. `start_node` if undefined is either the root or the one set through the above function. If defined it should be one of the DATAnodes in the tree. `link_values` is used to store values during a search as defined by the "link" keyword.
  * **.extract_datalist**([[[data_def|data_def_language#the-data_def-language]]=None])  
-This is the main function. It looks in data_def for first the "key-path" keyword to find the keynodes and next the "values" keyword to find the corresponding values. A list of multiple "key-path", "values" sets can be contained within the "iter" keyword.
+This is the main function. It looks in data_def for first the "key-path" keyword to find the keynodes and next the "values" keyword to find the corresponding values. A list of multiple "key-path", "values" sets can be contained within the "iter" keyword. If [[data_def|data_def_language#the-data_def-language]] is omitted an earlier stored data_def is used
 
 ###DataTreeGrab.HTMLtree(data[, autoclose_tags=[], print_tags=False, output=sys.stdout])
 This is the wrapper around `DATAtree` to read in the HTMLpage and to deal with the specific HTML properties. It contains the following additional properties:
