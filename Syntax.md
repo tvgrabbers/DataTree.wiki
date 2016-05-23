@@ -11,7 +11,7 @@ The node to start any search. By default the root-node.
 ##The classes
 
 ###DataTreeGrab.DATAtree([output=sys.stdout])
-This is the class [[HTMLtree|Syntax#DataTreeGrab.HTMLtreedata-autoclose_tags-print_tagsFalse-outputsys.stdout]] and [[JSONtree|Syntax#DataTreeGrab.JSONtree(data[,_output=sys.stdout])]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
+This is the class [[HTMLtree|Syntax#datatreegrab.htmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] and [[JSONtree|Syntax#DataTreeGrab.JSONtree(data[,_output=sys.stdout])]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
  * **.print_searchtree** = False  
 Debug setting. If set to True the result of every step through the tree is send to .fle
  * **.show_result** = False  
