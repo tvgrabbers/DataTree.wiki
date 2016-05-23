@@ -18,15 +18,22 @@ This can have the following values:
  * "parent", selecting the parent-node
  * "root", jumping to the root-node. This can be relevant where in JSON a main-list contains pointers to other data-lists.
 
-###"index":
+###"index":<value>|dict
 This can either contain an absolute child_index value or a dict with at least the **"link"** keyword pointing to an earlier saved value. Additional this dict can contain the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.  See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
+###"--remark--":<text>
+While any unknown keyword will be ignored and could be used to add clarification remarks, use this one to avoid it clashing with future keywords. In general any keyword in form of "--*****--" will suffice.
 **HTML:**
-###"tag":
-###"attrs":
-###"text":
-###"tail":
+###"tag":<name>
+Select the tag(s) with this name. tag-names are always lower-case.
+###"attrs":dict
+A dict of attribute names and contents. Use None/Null to not select on the content of the attribute. Attribute-names are always lower-case.
+###"text":<text>
+Select on tags containing this text. Case-sensitive
+###"tail":<text>
+Select on tags containing this tailing text. Case-sensitive
 **JSON:**
 ###"key":
+
 ###"keys":
 
 ##The final node_def
