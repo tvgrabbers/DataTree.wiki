@@ -11,39 +11,136 @@ A `path_def` is a list of [[node_def|data_def_language#node_def]]s. When walking
 
 ##node_def
 A `node_def` is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some general, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] or [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout]]:  
-
-**Generic:**
-###"path":
+###Generic:
+####"path":`<keyword>`
 This can have the following values:
  * "all", selecting all child-nodes
  * "parent", selecting the parent-node
  * "root", jumping to the root-node. This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
 
-###"index":`<value>|dict`
+####"index":`<value>|dict`
 This can either contain an absolute child_index value or a dict with at least the **"link"** keyword pointing to an earlier saved value. Additional this dict can contain the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
-###"link":`<integer>`
+####"link":`<integer>`
 Store the value of this node under this number to be referenced later. Use [[final node_def|data_def_language#the-final-node_def]] syntax to define the value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
-###"name":dict
+####"name":dict
 This is a special keyword. The containing dict follows the syntax for the [[final node_def|data_def_language#the-final-node_def]] and the resulting value is stored. When at the end of the [[path_def|data_def_language#path_def]] the final value is retrieved it will be put in a dict with this stored name as a keyword. This is especially handy where in HTML the name and value are stored in 'independent' tags. See [[Example 3|examples#example-3]]
-###"--remark--":`<text>`
+####"--remark--":`<text>`
 While any unknown keyword will be ignored and could be used to add clarification remarks, use this one to avoid it clashing with future keywords. In general any keyword in form of `"--*****--"` will suffice.  
 
-**HTML:**
-###"tag":`<name>`
+###HTML:
+####"tag":`<name>`
 Select the tag(s) with this name. tag-names are always lower-case.
-###"attrs":dict
+####"attrs":dict
 A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case.
-###"text":`<text>`
+####"text":`<text>`
 Select on tags containing this text. Case-sensitive
-###"tail":`<text>`
+####"tail":`<text>`
 Select on tags containing this tailing text. Case-sensitive  
 
-**JSON:**
-###"key":`<value>`
+###JSON:
+####"key":`<value>`
 Select the child with this key value. Be aware that here JSON-dict and JSON-lists are treated the same, list-value having the list index as a key. The only difference being that a dict has an alpha-numerical key and a list an integer key.
-###"keys":list
+####"keys":list
 If you want to select multiple children on key value. Use this.
-###"keys":dict
+####"keys":dict
 Select the child(s) containing these key/value pairs in the dict. Be aware of the difference with the previous two. These are the keys contained in the child dict/list, while the previous two look in the nodes own key-list.
 
 ##The final node_def
+or the data definition in the last node_def. This can either be joined with the last actual node definition or in a separate last node_def. The same language is used to define a link-value and a name-value.  
+###Selection statements
+First there is the selection of what data is returned. Only one selection can be made. If omitted this defaults to `"select":"text"` for HTML and `"select":"value"` for JSON. This both if no selection statement is given or an invalid value is given to "select". The first in the order listed below will be used and any later one ignored. The resulting value can be string, numeric, boolean or None/null. 
+####"value":`<text>`
+Return the contained value, but only if the node was found.
+####"attr":`<name>`
+Return the content of the named attribute.
+####"select":`<keyword>`
+Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] or a [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout]] it can select one of the following properties:
+ * "index"
+ * "tag"
+ * "text"
+ * "tail"
+ * "key"
+ * "value"
+ * "presence"  
+This is a special selection. It will return True or False depending on whether the selected node is found.
+
+###Data manipulation statements
+After selecting the value, several transformations can be applied to the value. They are given in the order the keyword presence is checked. Be aware that any special character must be escaped.
+####"lower":
+Convert the value to lower-case. Only string values!
+####"upper":
+Convert the value to upper-case. Only string values!
+####"capitalize":
+Convert the first character to upper-case and the rest to lower-case. Only string values!
+####"ascii-replace":list
+The containing list can consist of up to 3 values.
+ 1. The character or character-string to put in place of non-ascii characters
+ 1. The character or character-string to put in place of 
+ 1. the list of characters contained in here. This replacement will be done before the general replacement.  
+Only string values!
+
+####"lstrip":`<string>`
+Strip if present the contained string of the left side of the value. Only string values!
+####"rstrip":`<string>`
+Strip if present the contained string of the right side of the value. Only string values!
+####"sub":list
+Replace sub-string 0 with sub-string 1, You can add multiple replacements after each other in the list. Only string values!
+####"split":list
+Split the value on the first item in the list. Next return the numbered items supplied next, concatenating them with the split string. You can number up from 0 or down from -1. If the split is made on any of ('\\s', '\\t', '\\n', '\\r', '\\f', '\\v', ' ') the concatenating is done with just a space. If you want to do multiple splits, join them after each other in a containing list. If a split fails the original string is maintained. Only string values!
+####"multiplier":`<integer>`
+Multiply with the containing integer, converting first to integer. On failure the original value is maintained.
+####"divider":`<integer>`
+Divide by the containing integer, converting first to integer. On failure the original value is maintained.
+####"replace":dict
+if the value converted to lower-case exists as a key-value in the dict, replace it with its value. If it does not replace with None.
+####"default":`<value>`
+If the value is None return this value. Use in conjunction with the previous keyword.
+####"type":
+Force the value to be of the named type. On failure the original value is maintained.
+ * **"timestamp"**  
+Apply:  
+`value = datetime.datetime.fromtimestamp(float(value), self.utc)`
+ * **"datetimestring"**  
+Apply:  
+`date = self.timezone.localize(datetime.datetime.strptime(value, dts))`  
+`value = self.utc.normalize(date.astimezone(self.utc))`  
+Where `dts` is either defined within the `node_def` through the **"datetimestring"** keyword or **self.datetimestring** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]]  
+ * **"time"**  
+Apply:  
+` t = re.split(ts, value)`  
+Followed by depending of the number of values returned:  
+`value = datetime.time(int(t[0]), int(t[1]))`  
+or:  
+` value = datetime.time(int(t[0]), int(t[1]), int(t[2][:2]))`  
+Where `ts` is either defined within the `node_def` through the **"time-splitter"** keyword or **self.time_splitter** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]]  
+ * **"timedelta"**  
+Apply:  
+`value = datetime.timedelta(seconds = int(value))`  
+ * **"date"**  
+Similar to the time function, but using **"date-splitter"/self.date_splitter** to split the value and **"date-sequence"/self.date_sequence** to define the order and returning a datetime.date object. A missing day/month/year value is replaced with the current one.  
+ * **"datestamp"**  
+Apply:  
+`value = datetime.date.fromtimestamp(float(value))`
+ * **"relative-weekday"**  
+Like the **"replace"** function, but look in self.relative_weekdays.keys() for the value and replace if found
+ * **"string"**  
+Force the value to be unicode.  
+ * **"int"**  
+Try to force the value to be an integer. Return 0 on failure.  
+ * **"float"**  
+Try to force the value to be a float. Return 0 on failure.  
+ * **"boolean"**  
+If value is a boolean return value
+If value is an integer or float return True if not equal to 0.  
+If value is a string or unicode return True if not empty and not equal to "0".  
+Else return False  
+ * **"lower-ascii"**  
+A simpler variant to the **"ascii-replace"** function:  
+   * replace spaces and slashes with an underscore
+   * remove `!(),`
+   * remove any accents by replacing for instance á with a
+   * replace `@` with `a`
+   * apply `value = value.encode('ascii','replace')` replacing any non-ascii character wit a `?`
+
+####"member-off":
+
