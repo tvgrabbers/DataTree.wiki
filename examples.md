@@ -18,7 +18,7 @@ Example of linking to a subdata-list in JSON
 
 ```
 ##Example 2
-Retrieve the same value both from the current list item and the next. Do not use this on JSON dicts as Python does randomize the order of items in a dict.
+Retrieve the same value both from the current JSON-list item and the next. Do not use this on JSON dicts as Python does randomize the order of items in a dict.
 ```
 [{"key":"unixtime", "type":"timestamp"}],
 [{"select":"index", "link":1},
