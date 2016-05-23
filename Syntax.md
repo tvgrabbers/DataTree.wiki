@@ -102,3 +102,12 @@ Used by the print_tree function and the show_result property
  * **.get_child**(key)
 
 ###DataTreeGrab.NULLnode()
+###DataTreeGrab.version()
+A function returning a tuple with:
+ 1. The name
+ 1. major version number
+ 1. minor version number
+ 1. patch number
+ 1. patch date "yyyymmdd"
+ 1. boolean on whether it is beta
+ 1. boolean on whether it is alfa
