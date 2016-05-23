@@ -68,7 +68,8 @@ The basic node definition, containing the basic properties and several search fu
  * **.child_index** = 0
  * **.level** = 0
  * **.is_root** = bool(self.parent==None)
- * **.get_children**([data_def=None, link_values=None])
+ * **.get_children**([[[path_def|data_def_language#path_def]]=None, link_values=None])  
+The first [[node_def|data_def_language#node_def]] in the [[path_def|data_def_language#path_def]] is used and the subtracted on further calls. This is the main function used by the tree-functions.
  * **.print_tree**()
 
 Functions detailed in the subclasses:
