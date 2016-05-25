@@ -74,16 +74,16 @@ Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclos
  * "key"
  * "value"
  * "presence"  
-This is a special selection. It will return True or False depending on whether the selected node is found.
+This is a special selection. It will return True if exactly one node is found. Else False is returned.
 
 ###Data manipulation statements
-After selecting the value, several transformations can be applied to the value. They are given in the order the keyword presence is checked. Be aware that any special character must be escaped.
+After selecting the value, several transformations can be applied to the value. Add any number of them, but any keyword can only exist once. With some ("sub","split") you can add multiple implementations. They are given in the order the keyword presence is checked. Be aware that any special character must be escaped.
 ####"lower":
-Convert the value to lower-case. Only string values!
+Convert the value to lower-case. The content after the keyword is not used and ignored. Only string values!
 ####"upper":
-Convert the value to upper-case. Only string values!
+Convert the value to upper-case. The content after the keyword is not used and ignored. Only string values!
 ####"capitalize":
-Convert the first character to upper-case and the rest to lower-case. Only string values!
+Convert the first character to upper-case and the rest to lower-case. The content after the keyword is not used and ignored. Only string values!
 ####"ascii-replace":list
 The containing list can consist of up to 3 values.
  1. The character or character-string to put in place of non-ascii characters
@@ -106,7 +106,9 @@ Divide by the containing integer, converting first to integer. On failure the or
 ####"replace":dict
 if the value converted to lower-case exists as a key-value in the dict, replace it with its value. If it does not replace with None.
 ####"default":`<value>`
-If the value is None return this value. Use in conjunction with the previous keyword.
+If the value is None return this value. Use especially in conjunction with the previous keyword.
+####"first":
+Only return the first found value. The content after the keyword is not used and ignored.
 ####"type":
 Force the value to be of the named type. On failure the original value is maintained.
  * **"timestamp"**  
@@ -153,6 +155,8 @@ A simpler variant to the **"ascii-replace"** function:
    * remove any accents by replacing for instance á with a
    * replace `@` with `a`
    * apply `value = value.encode('ascii','replace')` replacing any non-ascii character with a `?`
+ * **"list"  
+Force the value to be a list, even if none or only one value is returned.
 
 ####"member-off":`<value_filters key-value>`
 [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]] contains a property **self.value_filters**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing keynode is flagged invalid and dumped. Further value searching around this keynode is stoped. See [[Example 4|examples#example-4]].  
