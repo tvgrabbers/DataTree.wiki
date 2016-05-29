@@ -128,3 +128,66 @@ An example of using the "member-off" keyword. Any resulting value of this select
 		{"path":"parent"},
 		{"path":"parent","attr":"class","split":[["\\s",0]],"member-off":"channelid"}],
 ```
+
+##Example 5
+In case you have a list of keynodes divided into groups by intermediate nodes, you can select the last occurrence of that intermediate node with the "previous" and "last" keywords. Check this html code:
+```
+<TABLE cellpadding="0" cellspacing="0" border="0">
+	<TR>
+		<TD valign="top" class="pgMenuKopSub" style="font-size:0.7em">
+			<I><A name="A">Landelijke publieke zenders:</A></I>
+		</TD>
+  ...
+	</TR>
+	<TR>
+		<TD valign=top class="pgMenuInhoud" style="border-right-color: #BBDDFF">
+  ...
+			<P class="pnZender" style="margin-right: 30px; width:124px">
+				<IMG src="/img/logo/npo-radio-1.png" width=20 height=20/>
+				NPO Radio 1
+			</P>
+		</TD>
+  ...
+	</TR>
+  ...
+	<TR>
+		<TD valign="top" class="pgMenuKopSub" style="font-size:0.7em">
+			<I><A name="B">Landelijke commerci&euml;le zenders:</A></I>
+		</TD>
+  ...
+	</TR>
+	<TR>
+		<TD valign=top class="pgMenuInhoud" style="border-right-color: #BBDDFF">
+ ...
+			<P class="pnZender" style="margin-right: 30px; width:124px">
+				<IMG src="/img/logo/100procentnl.png" width=20 height=20/>
+				100%NL
+			</P>
+		</TD>
+  ...
+	</TR>
+  ...
+</TABLE>
+```
+And the following `data_def`:
+```
+{"key-path":[
+	{"tag":"tr"},
+	{"tag":"td", "attrs":{"class":"pgMenuInhoud"}},
+	{"tag":"p", "attrs":{"class":"pnZender"}},
+	{"tag":"img", "select":"tail"}
+	],
+"values":[
+	[{"path":"parent"},
+		{"path":"parent"},
+		{"tag":"a", "attr":"href", "first":"","split":[["/",2]],"type":"lower-ascii"}],
+	[{"path":"parent"},
+		{"path":"parent"},
+		{"path":"parent", "select":"index", "link":1},
+		{"path":"parent"},
+		{"tag":"tr", "index":{"link":1,"previous":""}},
+		{"tag":"td", "attrs":{"class":"pgMenuKopSub"}},
+		{"tag":"i"},
+		{"tag":"a", "attr":"name", "replace":{"a":11,"b":11,"c":17,"d":17}, "last":""}]
+]}
+```
