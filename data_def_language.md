@@ -31,7 +31,12 @@ This can have the following values:
  * "root", jumping to the root-node. This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
 
 ####"index":`<value>|dict`
-This can either contain an absolute child_index value or a dict with at least the **"link"** keyword pointing to an earlier saved value. Additional this dict can contain the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
+This can either contain an absolute child_index value or a dict with:
+ * At least the **"link"** keyword pointing to an earlier saved value. 
+ * The **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.
+ * The **"previous"** or **"next"** keyword, meaning to add all results with a lower or a higher index then the stored value. The content after the keyword is not used and ignored. 
+
+See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
 ####"link":`<integer>`
 Store the value of this node under this number to be referenced later. Use [[final node_def|data_def_language#the-final-node_def]] syntax to define the value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
 ####"name":dict
@@ -43,7 +48,7 @@ While any unknown keyword will be ignored and could be used to add clarification
 ####"tag":`<name>`
 Select the tag(s) with this name. tag-names are always lower-case.
 ####"attrs":dict
-A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case.
+A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case. It is also possible to give a negative selection. Add in stead of the content value a dict with the **"not"** keyword followed by a list of values to not select.
 ####"text":`<text>`
 Select on tags containing this text. Case-sensitive
 ####"tail":`<text>`
@@ -109,6 +114,8 @@ if the value converted to lower-case exists as a key-value in the dict, replace 
 If the value is None return this value. Use especially in conjunction with the previous keyword.
 ####"first":
 Only return the first found value. The content after the keyword is not used and ignored.
+####"last":
+Only return the last found value. The content after the keyword is not used and ignored.
 ####"type":
 Force the value to be of the named type. On failure the original value is maintained.
  * **"timestamp"**  
