@@ -17,6 +17,8 @@ Next to the "data" keyword it can contain the following property values:
  * **"timezone"**
  * **"value-filters"**
 
+##Escaping special characters
+Special characters sometimes need to be escaped. Be aware that if you read in your **data_def** through the JSON parser, you might have to double escape. for instance: `"split":[["/",-1],["\\.",0]]` (to get a name without the path or the extension). For the splitting in Python you need to escape the dot, but the escape is removed by the JSON parser. If you create your **data_def** as a Python dict/list structure a single escape suffices.
 
 ##path_def
 A `path_def` is a list of [[node_def|data_def_language#node_def]]s. When walking through this list every [[node_def|data_def_language#node_def]] is evaluated to a list of zero or more nodes relative to the current node. On every node in this list the next [[node_def|data_def_language#node_def]] is applied, until either no node is found or the last [[node_def|data_def_language#node_def]] is reached. In the end this results in a list of zero or more nodes. In special situations this can be the [[NULLnode()|Syntax#datatreegrabnullnode]]. If relevant the final [[node_def|data_def_language#node_def]] can contain data_manipulation functions and a pointer to the kind of data to be fetched. If missing this will be for HTML the `text` property and for JSON the `value` property. This [[final node_def|data_def_language#the-final-node_def]] can be either a separate one without node selection parameters or can be contained in the last [[node_def|data_def_language#node_def]].
