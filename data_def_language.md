@@ -1,21 +1,21 @@
 #The data_def language
 `data_def` is a dict containing a **"data"** keyword which can contain the following keywords. Unknown keywords will be ignored:
-   * **"init-path"** containing a [[path_def|data_def_language#path_def]] to the `start_node`
+   * **"init-path"** containing a [[path_def|data_def_language#path_def]] to the `start_node`. If it results in more then one end-node, only the first one will be used.
    * **"iter"** containing a list of dicts with each a **"key-path"** and a **"values"** keyword. Can be omitted if only a single set is needed.
    * **"key-path"** containing a [[path_def|data_def_language#path_def]] to a set of keynodes
-   * **"values"** containing a list of [[path_def|data_def_language#path_def]]s to the data values to be linked to every keynode. They are numberd from 1 up, with the keynode itself being number 0.
+   * **"values"** containing a list of [[path_defs|data_def_language#path_def]] to the data values to be linked to every keynode. They are numberd from 1 up, with the keynode itself being number 0. If it results in multiple end-values, they will be contained within a list.
    * [["--remark--"|data_def_language#--remark--text]]  
 
-Next to the "data" keyword it can contain the following property values:
- * **"month-names"**
- * **"weekdays"**
- * **"relative-weekdays"**
- * **"datetimestring"**
- * **"time-splitter"**
- * **"date-sequence"**
- * **"date-splitter"**
- * **"timezone"**
- * **"value-filters"**
+Next to the "data" keyword it can contain the following property values. They are used in several data manipulation functions:
+ * **"month-names"** No default
+ * **"weekdays"** No default
+ * **"relative-weekdays"** No default
+ * **"datetimestring"** Defaults to `u"%Y-%m-%d %H:%M:%S"`
+ * **"time-splitter"** Defaults to `":"`
+ * **"date-sequence"** Defaults to `["y","m","d"]`
+ * **"date-splitter"** Defaults to `"-"`
+ * **"timezone"** Defaults to `"UTC"`
+ * **"value-filters"** No default
 
 ##Escaping special characters
 Special characters sometimes need to be escaped. Be aware that if you read in your **data_def** through the JSON parser, you might have to double escape. for instance: `"split":[["/",-1],["\\.",0]]` (to get a name without the path or the extension). For the splitting in Python you need to escape the dot, but the escape is removed by the JSON parser. If you create your **data_def** as a Python dict/list structure a single escape suffices.
@@ -24,11 +24,11 @@ Special characters sometimes need to be escaped. Be aware that if you read in yo
 A `path_def` is a list of [[node_def|data_def_language#node_def]]s. When walking through this list every [[node_def|data_def_language#node_def]] is evaluated to a list of zero or more nodes relative to the current node. On every node in this list the next [[node_def|data_def_language#node_def]] is applied, until either no node is found or the last [[node_def|data_def_language#node_def]] is reached. In the end this results in a list of zero or more nodes. In special situations this can be the [[NULLnode()|Syntax#datatreegrabnullnode]]. If relevant the final [[node_def|data_def_language#node_def]] can contain data_manipulation functions and a pointer to the kind of data to be fetched. If missing this will be for HTML the `text` property and for JSON the `value` property. This [[final node_def|data_def_language#the-final-node_def]] can be either a separate one without node selection parameters or can be contained in the last [[node_def|data_def_language#node_def]].
 
 ##node_def
-A `node_def` is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some general, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] or [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout]]:  
+A `node_def` is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] or [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout]]:  
 ###Generic:
 ####"path":`<keyword>`
 This can have the following values:
- * "all", selecting all child-nodes
+ * "all", selecting all child-nodes. The result differs on whether you use it in an **"init-path"**, **"key-path"** or one of the **"values"** [[path_defs|data_def_language#path_def]]. The first one can only result in one end-node, so after the first successful hit the rest is ignored. In a **"key-path"** every resulting end-node is added as an independent key-node. A **"values"** [[path_def|data_def_language#path_def]] acts somewhere in between. If it results in more then one end-value, they are gathered into one list for that key-node/value combination.
  * "parent", selecting the parent-node
  * "root", jumping to the root-node. This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
 
@@ -36,7 +36,9 @@ This can have the following values:
 This can either contain an absolute child_index value or a dict with:
  * At least the **"link"** keyword pointing to an earlier saved value. 
  * The **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.
- * The **"previous"** or **"next"** keyword, meaning to add all results with a lower or a higher index then the stored value. The content after the keyword is not used and ignored. 
+ * The **"previous"** or **"next"** keyword, meaning to add all results with a lower or a higher index then the stored value. The content after the keyword is not used and ignored.  
+
+Be aware that the index value for a json dict has at present no real meaning as the json parser decodes it to a python dict, which has no predictable ordering. In the future an adapted json parser will be added that bypasses the python dict.
 
 See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
 ####"link":`<integer>`
@@ -127,7 +129,7 @@ Apply:
 Apply:  
 `date = self.timezone.localize(datetime.datetime.strptime(value, dts))`  
 `value = self.utc.normalize(date.astimezone(self.utc))`  
-Where `dts` is either defined within the `node_def` through the **"datetimestring"** keyword or **self.datetimestring** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]]  
+Where `dts` is either defined within the `node_def` through the **"datetimestring"** keyword or **self.datetimestring** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]]. Also **self.timezone** is the value defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]] defaulting to UTC.  
  * **"time"**  
 Apply:  
 ` t = re.split(ts, value)`  
@@ -164,8 +166,6 @@ A simpler variant to the **"ascii-replace"** function:
    * remove any accents by replacing for instance á with a
    * replace `@` with `a`
    * apply `value = value.encode('ascii','replace')` replacing any non-ascii character with a `?`
- * **"list"  
-Force the value to be a list, even if none or only one value is returned.
 
 ####"member-off":`<value_filters key-value>`
 [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]] contains a property **self.value_filters**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing keynode is flagged invalid and dumped. Further value searching around this keynode is stoped. See [[Example 4|examples#example-4]].  
