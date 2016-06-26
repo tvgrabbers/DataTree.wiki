@@ -4,7 +4,7 @@ A dict containing parameters defining zero or more nodes.
 * **[[path_def|data_def_language#path_def]]**  
 A list of node_defs to follow to zero or more end points.
 * **[[data_def|data_def_language#the-data_def-language]]**  
-The full data definition consisting of several path_defs and node_defs under the **"data"** keyword. Next it also can contain keywords to fill the properties in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal-sysstderr]]. See below in the DATAtree class description. These are:
+The full data definition consisting of several path_defs and node_defs under the **"data"** keyword. Next it also can contain keywords to fill the properties in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]]. See below in the DATAtree class description. These are:
    * **"month-names"**
    * **"weekdays"**
    * **"relative-weekdays"**
@@ -17,7 +17,7 @@ The full data definition consisting of several path_defs and node_defs under the
    * **"value-filters"**
    * **"str-list-splitter"** (version 1.1)
 
-As of version 1.1 it can also contain keywords to define an **url** and a **"values"** keyword containing definitions to create a dict of keyworded values from the resulting data lists. This is handled by the [[DataTreeGrab.DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal-sysstderr]] class
+As of version 1.1 it can also contain keywords to define an **url** and a **"values"** keyword containing definitions to create a dict of keyworded values from the resulting data lists. This is handled by the [[DataTreeGrab.DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] class
 * **start_node**
 The node to start any search. By default the root-node.
 
