@@ -24,7 +24,7 @@ Special characters sometimes need to be escaped. Be aware that if you read in yo
 A `path_def` is a list of [[node_def|data_def_language#node_def]]s. When walking through this list every [[node_def|data_def_language#node_def]] is evaluated to a list of zero or more nodes relative to the current node. On every node in this list the next [[node_def|data_def_language#node_def]] is applied, until either no node is found or the last [[node_def|data_def_language#node_def]] is reached. In the end this results in a list of zero or more nodes. In special situations this can be the [[NULLnode()|Syntax#datatreegrabnullnode]]. If relevant the final [[node_def|data_def_language#node_def]] can contain data_manipulation functions and a pointer to the kind of data to be fetched. If missing this will be for HTML the `text` property and for JSON the `value` property. This [[final node_def|data_def_language#the-final-node_def]] can be either a separate one without node selection parameters or can be contained in the last [[node_def|data_def_language#node_def]].
 
 ##node_def
-A `node_def` is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] or [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout]]:  
+A `node_def` is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]] or [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]]:  
 ###Generic:
 ####"path":`<keyword>`
 This can have the following values:
@@ -78,7 +78,7 @@ Return this text, but only if the node was found.
 ####"attr":`<name>`
 Return the content of the named attribute.
 ####"select":`<keyword>`
-Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] or a [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout]] it can select one of the following properties:
+Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]] or a [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] it can select one of the following properties:
  * "index"
  * "tag"
  * "text"
@@ -132,7 +132,7 @@ Apply:
 Apply:  
 `date = self.timezone.localize(datetime.datetime.strptime(value, dts))`  
 `value = self.utc.normalize(date.astimezone(self.utc))`  
-Where `dts` is either defined within the `node_def` through the **"datetimestring"** keyword or **self.datetimestring** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]]. Also **self.timezone** is the value defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]] defaulting to UTC.  
+Where `dts` is either defined within the `node_def` through the **"datetimestring"** keyword or **self.datetimestring** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]]. Also **self.timezone** is the value defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]] defaulting to UTC.  
  * **"time"**  
 Apply:  
 ` t = re.split(ts, value)`  
@@ -140,7 +140,8 @@ Followed by depending of the number of values returned:
 `value = datetime.time(int(t[0]), int(t[1]))`  
 or:  
 ` value = datetime.time(int(t[0]), int(t[1]), int(t[2][:2]))`  
-Where `ts` is either defined within the `node_def` through the **"time-splitter"** keyword or **self.time_splitter** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]]  
+Where `ts` is either defined within the `node_def` through the **"time-splitter"** keyword or **self.time_splitter** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]].  
+With version 1.1 this can also be a 12 hour time. To that effect you use the **"time-type"** keyword or **self.time_type** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]]. This is a list with as first value either 24 or 12. If set to 12 the second and third value can be the string used for **am** and **pm**. For instance± [12, "am", "pm"]
  * **"timedelta"**  
 Apply:  
 `value = datetime.timedelta(seconds = int(value))`  
@@ -171,6 +172,6 @@ A simpler variant to the **"ascii-replace"** function:
    * apply `value = value.encode('ascii','replace')` replacing any non-ascii character with a `?`
 
 ####"member-off":`<value_filters key-value>`
-[[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]] contains a property **self.value_filters**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing keynode is flagged invalid and dumped. Further value searching around this keynode is stoped. See [[Example 4|examples#example-4]].  
+[[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]] contains a property **self.value_filters**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing keynode is flagged invalid and dumped. Further value searching around this keynode is stoped. See [[Example 4|examples#example-4]].  
 This can be relevant if this node can not be used to select the keynodes, because it is to high up in the tree.
 
