@@ -17,7 +17,27 @@ Next to the "data" keyword it can contain the following property values. They ar
  * **"date-splitter"** Defaults to `"-"`
  * **"timezone"** Defaults to `"UTC"`
  * **"value-filters"** No default
- * **"str-list-splitter"** Defaults to "\|"
+ * **"str-list-splitter"** Defaults to `"\|"`
+
+If you use the [[DataTreeShell|DataTreeShell]] wrapper class, some more keywords are recognized on the root-level of the **data_def**. They will be further explained there.
+ * **"url"** A string or a list
+ * **"url-type"** An integer, not jet used.
+ * **"accept-header"** A string
+ * **"url-header"** A dict
+ * **"url-data"** A dict
+ * **"encoding"** A string
+ * **"data-format"** A string
+ * **"url-date-type"** Defaults to `0`
+ * **"url-date-format"** A format string. Defaults to `None`
+ * **"url-date-multiplier"** Defaults to `1`
+ * **"url-weekdays"** A list
+ * **"default-item-count"** Defaults to`0`
+ * **"item-range-splitter"** Defaults to `"-"`
+ * **"date-range-splitter"** Defaults to `"~"`
+ * **"autoclose-tags"** A list
+ * **"enclose-with-html-tag"** Defaults to `False`
+ * **"values"** A dict
+ * **"empty-values"** Defaults to `[None, ""]`
 
 ##Escaping special characters
 Special characters sometimes need to be escaped. Be aware that if you read in your **data_def** through the JSON parser, you might have to double escape. for instance: `"split":[["/",-1],["\\.",0]]` (to get a name without the path or the extension). For the splitting in Python you need to escape the dot, but the escape is removed by the JSON parser. If you create your **data_def** as a Python dict/list structure a single escape suffices.
