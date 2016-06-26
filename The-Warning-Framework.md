@@ -1,6 +1,6 @@
 # The Warning Framework
 
-As of version 1.1 there is a Warnings Framework in place. It will post a Warning when any non-fatal error occurs while processing a data page. You can set what will be done with the warnings through the **warnaction** option on creating a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]]or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] object. **warnaction** is a string and can have the following values:
+As of version 1.1 there is a Warnings Framework in place. It will post a Warning when any non-fatal error occurs while processing a data page. You can set what will be done with the warnings through the **warnaction** option on creating a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] object. **warnaction** is a string and can have the following values:
  * "error": turn warnings into exceptions  
 You probably do not want to use this one.
  * "ignore": never print warnings  
@@ -12,7 +12,7 @@ This is the default. If you send the output to a logfile this is a good setting.
  * "module": print the first occurrence of a warning for each module where the warning is issued  
  * "once": print only the first occurrence of a warning, regardless of location  
 
-By default warnings are send to sys.stderr. However you can change this to any file or Queue object with the **warngoal** option on creating a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]]or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] object. A Queue object is handy when you are working with multiple threads, with your logger on its own thread at the end of the Queue.  
+By default warnings are send to sys.stderr. However you can change this to any file or Queue object with the **warngoal** option on creating a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] object. A Queue object is handy when you are working with multiple threads, with your logger on its own thread at the end of the Queue.  
 The Warnings are grouped in an hierarchical structure of UserWarning classes. These are a special case of exceptions:
  * **dtWarnings**: All warnings emitted by **DataTreeGrab**
    * **dtdata_defWarning**: All warnings emitted while processing a data page through a [[data_def|data_def_language#the-data_def-language]]
