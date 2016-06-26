@@ -1,10 +1,11 @@
 #The data_def language
-[[Escaping special characters|data_def_language#escaping-special-characters]]
-[[path_def|data_def_language#path_def]]
-[[node_def|data_def_language#node_def]]
-[[The final node_def|data_def_language#the-final-node_def]]
-[[The data_def language URL extension|data_def_language#the-data_def-language-url-extension]]
-[[The data_def language Link extension|data_def_language#the-data_def-language-link-extension]]
+[[Escaping special characters|data_def_language#escaping-special-characters]]  
+[[path_def|data_def_language#path_def]]  
+[[node_def|data_def_language#node_def]]  
+[[The final node_def|data_def_language#the-final-node_def]]  
+[[The data_def language URL extension|data_def_language#the-data_def-language-url-extension]]  
+[[The data_def language Link extension|data_def_language#the-data_def-language-link-extension]]  
+
 `data_def` is a dict containing a **"data"** keyword which can contain the following keywords. Unknown keywords will be ignored:
    * **"init-path"** containing a [[path_def|data_def_language#path_def]] to the `start_node`. If it results in more then one end-node, only the first one will be used.
    * **"iter"** containing a list of dicts with each a **"key-path"** and a **"values"** keyword. Can be omitted if only a single set is needed.
