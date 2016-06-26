@@ -141,7 +141,7 @@ Followed by depending of the number of values returned:
 or:  
 ` value = datetime.time(int(t[0]), int(t[1]), int(t[2][:2]))`  
 Where `ts` is either defined within the `node_def` through the **"time-splitter"** keyword or **self.time_splitter** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]].  
-With version 1.1 this can also be a 12 hour time. To that effect you use the **"time-type"** keyword or **self.time_type** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]]. This is a list with as first value either 24 or 12. If set to 12 the second and third value can be the string used for **am** and **pm**. For instance± [12, "am", "pm"]
+With version 1.1 this can also be a 12 hour time. To that effect you use the **"time-type"** keyword or **self.time_type** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]]. This is a list with as first value either 24 or 12. If set to 12 the second and third value can be the string used for **am** and **pm**. For instance: [12, "am", "pm"]
  * **"timedelta"**  
 Apply:  
 `value = datetime.timedelta(seconds = int(value))`  
