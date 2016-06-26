@@ -1,5 +1,6 @@
 The DataTreeGrab module consists of two main classes: the **DataTreeGrab.HTMLtree** class and the **DataTreeGrab.JSONtree** class. They read a given HTML or JSON page into a tree of nodes with properties and both derive from the **DataTreeGrab.DATAtree** class.  
-Similar there are the **DataTreeGrab.HTMLnode**, **DataTreeGrab.JSONnode** and **DataTreeGrab.DATAnode** classes, but they normally will only get called internally. The **DataTreeGrab.NULLnode** class is used to indicate a Null search result. At present most errors are silently handled internally. With [version 1.1](https://github.com/tvgrabbers/DataTree/releases/tag/beta-1.1.0-p20160626) there is a warnings framework. Also with this version there is a new **DataTreeGrab.DataTreeShell** class.  
+Similar there are the **DataTreeGrab.HTMLnode**, **DataTreeGrab.JSONnode** and **DataTreeGrab.DATAnode** classes, but they normally will only get called internally. The **DataTreeGrab.NULLnode** class is used to indicate a Null search result. At present most errors are silently handled internally.  
+With [version 1.1](https://github.com/tvgrabbers/DataTree/releases/tag/beta-1.1.0-p20160626) there is a warnings framework. Also with this version there is a new **DataTreeGrab.DataTreeShell** class.  
 
 Every node has the following properties:
  * parent: the parent node
