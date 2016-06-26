@@ -17,7 +17,7 @@ The full data definition consisting of several path_defs and node_defs under the
    * **"value-filters"**
    * **"str-list-splitter"** (version 1.1)
 
-As of version 1.1 it can also contain keywords to define an **url** and a **"values"** keyword containing definitions to create a dict of keyworded values from the resulting data lists. This is handled by the [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] class
+As of version 1.1 it can also contain keywords to define an **url** and a **"values"** keyword containing definitions to create a dict of keyworded values from the resulting data lists. This is handled by the [[DataTreeShell|DataTreeShell]] class
 * **start_node**
 The node to start any search. By default the root-node.
 
