@@ -4,7 +4,7 @@ A dict containing parameters defining zero or more nodes.
 * **[[path_def|data_def_language#path_def]]**  
 A list of node_defs to follow to zero or more end points.
 * **[[data_def|data_def_language#the-data_def-language]]**  
-The full data definition consisting of several path_defs and node_defs under the **"data"** keyword. Next it also can contain keywords to fill the properties in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout]]. See below in the DATAtree class description. These are:
+The full data definition consisting of several path_defs and node_defs under the **"data"** keyword. Next it also can contain keywords to fill the properties in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal-sysstderr]]. See below in the DATAtree class description. These are:
    * **"month-names"**
    * **"weekdays"**
    * **"relative-weekdays"**
@@ -16,13 +16,16 @@ The full data definition consisting of several path_defs and node_defs under the
    * **"timezone"**
    * **"value-filters"**
    * **"str-list-splitter"** (version 1.1)
+
+As of version 1.1 it can also contain keywords to define an **url** and a **"values"** keyword containing definitions to create a dict of keyworded values from the resulting data lists. This is handled by the [[DataTreeGrab.DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal-sysstderr]] class
 * **start_node**
 The node to start any search. By default the root-node.
 
 ##The classes
 
 ###DataTreeGrab.DATAtree([output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
-This is the class [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout]] and [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
+
+This is the class [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]] and [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
  * **.print_searchtree** = False  
 Debug setting. If set to True the result of every step through the tree is send to .fle
  * **.show_result** = False  
@@ -141,6 +144,7 @@ Used by the print_tree function and the show_result property
  * **.get_child**(key)
 
 ###DataTreeGrab.NULLnode()
+###DataTreeGrab.DataTreeShell(data_def, data = None, warnaction = "default", warngoal = sys.stderr)
 ###DataTreeGrab.version()
 A function returning a tuple with:
  1. The name
