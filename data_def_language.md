@@ -12,10 +12,12 @@ Next to the "data" keyword it can contain the following property values. They ar
  * **"relative-weekdays"** No default
  * **"datetimestring"** Defaults to `u"%Y-%m-%d %H:%M:%S"`
  * **"time-splitter"** Defaults to `":"`
+ * **"time-type"** Defaults to [24]
  * **"date-sequence"** Defaults to `["y","m","d"]`
  * **"date-splitter"** Defaults to `"-"`
  * **"timezone"** Defaults to `"UTC"`
  * **"value-filters"** No default
+ * **"str-list-splitter"** Defaults to "\|"
 
 ##Escaping special characters
 Special characters sometimes need to be escaped. Be aware that if you read in your **data_def** through the JSON parser, you might have to double escape. for instance: `"split":[["/",-1],["\\.",0]]` (to get a name without the path or the extension). For the splitting in Python you need to escape the dot, but the escape is removed by the JSON parser. If you create your **data_def** as a Python dict/list structure a single escape suffices.
@@ -170,6 +172,10 @@ A simpler variant to the **"ascii-replace"** function:
    * remove any accents by replacing for instance á with a
    * replace `@` with `a`
    * apply `value = value.encode('ascii','replace')` replacing any non-ascii character with a `?`
+ * **"list"**  
+Force the value to be a list. Use this in combination with a **"path":"all"** in a **values** **path_def** to force an empty or single value to also return as a an empty list or a list with a single item.
+ * **"str-list"** (version 1.1)  
+Split a string value and return a list. Define the character to split on with the **"str-list-splitter"** keyword or use the default value in **self.str_list_splitter** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]].
 
 ####"member-off":`<value_filters key-value>`
 [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]] contains a property **self.value_filters**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing keynode is flagged invalid and dumped. Further value searching around this keynode is stoped. See [[Example 4|examples#example-4]].  
