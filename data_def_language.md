@@ -28,9 +28,12 @@ A `node_def` is a dict defining zero or more nodes relative to the current node.
 ###Generic:
 ####"path":`<keyword>`
 This can have the following values:
- * "all", selecting all child-nodes. The result differs on whether you use it in an **"init-path"**, **"key-path"** or one of the **"values"** [[path_defs|data_def_language#path_def]]. The first one can only result in one end-node, so after the first successful hit the rest is ignored. In a **"key-path"** every resulting end-node is added as an independent key-node. A **"values"** [[path_def|data_def_language#path_def]] acts somewhere in between. If it results in more then one end-value, they are gathered into one list for that key-node/value combination.
- * "parent", selecting the parent-node
- * "root", jumping to the root-node. This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
+ * "all", selecting all child-nodes.  
+The result differs on whether you use it in an **"init-path"**, **"key-path"** or one of the **"values"** [[path_defs|data_def_language#path_def]]. The first one can only result in one end-node, so after the first successful hit the rest is ignored. In a **"key-path"** every resulting end-node is added as an independent key-node. A **"values"** [[path_def|data_def_language#path_def]] acts somewhere in between. If it results in more then one end-value, they are gathered into one list for that key-node/value combination.
+ * "parent", selecting the parent-node.  
+Be aware of the difference between an HTMLtree and a JSONtree. As a JSON value can not contain children, the default start-point there is the containing dict/list, so you do not first go to the parent to access the siblings. In an HTMLtree you do first go to the parent to access the siblings. This is only relevant for the first [[node_def|data_def_language#node_def]] in a **"values"** [[path_def|data_def_language#path_def]]
+ * "root", jumping to the root-node.  
+This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
 
 ####"index":`<value>|dict`
 This can either contain an absolute child_index value or a dict with:
