@@ -17,7 +17,7 @@ The full data definition consisting of several path_defs and node_defs under the
    * **"value-filters"**
    * **"str-list-splitter"** (version 1.1)
 
-As of version 1.1 it can also contain keywords to define an **url** and a **"values"** keyword containing definitions to create a dict of keyworded values from the resulting data lists. This is handled by the [[DataTreeGrab.DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] class
+As of version 1.1 it can also contain keywords to define an **url** and a **"values"** keyword containing definitions to create a dict of keyworded values from the resulting data lists. This is handled by the [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] class
 * **start_node**
 The node to start any search. By default the root-node.
 
@@ -145,6 +145,8 @@ Used by the print_tree function and the show_result property
 
 ###DataTreeGrab.NULLnode()
 ###DataTreeGrab.DataTreeShell(data_def, data = None, warnaction = "default", warngoal = sys.stderr)
+This is a wrapper around [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]] and [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]]. It allows for extraction of an url, autodetects on whether the data is JSON or HTML and has functionality to further process the datalists coming out of the tree to a dict. Hereby you can combine multiple values, add your own functions etc.
+
 ###DataTreeGrab.version()
 A function returning a tuple with:
  1. The name
