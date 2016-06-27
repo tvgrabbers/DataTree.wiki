@@ -334,4 +334,4 @@ class DataTree(DataTreeShell):
  * **8**: Return the longest not empty text value in data
  * **9**: Return the first not empty value in data
  * **10**: look for data[2] in list data[0] and return the corresponding value in list data[1], If not found return ¨data[3] (or None if absent)
- * **11**: look for data[1] in the keys from dict ¨data[0] and return the corresponding value
+ * **11**: look for data[1] in the keys from dict data[0] and return the corresponding value
