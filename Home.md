@@ -1,6 +1,7 @@
-The DataTreeGrab module consists of two main classes: the **DataTreeGrab.HTMLtree** class and the **DataTreeGrab.JSONtree** class. They read a given HTML or JSON page into a tree of nodes with properties and both derive from the **DataTreeGrab.DATAtree** class.  
-Similar there are the **DataTreeGrab.HTMLnode**, **DataTreeGrab.JSONnode** and **DataTreeGrab.DATAnode** classes, but they normally will only get called internally. The **DataTreeGrab.NULLnode** class is used to indicate a Null search result. At present most errors are silently handled internally.  
-With [version 1.1](https://github.com/tvgrabbers/DataTree/releases/tag/beta-1.1.0-p20160626) there is a warnings framework. Also with this version there is a new **DataTreeGrab.DataTreeShell** class.  
+The DataTreeGrab module consists of two main classes: the [[DataTreeGrab.HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] class and the 
+[[DataTreeGrab.JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] class. They read a given HTML or JSON page into a tree of nodes with properties and both derive from the [[DataTreeGrab.DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]] class.  
+Similar there are the [[DataTreeGrab.HTMLnode|Syntax#datatreegrabhtmlnodedtree-data--none-parent--none]], [[DataTreeGrab.JSONnode|Syntax#datatreegrabjsonnodedtree-data--none-parent--none-key--none]] and [[DataTreeGrab.DATAnode|Syntax#datatreegrabdatanodedtree-parent--none]] classes, but they normally will only get called internally. The [[DataTreeGrab.NULLnode|Syntax#datatreegrabnullnode]] class is used to indicate a Null search result. At present most errors are silently handled internally.  
+With [version 1.1](https://github.com/tvgrabbers/DataTree/releases/tag/beta-1.1.0-p20160626) there is a warnings framework. Also with this version there is a new [[DataTreeGrab.DataTreeShell|DataTreeShell]] class.  
 
 Every node has the following properties:
  * parent: the parent node
