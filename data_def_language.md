@@ -4,7 +4,9 @@
 [[node_def|data_def_language#node_def]]  
 [[The final node_def|data_def_language#the-final-node_def]]  
 [[The data_def language URL extension|data_def_language#the-data_def-language-url-extension]]  
+[[Available URL functions|data_def_language#available-url-functions]]  
 [[The data_def language Link extension|data_def_language#the-data_def-language-link-extension]]  
+[[Available Link functions|data_def_language#available-link-functions]]
 
 `data_def` is a dict containing a **"data"** keyword which can contain the following keywords. Unknown keywords will be ignored:
    * **"init-path"** containing a [[path_def|data_def_language#path_def]] to the `start_node`. If it results in more then one end-node, only the first one will be used.
@@ -43,7 +45,8 @@ If you use the [[DataTreeShell|DataTreeShell]] wrapper class, some more keywords
  * **"date-range-splitter"** Defaults to `"~"`
  * **"autoclose-tags"** A list
  * **"enclose-with-html-tag"** Defaults to `False`
- * **"values"** A dict
+ * **"values"** A dict.  
+This is a different one from the **"values"** keyword contained within the **"data"** keyword. See [[the data_def language Link extension|data_def_language#the-data_def-language-link-extension]] for a description.
  * **"empty-values"** Defaults to `[None, ""]`
 
 ##Escaping special characters
@@ -210,7 +213,7 @@ This can be relevant if this node can not be used to select the keynodes, becaus
 
 ##The data_def language URL extension
 To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] you can use function calls. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
-Functions are numbered, where numbers up to 99 are reserved for system functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below. You can use your own keywords in **data_def** and the **url_data** dict. We however suggest to prefix them with **user-**. This to prevent clashing with future extensions.  
+Functions are numbered, where numbers up to 99 are reserved for system provided functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below. You can use your own keywords in **data_def** and the **url_data** dict. We however suggest to prefix them with **user-**. This to prevent clashing with future extensions.  
 ```
 from DataTreeGrab import DataTreeShell, is_data_value, data_value
 
@@ -221,11 +224,11 @@ class DataTree(DataTreeShell):
         <My own code to overrule any default initialization>
         
     def add_on_url_functions(self, urlid, data = None):
-        if urlid = 101:
+        if urlid == 101:
             <My own url_function 101>
             return <My return value>
 
-        elif urlid = 102:
+        elif urlid == 102:
             <My own url_function 102>
             return <My return value>
 ```
@@ -235,7 +238,7 @@ A function can use several sources of data to determine what output to return:
  * A value supplied through the **url_data** dict supplied on calling [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]].
  * A value supplied in the function call in your **data_def**. This often is a pointer to data in the **url_data** dict.  
 
-####Available system functions are:
+####Available URL functions
  * **0**: Needs one string value, being a data-key in the **url_data** dict, whose value is returned. For example `[0, "datavalue"]` will return the value in `url_data["datavalue"]`. If the key does not exists in url_data a warning is issued. As said before, you can leave out the number 0 and just call `["datavalue"]`. If you just call 0 or [0] a key value of "url-var" is assumed, so if it exists `url_data["url-var"]` is returned.
  * **4**: Returns a range. Uses no extra values in data. Uses **url_data["count"]** and **url_data["cnt-offset"]** and from your **data_def** **"default-item-count"** and **"item-range-splitter"**. **"default-item-count"** is the default for **url_data["count"]** and itself like **url_data["cnt-offset"]** defaults to `0`. **"item-range-splitter"** defaults to `"-"`.  
 It returns a range from `url_data["cnt-offset"] * url_data["count"] + 1` to `url_data["cnt-offset"] * url_data["count"] + url_data["count"]`, the two values being separated by **"item-range-splitter"**. So with a **cnt-offset** of 0, a **count** of 100 and the default splitter, `"1-100"` is returned. Raising **count** by one will return `"101-200"`  
@@ -269,3 +272,61 @@ Another system that for instance ttvdb.com uses is to number the pages:
 Two dates as described in function **11** are returned separated by the string in **"date-range-splitter"**
 
 ##The data_def language Link extension
+The **"values"** keyword at the root of your **data_def** contains a dict with each keyword containing a **Link data_def**. When calling [[DataTreeShell.link_values(linkdata)|DataTreeShell#link_valueslinkdata]] a dict with every **Link data_def** replaced by its resulting value is returned. [[DataTreeShell.extract_datalist()|DataTreeShell#extract_datalistinit_start_node--false]] will do that with the data-lists associated with every keynode as returned in DATAtree.result. The resulting list of dicts is placed in DataTreeShell.result.  
+This has two advantages:
+ * Working with a dict in your program is easier as the meaning of every value is implied by the keyword and adding a new keyword can not disturb the other keywords.
+ * You can combine multiple result values from the data-list into one value. For instance a date and a time into a full datetime value. Or if there are two or more possible locations in the page from where a specific value can be found you can select the first valid one from a list of descending quality. Also the functions in [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]] are more about basic data extraction. Here you can add all kind of specialized custom functions.  
+
+A **Link data_def** dict contains at least one of four keywords. The first one found in this order will be used. Successive primary keywords (except for **"default"**) are ignored.
+####Primary keywords
+ 1. **"varid"**: It must contain an integer value that is an index in the provided **linkdata** list. If an invalid index is supplied a warning is issued. Next to **"varid"** the following secondary keywords are recognized and handled in order:
+   * **"max length"**
+   * **"min length"**
+   * **"regex"**
+   * **"type"**
+   * **"calc"**
+ 1. **"funcid"**: It must contain an integer value pointing to a Link function, where numbers up to 99 are reserved for system provided functions and higher numbers can be used for self defined functions. A number pointing to a none-existing function will result in a warning. If you want to create your own functions, follow the scheme as in the example further down. To prevent warnings about empty return values, because for instance it handles mailing you some message, give it a **fid** of 200 or higher.  
+Next to **"funcid"** a **"data"** keyword containing a list of data to be delivered to the function can be added. Every item in the list can be either a **Link data_def** dict or a concrete data-value. There is no limit other than that of your system on the level of nesting of the function calls. Next to **"funcid"** and **"data"** the following secondary keywords are recognized and handled in order:
+   * **"regex"**
+   * **"type"**
+   * **"calc"**
+ 1. **"value"**: Returns the containing value.
+ 1. **"default"**: When none of the three above returns a valid value this containing value is returned. By default None and "" are seen as invalid, but you can change this list through the **"empty-values"** data_def keyword. It must contain a list, but that can be an empty one.
+
+####Secundary keywords
+ * **"max length"** and **"min length"**:  
+You can limit the maximum and minimum value or length of a variable. With int and float values this is done on their value. str, unicode, list and dict values are tested on their length. If they are to big, small, short or long None is returned and a warning is issued.
+ * **"regex"**: This must contain a valid regex returning at least one valid group and is applied to the result of the coexisting **"varid"** or **"funcid"**. On failure None is returned and a warning is issued.
+ * **"type"**: Must contain a string value. Forces the returning value of the coexisting **"varid"** or **"funcid"** to be of this type. On failure None is returned and a warning is issued. An invalid type only raises a warning, but is further ignored. Valid values are: 
+   * **"string"**: Apply: unicode(value)
+   * **"lower"**: Apply: unicode(value).lower()
+   * **"upper"**: Apply: unicode(value).upper()
+   * **"capitalize"**: Apply: unicode(value).capitalize()
+   * **"int"**: Apply: int(value)
+   * **"float"**: Apply: float(value)
+   * **"bool"**: Apply: bool(value)
+ * **"calc"**: Contains a dict with one or more of the below keywords with an int or float value.
+   * **"multiplier"**: 
+   * **"divider"**: 
+
+Example add_on_link_functions implementation:
+```
+from DataTreeGrab import DataTreeShell, is_data_value, data_value
+
+class DataTree(DataTreeShell):
+    def __init__(self, data_def, warnaction = "default"):
+        <My own initialisation code>
+        DataTreeShell.__init__(self, data_def, warnaction = warnaction, warngoal = <My own logger>)
+        <My own code to overrule any default initialization>
+        
+    add_on_link_functions(self, fid, data = None, default = None):
+        if fid == 101:
+            <My own link_function 101>
+            return <My return value>
+
+        elif link == 201:
+            <My own link_function 201 that does not give a return value>
+            return None
+```
+
+####Available Link functions
