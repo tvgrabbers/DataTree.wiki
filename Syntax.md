@@ -23,7 +23,7 @@ The node to start any search. By default the root-node.
 
 ##The classes
 
-###DataTreeGrab.DATAtree([output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
+####DataTreeGrab.DATAtree([output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
 
 This is the class [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]] and [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
  * **.print_searchtree** = False  
@@ -83,7 +83,7 @@ Calls the [[DataTreeGrab.is_data_value|Syntax#datatreegrabis_data_valuesearchpat
  * **.data_value**(searchpath, [dtype = None, default = None])  
 Calls the [[DataTreeGrab.data_value|Syntax#datatreegrab.data_valuesearchpath-searchtree-dtype--none-default--none]] function with the data_def as searchtree 
 
-###DataTreeGrab.HTMLtree(data[, autoclose_tags=[], print_tags=False, output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
+####DataTreeGrab.HTMLtree(data[, autoclose_tags=[], print_tags=False, output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
 This is the wrapper around `DATAtree` to read in the HTMLpage and to deal with the specific HTML properties. It contains the following additional properties:
  * **.print_tags** = print_tags  
 Debug setting. If set to True the result of parsing through the HTML page is send to .fle
@@ -94,14 +94,14 @@ The root node from where to build the tree
  * **.start_node** = self.root  
 The node to start any search
 
-###DataTreeGrab.JSONtree(data[, output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
+####DataTreeGrab.JSONtree(data[, output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
 This is the wrapper around `DATAtree` to read in the JSONpage and to deal with the specific JSON properties. At present it only accepts, trough the jsonparser, converted data.  It contains the following additional properties:
  * **.root** = JSONnode(self, data, key='ROOT')  
 The root node from where to build the tree.
  * **.start_node** = self.root  
 The node to start any search
 
-###DataTreeGrab.DATAnode(dtree[, parent=None])
+####DataTreeGrab.DATAnode(dtree[, parent=None])
 The basic node definition, containing the basic properties and several search function. In part these are empty functions defined in the subClasses.
  * **.dtree** = dtree
  * **.parent** = parent
@@ -125,7 +125,7 @@ Retrieve the value for the [[final node_def|data_def_language#the-final-node_def
  * **.print_node**([print_all=False])  
 Used by the print_tree function and the show_result property
 
-###DataTreeGrab.HTMLnode(dtree[, data=None, parent=None])
+####DataTreeGrab.HTMLnode(dtree[, data=None, parent=None])
  * **.tag** = u''
  * **.text** = u''
  * **.tail** = u''
@@ -135,7 +135,7 @@ Used by the print_tree function and the show_result property
  * **.get_attribute**(name)
  * **.is_attribute**(name[, value=None])
 
-###DataTreeGrab.JSONnode(dtree[, data=None, parent=None, key=None])
+####DataTreeGrab.JSONnode(dtree[, data=None, parent=None, key=None])
  * **.type** = "value"
  * **.key** = key
  * **.keys** = []
@@ -143,11 +143,11 @@ Used by the print_tree function and the show_result property
  * **.value** = None
  * **.get_child**(key)
 
-###DataTreeGrab.NULLnode()
-###DataTreeGrab.DataTreeShell(data_def, data = None, warnaction = "default", warngoal = sys.stderr)
+####DataTreeGrab.NULLnode()
+####DataTreeGrab.DataTreeShell(data_def, data = None, warnaction = "default", warngoal = sys.stderr)
 This is a wrapper around [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]] and [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]]. It allows for extraction of an url, autodetects on whether the data is JSON or HTML and has functionality to further process the datalists coming out of the tree to a dict. Hereby you can combine multiple values, add your own functions etc.
 
-###DataTreeGrab.version()
+####DataTreeGrab.version()
 A function returning a tuple with:
  1. The name
  1. major version number
@@ -157,11 +157,11 @@ A function returning a tuple with:
  1. boolean on whether it is beta
  1. boolean on whether it is alfa
 
-###DataTreeGrab.is_data_value(searchpath, searchtree, [dtype = None, empty_is_false = False])
+####DataTreeGrab.is_data_value(searchpath, searchtree, [dtype = None, empty_is_false = False])
 This function searches **searchtree** following the keywords in **searchpath**. **searchtree** is a dict/list tree like a **data_def**, **searchpath** is a list of string/integer keys. If the requested value exists it is checked on its type against **dtype**. If **dtype** is None any type suffices except a None/null value. If **empty_is_false** is set to True an empty string, list or dict is also seen as invalid. It returns either True or False. Next to valid Python types **dtype** also accepts the strings "string" and "list". 
  * If dtype = float an int type will also give True. 
  * str, unicode or 'string' will accept both str and unicode values
  * list, tuple or 'list' will accept both list and tuple values
 
-###DataTreeGrab.data_value(searchpath, searchtree, [dtype = None, default = None])
+####DataTreeGrab.data_value(searchpath, searchtree, [dtype = None, default = None])
 This function first calls the above function and on True will return the value. On False it will return **default** if set. Else if dtype = str, unicode, dict, list or tupple an empty string, dict or list is returned.
