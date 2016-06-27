@@ -32,7 +32,7 @@ Each value in the dict is evaluated according to the [[The data_def language URL
 ####.init_data(data[, init_start_node = True])
 If you call the class with a value for **data**, this gets called on class initialization. Else you call it once you have retrieved your data or if you want to use the same **data_def** on another data-set.  
 It initializes a new DATAtree object and places it in the **.currentree** attribute. If the data is a list or dict it call JSONtree(). If it is a string starting wit **"<"** it calls HTMLtree(). In the later case you can use the **"autoclose-tags"** keyword in your **data_def** to supply a list of tags to autoclose. If your HTML data consists out of more than one HTML tree, you need to encapsulate it into a single root tag. Set the **"enclose-with-html-tag"** keyword value in **data_def** to True to add a leading **"<html>"** and a trailing **"</html>"** to the datastring. If neither HTML nor JSON data is recognized, nothing is done.  
-Next it copies its own values for the debug settings of **.show_result** and **.print_searchtree** to the new DATAtree object and runs its **.check_data_def()** function. Last if **init_start_node** is set to True it runs its **.find_start_node()** function.
+Next it copies its own values for the debug settings of **.show_result** and **.print_searchtree** to the new DATAtree object and runs its **.check_data_def(data_def)** function. Last if **init_start_node** is set to True it runs its **.find_start_node()** function.
 
 ####.extract_datalist([init_start_node = False])
 
