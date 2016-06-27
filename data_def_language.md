@@ -209,7 +209,7 @@ Split a string value and return a list. Define the character to split on with th
 This can be relevant if this node can not be used to select the keynodes, because it is to high up in the tree.
 
 ##The data_def language URL extension
-To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#url_functionsurlid-data--None]] you can use function calls. They can be used in the **"url"**, **"url-header"** and **"url-data"** keywords.  
+To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#url_functionsurlid-data--None]] you can use function calls. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
 Functions are numbered, where numbers up to 99 are reserved for system functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below.  
 ```
 from DataTreeGrab import DataTreeShell, is_data_value, data_value
