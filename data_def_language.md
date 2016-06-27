@@ -210,7 +210,7 @@ This can be relevant if this node can not be used to select the keynodes, becaus
 
 ##The data_def language URL extension
 To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#url_functionsurlid-data--None]] you can use function calls. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
-Functions are numbered, where numbers up to 99 are reserved for system functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below.  
+Functions are numbered, where numbers up to 99 are reserved for system functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below. You can use your own keywords in **data_def** and the **url_data** dict. We however suggest to prefix them with **user-**. This to prevent clashing with future extensions.  
 ```
 from DataTreeGrab import DataTreeShell, is_data_value, data_value
 
