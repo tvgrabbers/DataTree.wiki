@@ -213,24 +213,7 @@ This can be relevant if this node can not be used to select the keynodes, becaus
 
 ##The data_def language URL extension
 To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] you can use function calls. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
-Example:
-```
-{
-    "url":["http://services.vrt.be/epg/schedules/", 11],
-    "data-format":"application/json",
-    "encoding":"utf-8",
-    "accept-header":"application/vnd.epg.vrt.be.schedule_3.1+json",
-    "url-data":{
-        "channel_code":["channel"],
-        "type":"day"},
-    "url-date-format":"%Y%m%d",
-    "data":{
-        "total-item-count":[{"key":"totalResults", "default": 0}],
-        "page-item-count":[{"key":"entryCount", "default": 0}],
-        ...
-    }
-}
-```
+[[An example URL definition.|examples#example-7]]  
 Functions are numbered, where numbers up to 99 are reserved for system provided functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below. You can use your own keywords in **data_def** and the **url_data** dict. We however suggest to prefix them with **user-**. This to prevent clashing with future extensions.  
 ```
 from DataTreeGrab import DataTreeShell, is_data_value, data_value
@@ -286,7 +269,7 @@ This has two advantages:
  * Working with a dict in your program is easier as the meaning of every value is implied by the keyword and adding a new keyword can not disturb the other keywords.
  * You can combine multiple result values from the data-list into one value. For instance a date and a time into a full datetime value. Or if there are two or more possible locations in the page from where a specific value can be found you can select the first valid one from a list of descending quality. Also the functions in [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]] are more about basic data extraction. Here you can add all kind of specialized custom functions.  
 
-A **Link data_def** dict contains at least one of four keywords. The first one found in this order will be used. Successive primary keywords (except for **"default"**) are ignored.
+A **Link data_def** dict contains at least one of four keywords. The first one found in this order will be used. Successive primary keywords (except for **"default"**) are ignored. [[Some Link data_defs examples.|examples#example-8]]
 ####Primary keywords
  1. **"varid"**: It must contain an integer value that is an index in the provided **linkdata** list. If an invalid index is supplied a warning is issued. Next to **"varid"** the following secondary keywords are recognized and handled in order:
    * **"max length"**
