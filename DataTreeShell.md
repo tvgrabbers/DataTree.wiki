@@ -17,6 +17,14 @@ It takes the following attributes:
 This gets called on class initialization. But if you want to apply another **data_def** to the same data, call this function to reinitialize. If no **data_def** is supplied the current one is reinitialized. It sets the timezone, current_date and reads in the **"empty-values"** keyword. This is later used by the [[.link_values()|DataTreeShell#link_valueslinkdata]] function. If the **.searchtree** attribute was already initialized (through the [[.init_data()|DataTreeShell#init_datadata-init_start_node--true]] function) the [[.searchtree.check_data_def()|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]] function is called and if **init_start_node** = True also the [[.searchtree.find_start_node()|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]] function.
 
 ###.get_url([url_data = None])
+This function returns a 5 part tuple containg:
+ 1. An URL extracted from the **"url"** keyword in **data_def**.
+If it returns a string, this is literally return. If it is a list every item is evaluated according to the [[The data_def language URL extension|data_def_language#the-data_def-language-url-extension]] and concatenated into a single string.
+ 1. An encoding string (e.g. "utf-8" or "iso-8859-1") extracted from the **"encoding"** keyword in **data_def**.
+ 1. 
+A dict of header items and values or an Accept header string (e.g. "application/json", "text/html" or whatever that site expects)
+ 1. A dict with post data items and values
+ 1. True/False on whether this URL will return JSON
 
 ###.url_functions(urlid[, data = None])
 
