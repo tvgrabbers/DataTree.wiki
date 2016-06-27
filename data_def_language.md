@@ -225,7 +225,7 @@ class DataTree(DataTreeShell):
             <My own url_function 101>
             return <My return value>
 ```
-A function call consists of a list with the first item being the function number followed by data-items used by that function. In all current applications a function not needing data can also be called with just the number. If the first list item is not an integer, function 0 is assumed.  
+A function call consists of a list with the first item being the function number followed by data-items used by that function. In all current applications a function not needing data can also be called with just the number. **Any string values will be taken as literal values!** If the first list item is not an integer, function 0 is assumed.  
 A function can use several sources of data to determine what output to return:
  * A value supplied by your **data_def**
  * A value supplied through the **url_data** dict supplied on calling [[DataTreeShell.get_url(url_data)|DataTreeShell#url_functionsurlid-data--None]].
