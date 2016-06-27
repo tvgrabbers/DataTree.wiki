@@ -213,6 +213,24 @@ This can be relevant if this node can not be used to select the keynodes, becaus
 
 ##The data_def language URL extension
 To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] you can use function calls. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
+Example:
+```
+{
+    "url":["http://services.vrt.be/epg/schedules/", 11],
+    "data-format":"application/json",
+    "encoding":"utf-8",
+    "accept-header":"application/vnd.epg.vrt.be.schedule_3.1+json",
+    "url-data":{
+        "channel_code":["channel"],
+        "type":"day"},
+    "url-date-format":"%Y%m%d",
+    "data":{
+        "total-item-count":[{"key":"totalResults", "default": 0}],
+        "page-item-count":[{"key":"entryCount", "default": 0}],
+        ...
+    }
+}
+```
 Functions are numbered, where numbers up to 99 are reserved for system provided functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below. You can use your own keywords in **data_def** and the **url_data** dict. We however suggest to prefix them with **user-**. This to prevent clashing with future extensions.  
 ```
 from DataTreeGrab import DataTreeShell, is_data_value, data_value
@@ -243,15 +261,6 @@ A function can use several sources of data to determine what output to return:
  * **4**: Returns a range. Uses no extra values in data. Uses **url_data["count"]** and **url_data["cnt-offset"]** and from your **data_def** **"default-item-count"** and **"item-range-splitter"**. **"default-item-count"** is the default for **url_data["count"]** and itself like **url_data["cnt-offset"]** defaults to `0`. **"item-range-splitter"** defaults to `"-"`.  
 It returns a range from `url_data["cnt-offset"] * url_data["count"] + 1` to `url_data["cnt-offset"] * url_data["count"] + url_data["count"]`, the two values being separated by **"item-range-splitter"**. So with a **cnt-offset** of 0, a **count** of 100 and the default splitter, `"1-100"` is returned. Raising **count** by one will return `"101-200"`  
 If your returning page holds a value for The number of items in the page use the **"page-item-count"** keyword to hold a **path_def** to it. The same for the total number and the **"total-item-count"** keyword. You can use these values to calculate any next page fetch (currentree here is the name of the DataTreeShell object). E.g.:
-```
-{
-   "data":{
-        "total-item-count":[{"key":"totalResults", "default": 0}],
-        "page-item-count":[{"key":"entryCount", "default": 0}],
-        ...
-    }
-}
-```
 ```
 total_item_count = currentree.searchtree.find_data_value(currentree.data_value(['data',"total-item-count"],list))
 current_item_count = currentree.searchtree.find_data_value(currentree.data_value(['data',"page-item-count"],list))
