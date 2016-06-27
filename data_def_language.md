@@ -253,6 +253,13 @@ If your returning page holds a value for The number of items in the page use the
 total_item_count = currentree.searchtree.find_data_value(currentree.data_value(['data',"total-item-count"],list))
 current_item_count = currentree.searchtree.find_data_value(currentree.data_value(['data',"page-item-count"],list))
 ```
+Another system that for instance ttvdb.com uses is to number the pages:
+```
+"first-page":[{"key":"links"},{ "key": "first"}],
+"last-page":[{"key":"links"},{ "key": "last"}],
+"next-page":[{"key":"links"},{ "key": "next"}],
+"previous-page":[{"key":"links"},{ "key": "prev"}],
+```
  * **11**: Returns a date value. Uses 1 key-value in data pointing to a value in the **url_data** dict, defaulting to **"offset"**. This is an integer giving the days from the **current_day** as set with the [[DataTreeShell.set_current_date()|DataTreeShell#-set_current_datecdate--none]] function. Further from your **data_def** are used: **"url-date-type"** defaulting to `0`, **"url-date-format"** defaulting to `None`, **"url-date-multiplier"** defaulting to `1` and **"url-weekdays"** defaulting to an empty list.  
 **"url-date-type"** determines in what format the date is returned:
    * 0 If a valid format string is supplied through the **"url-date-format"** keyword that is used to format the date. Else the offset value in **url_data["offset"]** is returned.
