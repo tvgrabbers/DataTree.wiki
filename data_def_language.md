@@ -212,7 +212,7 @@ Split a string value and return a list. Define the character to split on with th
 This can be relevant if this node can not be used to select the keynodes, because it is to high up in the tree.
 
 ##The data_def language URL extension
-To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] you can use function calls. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.
+To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] you can use function calls. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
 [[An example URL definition.|examples#example-6]]  
 Functions are numbered, where numbers up to 99 are reserved for system provided functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below. You can use your own keywords in **data_def** and the **url_data** dict. We however suggest to prefix them with **user-**. This to prevent clashing with future extensions.  
 ```
@@ -269,7 +269,8 @@ This has two advantages:
  * Working with a dict in your program is easier as the meaning of every value is implied by the keyword and adding a new keyword can not disturb the other keywords.
  * You can combine multiple result values from the data-list into one value. For instance a date and a time into a full datetime value. Or if there are two or more possible locations in the page from where a specific value can be found you can select the first valid one from a list of descending quality. Also the functions in [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]] are more about basic data extraction. Here you can add all kind of specialized custom functions.  
 
-A **Link data_def** dict contains at least one of four keywords. The first one found in this order will be used. Successive primary keywords (except for **"default"**) are ignored. [[Some Link data_defs examples.|examples#example-7]]
+A **Link data_def** dict contains at least one of four keywords. The first one found in this order will be used. Successive primary keywords (except for **"default"**) are ignored.  
+[[Some Link data_defs examples.|examples#example-7]]
 ####Primary keywords
  1. **"varid"**: It must contain an integer value that is an index in the provided **linkdata** list. If an invalid index is supplied a warning is issued. Next to **"varid"** the following secondary keywords are recognized and handled in order:
    * **"max length"**
@@ -323,3 +324,14 @@ class DataTree(DataTreeShell):
 [[The tvgrabpyAPI add_on_link_functions.|examples#example-8]]
 
 ####Available Link functions
+ * **0**: Strip data[1] from the end of data[0] if present and make sure it's unicode
+ * **2**: Concatenate string-parts in data and make sure it's unicode
+ * **3**: Get 1 or more parts of a path in data[0]. data[1] is an integer or a list of integers pointing to the index(es) of the resulting list after the split. Concatenate the parts again with a "/".
+ * **4**: Combine a date and time value
+ * **5**: Return True (or data[2]) if data[1] is present in data[0], else False (or data[3])
+ * **6**: Compare the values 0 and 1 returning 2 (or True) if equal, 3 (or False) if unequal and 4 (or None) if one of them is None.
+ * **7**: Return string data[1] (if present) on data[0] being True. Else data[2]
+ * **8**: Return the longest not empty text value
+ * **9**: Return the first not empty value
+ * **10**: look for item 2 in list 0 and return the corresponding value in list1, If not found return item 3 (or None)
+ * **11**: look for item 1 in the keys from dict 0 and return the corresponding value
