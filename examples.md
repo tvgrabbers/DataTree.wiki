@@ -3,9 +3,9 @@
 [[Linking two tags as a name/value pair.|examples#example-3]]  
 [[Using the "member-off" keyword.|examples#example-4]]  
 [[Using the "previous" and "last" keywords.|examples#example-5]]  
-[[My add_on_link_functions|examples#example-6]]  
-[[An URL defenition.|examples#example-7]]  
-[[Some Link data_defs.|examples#example-8]]  
+[[An URL defenition.|examples#example-6]]  
+[[Some Link data_defs.|examples#example-7]]  
+[[My add_on_link_functions|examples#example-8]]  
 
 ##Example 1
 Example of linking to a subdata-list in JSON
@@ -201,6 +201,44 @@ And the following `data_def`:
 ]}
 ```
 ##Example 6
+An URL defenition
+```
+{
+    "url":["http://services.vrt.be/epg/schedules/", 11],
+    "data-format":"application/json",
+    "encoding":"utf-8",
+    "accept-header":"application/vnd.epg.vrt.be.schedule_3.1+json",
+    "url-data":{
+        "channel_code":["channel"],
+        "type":"day"},
+    "url-date-format":"%Y%m%d",
+    "data":{
+        "total-item-count":[{"key":"totalResults", "default": 0}],
+        "page-item-count":[{"key":"entryCount", "default": 0}],
+        ...
+    }
+}
+```
+##Example 7
+Some Link data_defs.
+```
+{
+    "data":{
+        ...
+    },
+    "values":{
+        "start-time":{"funcid":4, "data":[{"varid": 2},{"varid": 3},0]},
+        "episode title":{"funcid":11, "data":[{"varid": 6}, "aflevering"],"regex":"\\d*/?\\d* ?(.*)"},
+        "episode":{"funcid":11, "data":[{"varid": 6}, "aflevering"],"regex":"(\\d*)/.*", "type":"int", "default":null},
+        "episodecount":{"funcid":11, "data":[{"varid": 6}, "aflevering"],"regex":"\\d*/?(\\d*).*", "type":"int", "default":null},
+        "rerun":{"funcid":5, "data":[{"funcid":11, "data":[{"varid": 6},"bijzonderheden"]},"herhaling"]},
+        "subgenre":{"funcid":11, "data":[{"varid": 5}, "genre"], "max length":25},
+        "star-rating":{"funcid":11, "data":[{"varid":1},"rating"], "calc":{"multiplier":2.5}}
+    }
+}
+
+```
+##Example 8
 The add_on_link_functions used in tvgrabpyAPI.
 ```
 from DataTreeGrab import DataTreeShell, is_data_value, data_value
@@ -555,42 +593,4 @@ class DataTree(DataTreeShell):
         except:
             self.config.log([self.config.text('fetch', 69, ('link', fid, self.source.source)), traceback.format_exc()], 1)
             return default
-```
-##Example 7
-An URL defenition
-```
-{
-    "url":["http://services.vrt.be/epg/schedules/", 11],
-    "data-format":"application/json",
-    "encoding":"utf-8",
-    "accept-header":"application/vnd.epg.vrt.be.schedule_3.1+json",
-    "url-data":{
-        "channel_code":["channel"],
-        "type":"day"},
-    "url-date-format":"%Y%m%d",
-    "data":{
-        "total-item-count":[{"key":"totalResults", "default": 0}],
-        "page-item-count":[{"key":"entryCount", "default": 0}],
-        ...
-    }
-}
-```
-##Example 8
-Some Link data_defs.
-```
-{
-    "data":{
-        ...
-    },
-    "values":{
-        "start-time":{"funcid":4, "data":[{"varid": 2},{"varid": 3},0]},
-        "episode title":{"funcid":11, "data":[{"varid": 6}, "aflevering"],"regex":"\\d*/?\\d* ?(.*)"},
-        "episode":{"funcid":11, "data":[{"varid": 6}, "aflevering"],"regex":"(\\d*)/.*", "type":"int", "default":null},
-        "episodecount":{"funcid":11, "data":[{"varid": 6}, "aflevering"],"regex":"\\d*/?(\\d*).*", "type":"int", "default":null},
-        "rerun":{"funcid":5, "data":[{"funcid":11, "data":[{"varid": 6},"bijzonderheden"]},"herhaling"]},
-        "subgenre":{"funcid":11, "data":[{"varid": 5}, "genre"], "max length":25},
-        "star-rating":{"funcid":11, "data":[{"varid":1},"rating"], "calc":{"multiplier":2.5}}
-    }
-}
-
 ```
