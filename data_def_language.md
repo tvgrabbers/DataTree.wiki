@@ -53,7 +53,7 @@ Special characters sometimes need to be escaped. Be aware that if you read in yo
 A `path_def` is a list of [[node_def|data_def_language#node_def]]s. When walking through this list every [[node_def|data_def_language#node_def]] is evaluated to a list of zero or more nodes relative to the current node. On every node in this list the next [[node_def|data_def_language#node_def]] is applied, until either no node is found or the last [[node_def|data_def_language#node_def]] is reached. In the end this results in a list of zero or more nodes. In special situations this can be the [[NULLnode()|Syntax#datatreegrabnullnode]]. If relevant the final [[node_def|data_def_language#node_def]] can contain data_manipulation functions and a pointer to the kind of data to be fetched. If missing this will be for HTML the `text` property and for JSON the `value` property. This [[final node_def|data_def_language#the-final-node_def]] can be either a separate one without node selection parameters or can be contained in the last [[node_def|data_def_language#node_def]].
 
 ##node_def
-A `node_def` is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]] or [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]]:  
+A `node_def` is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] or [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]]:  
 ###Generic:
 ####"path":`<keyword>`
 This can have the following values:
@@ -107,7 +107,7 @@ Return this text, but only if the node was found.
 ####"attr":`<name>`
 Return the content of the named attribute.
 ####"select":`<keyword>`
-Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]] or a [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] it can select one of the following properties:
+Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] or a [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] it can select one of the following properties:
  * "index"
  * "tag"
  * "text"
@@ -161,7 +161,7 @@ Apply:
 Apply:  
 `date = self.timezone.localize(datetime.datetime.strptime(value, dts))`  
 `value = self.utc.normalize(date.astimezone(self.utc))`  
-Where `dts` is either defined within the `node_def` through the **"datetimestring"** keyword or **self.datetimestring** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]]. Also **self.timezone** is the value defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]] defaulting to UTC.  
+Where `dts` is either defined within the `node_def` through the **"datetimestring"** keyword or **self.datetimestring** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]]. Also **self.timezone** is the value defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]] defaulting to UTC.  
  * **"time"**  
 Apply:  
 ` t = re.split(ts, value)`  
@@ -169,8 +169,8 @@ Followed by depending of the number of values returned:
 `value = datetime.time(int(t[0]), int(t[1]))`  
 or:  
 ` value = datetime.time(int(t[0]), int(t[1]), int(t[2][:2]))`  
-Where `ts` is either defined within the `node_def` through the **"time-splitter"** keyword or **self.time_splitter** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]].  
-With version 1.1 this can also be a 12 hour time. To that effect you use the **"time-type"** keyword or **self.time_type** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]]. This is a list with as first value either 24 or 12. If set to 12 the second and third value can be the string used for **am** and **pm**. For instance: [12, "am", "pm"]
+Where `ts` is either defined within the `node_def` through the **"time-splitter"** keyword or **self.time_splitter** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]].  
+With version 1.1 this can also be a 12 hour time. To that effect you use the **"time-type"** keyword or **self.time_type** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]]. This is a list with as first value either 24 or 12. If set to 12 the second and third value can be the string used for **am** and **pm**. For instance: [12, "am", "pm"]
  * **"timedelta"**  
 Apply:  
 `value = datetime.timedelta(seconds = int(value))`  
@@ -202,14 +202,14 @@ A simpler variant to the **"ascii-replace"** function:
  * **"list"**  
 Force the value to be a list. Use this in combination with a **"path":"all"** in a **values** **path_def** to force an empty or single value to also return as a an empty list or a list with a single item.
  * **"str-list"** (version 1.1)  
-Split a string value and return a list. Define the character to split on with the **"str-list-splitter"** keyword or use the default value in **self.str_list_splitter** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]].
+Split a string value and return a list. Define the character to split on with the **"str-list-splitter"** keyword or use the default value in **self.str_list_splitter** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]].
 
 ####"member-off":`<value_filters key-value>`
-[[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]] contains a property **self.value_filters**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing keynode is flagged invalid and dumped. Further value searching around this keynode is stoped. See [[Example 4|examples#example-4]].  
+[[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]] contains a property **self.value_filters**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing keynode is flagged invalid and dumped. Further value searching around this keynode is stoped. See [[Example 4|examples#example-4]].  
 This can be relevant if this node can not be used to select the keynodes, because it is to high up in the tree.
 
 ##The data_def language URL extension
-To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#url_functionsurlid-data--None]] you can use function calls. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
+To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] you can use function calls. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
 Functions are numbered, where numbers up to 99 are reserved for system functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below. You can use your own keywords in **data_def** and the **url_data** dict. We however suggest to prefix them with **user-**. This to prevent clashing with future extensions.  
 ```
 from DataTreeGrab import DataTreeShell, is_data_value, data_value
@@ -232,7 +232,7 @@ class DataTree(DataTreeShell):
 A function call consists of a list with the first item being the function number followed by data-items used by that function. In all current applications a function not needing data can also be called with just the number. **Any string values will be taken as literal values!** If the first list item is not an integer, function 0 is assumed.  
 A function can use several sources of data to determine what output to return:
  * A value supplied by your **data_def**
- * A value supplied through the **url_data** dict supplied on calling [[DataTreeShell.get_url(url_data)|DataTreeShell#url_functionsurlid-data--None]].
+ * A value supplied through the **url_data** dict supplied on calling [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]].
  * A value supplied in the function call in your **data_def**. This often is a pointer to data in the **url_data** dict.  
 
 Available system functions are:
