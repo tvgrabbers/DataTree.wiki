@@ -101,7 +101,7 @@ The root node from where to build the tree.
  * **.start_node** = self.root  
 The node to start any search
 
-####DataTreeGrab.DATAnode(dtree[, parent=None])
+####DataTreeGrab.DATAnode(dtree[, parent = None])
 The basic node definition, containing the basic properties and several search function. In part these are empty functions defined in the subClasses.
  * **.dtree** = dtree
  * **.parent** = parent
@@ -125,24 +125,24 @@ Retrieve the value for the [[final node_def|data_def_language#the-final-node_def
  * **.print_node**([print_all=False])  
 Used by the print_tree function and the show_result property
 
-####DataTreeGrab.HTMLnode(dtree[, data=None, parent=None])
+####DataTreeGrab.HTMLnode(dtree[, data = None, parent = None])
  * **.tag** = u''
  * **.text** = u''
  * **.tail** = u''
  * **.attributes** = {}
- * **.match_node**([tag=None, attributes=None, [[node_def|data_def_language#node_def]]=None, link_values=None])
+ * **.match_node**([tag=None, attributes = None, [[node_def|data_def_language#node_def]] = None, link_values = None])
  * **.get_child**(self, tag = None, attributes = None)
  * **.get_attribute**(name)
- * **.is_attribute**(name[, value=None])
+ * **.is_attribute**(name[, value = None])
 
-####DataTreeGrab.JSONnode(dtree[, data=None, parent=None, key=None])
+####DataTreeGrab.JSONnode(dtree[, data = None, parent = None, key = None])
  * **.type** = "value"
  * **.key** = key
  * **.keys** = []
  * **.key_index** = {}
  * **.value** = None
  * **.get_child**(key)
-
+ * **.match_node**([[[node_def|data_def_language#node_def]] = None, link_values = None, last_node_def = False])
 ####DataTreeGrab.NULLnode()
 ####DataTreeGrab.DataTreeShell(data_def, data = None, warnaction = "default", warngoal = sys.stderr)
 This is a wrapper around [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]] and [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]]. It allows for extraction of an url, autodetects on whether the data is JSON or HTML and has functionality to further process the datalists coming out of the tree to a dict. Hereby you can combine multiple values, add your own functions etc.
