@@ -66,21 +66,21 @@ See the [["member-off"|data_def_language#member-off]] keyword
 See the [["str-list"|data_def_language#type]] keyword  
 
 And some functions:
- * **.set_timezone**([timezone = None])  
+##### .set_timezone([timezone = None])  
 Set the timezone to be used. timezone can be either a tzinfo object or a valid timezone string like "Europe/Amsterdam". If no timezone is given the data_def is queried for a timezone keyword, defaulting to "UTC". If an invalid timezone is given a warning is set and "UTC" is used. This function is automatically called on initialization.
- * **.set_current_date**([cdate= None])  
+##### .set_current_date([cdate = None])  
 Set the default date to be used by the several datetime functions. This can be a datetime.datetime object, a datetime.date object or an ordinal. If no value is given `self.timezone.normalize(datetime.datetime.now(pytz.utc).astimezone(self.timezone)).date()` is used. This function is automatically called on initialization.
- * **.check_data_def**([[data_def|data_def_language#the-data_def-language]])  
+##### .check_data_def(data_def)  
 Store a data_def and extract any values to fill the above properties.  
- * **.find_start_node**([[[data_def|data_def_language#the-data_def-language]]=None])  
+##### .find_start_node([data_def = None])  
 By default the start_node for any search is the root. This function lets you define another start_node. It looks in `data_def` for an "init-path" keyword containing a [[path_def|data_def_language#path_def]] leading to the new start_node. If [[data_def|data_def_language#the-data_def-language]] is omitted an earlier stored data_def is used.  
- * **.find_data_value**([[path_def|data_def_language#path_def]][, start_node=None, link_values=None])  
+##### .find_data_value(path_def[, start_node = None, link_values = None])  
 This function lets you extract a list of zero or more data-values and is used by the next function. [[path_def|data_def_language#path_def]] is a list of [[node_def|data_def_language#node_def]]s to follow. `start_node` if undefined is either the root or the one set through the above function. If defined it should be one of the DATAnodes in the tree. `link_values` is used to store values during a search as defined by the "link" keyword.
- * **.extract_datalist**([[[data_def|data_def_language#the-data_def-language]]=None])  
+##### .extract_datalist([data_def = None])  
 This is the main function. It looks in data_def for first the "key-path" keyword to find the keynodes and next the "values" keyword to find the corresponding values. A list of multiple "key-path", "values" sets can be contained within the "iter" keyword. If [[data_def|data_def_language#the-data_def-language]] is omitted an earlier stored data_def is used
- * **.is_data_value**(searchpath, [dtype = None, empty_is_false = False])  
+##### .is_data_value(searchpath, [dtype = None, empty_is_false = False])  
 Calls the [[DataTreeGrab.is_data_value|Syntax#datatreegrabis_data_valuesearchpath-searchtree-dtype--none-empty_is_false--false]] function with the data_def as searchtree
- * **.data_value**(searchpath, [dtype = None, default = None])  
+##### .data_value(searchpath, [dtype = None, default = None])  
 Calls the [[DataTreeGrab.data_value|Syntax#datatreegrab.data_valuesearchpath-searchtree-dtype--none-default--none]] function with the data_def as searchtree 
 
 ####DataTreeGrab.HTMLtree(data[, autoclose_tags=[], print_tags=False, output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
