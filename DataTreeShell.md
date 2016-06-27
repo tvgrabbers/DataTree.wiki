@@ -1,10 +1,10 @@
 #The DataTreeShell wrapper class
 This is a wrapper class around [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]]/[[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]]/[[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]]. It offers some pre- and post-processing functionality and auto-selection between JSON and HTML. The DATAtree once initialized can be accessed trough the **.searchtree** attribute. While the DATAtree classes focus on the data to be read into the tree, DataTreeShell focussus on the data_def with data extraction into and out of the tree being one of the functions.  
 The following functions in [[DATAtree|Syntax#datatreegrabdatatreeoutputsysstdout-warnaction--default-warngoal--sysstderr]] are also available here. See there for a description:
- * **.set_timezone([timezone = None])**
- * **.set_current_date([cdate = None])**
- * **.is_data_value(¨searchpath[, dtype = None, empty_is_false = False])**
- * **.data_value(¨searchpath[, dtype = None, default = None])**
+#####  * .set_timezone([timezone = None])
+#####  * .set_current_date([cdate = None])
+#####  * .is_data_value(¨searchpath[, dtype = None, empty_is_false = False])
+#####  * .data_value(¨searchpath[, dtype = None, default = None])
 
 It takes the following attributes:
  * **data_def** Mandatory
