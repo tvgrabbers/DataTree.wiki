@@ -218,11 +218,15 @@ class DataTree(DataTreeShell):
     def __init__(self, data_def, warnaction = "default"):
         <My own initialisation code>
         DataTreeShell.__init__(self, data_def, warnaction = warnaction, warngoal = <My own logger>)
-        <My own code to overrule any default initialization
+        <My own code to overrule any default initialization>
         
     def add_on_url_functions(self, urlid, data = None):
         if urlid = 101:
             <My own url_function 101>
+            return <My return value>
+
+        elif urlid = 102:
+            <My own url_function 102>
             return <My return value>
 ```
 A function call consists of a list with the first item being the function number followed by data-items used by that function. In all current applications a function not needing data can also be called with just the number. **Any string values will be taken as literal values!** If the first list item is not an integer, function 0 is assumed.  
