@@ -1,9 +1,9 @@
 [[Linking to a subdata-list in JSON|examples#example-1]]  
 [[Using index to go the the next item.|examples#example-2]]  
 [[Linking two tags as a name/value pair.|examples#example-3]]  
-[[An example of using the "member-off" keyword.|examples#example-4]]: 
-[[Using the "previous" and "last" keywords.|examples#example-5]]: 
-[[My add_on_link_functions|examples#example-6]]: 
+[[An example of using the "member-off" keyword.|examples#example-4]]  
+[[Using the "previous" and "last" keywords.|examples#example-5]]  
+[[My add_on_link_functions|examples#example-6]]  
 
 ##Example 1
 Example of linking to a subdata-list in JSON
