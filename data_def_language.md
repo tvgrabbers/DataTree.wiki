@@ -209,5 +209,38 @@ Split a string value and return a list. Define the character to split on with th
 This can be relevant if this node can not be used to select the keynodes, because it is to high up in the tree.
 
 ##The data_def language URL extension
+To extract URL data with the [[DataTreeGrab.get_url()|DataTreeShell#url_functionsurlid-data--None]] you can use function calls. They can be used in the **"url"**, **"url-header"** and **"url-data"** keywords.  
+Functions are numbered, where numbers up to 99 are reserved for system functions and higher nubers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below.  
+```
+from DataTreeGrab import DataTreeShell, is_data_value, data_value
+
+class DataTree(DataTreeShell):
+    def __init__(self, data_def, warnaction = "default"):
+        <My own initialisation code>
+        DataTreeShell.__init__(self, data_def, warnaction = warnaction, warngoal = <My own logger>)
+        <My own code to overrule any default initialization
+        
+    def add_on_url_functions(self, urlid, data = None):
+        if urlid = 101:
+            <My own url_function 101>
+            return <My return value>
+```
+A function call consists of a list with the first item being the function number followed by data-items used by that function. In all current applications a function not needing data can also be called with just the number. If the first list item is not an integer, function 0 is assumed.  
+A function can use several sources of data to determine what output to return:
+ * A value supplied by your **data_def**
+ * A value supplied through the **url_data** dict supplied on calling [[DataTreeShell.get_url(url_data)|DataTreeShell#url_functionsurlid-data--None]].
+ * A value supplied in the function call in your **data_def**. This often is a pointer to data in the **url_data** dict.  
+
+Available system functions are:
+ * **0**: Needs one string value, being a data-key in the **url_data** dict, whose value is returned. For example `[0, "datavalue"]` will return the value in `url_data["datavalue"]`. If the key does not exists in url_data a warning is issued. As said before, you can leave out the number 0 and just call `["datavalue"]`. If you just call 0 or [0] a key value of "url-var" is assumed, so if it exists `url_data["url-var"]` is returned.
+ * **4**: Returns a range. Uses no extra values in data. Uses **url_data["count"]** and **url_data["cnt-offset"]** and from your **data_def** **"default-item-count"** and **"item-range-splitter"**. **"default-item-count"** is the default for **url_data["count"]** and itself like **url_data["cnt-offset"]** defaults to `0`. **"item-range-splitter"** defaults to `"-"`.  
+It returns a range from `url_data["cnt-offset"] * url_data["count"] + 1` to `url_data["cnt-offset"] * url_data["count"] + url_data["count"]`, the two values being separated by **"item-range-splitter"**. So with a **cnt-offset** of 0, a **count** of 100 and the default splitter, `"1-100"` is returned. Raising **count** by one will return `"101-200"`
+ * **11**: Returns a date value. Uses 1 key-value in data pointing to a value in the **url_data** dict, defaulting to **"offset"**. This is an integer giving the days from the **current_day** as set with the [[DataTreeShell.set_current_date()|DataTreeShell#-set_current_datecdate--none]] function. Further from your **data_def** are used: **"url-date-type"** defaulting to `0`, **"url-date-format"** defaulting to `None`, **"url-date-multiplier"** defaulting to `1` and **"url-weekdays"** defaulting to an empty list.  
+**"url-date-type"** determines in what format the date is returned:
+   * 0 If a valid format string is supplied through the **"url-date-format"** keyword that is used to format the date. Else the offset value in **url_data["offset"]** is returned.
+   * 1 A timestamp is returned multiplied by the value in the **"url-date-multiplier"** keyword.
+   * 2 The numerical weekday is determined with Monday being 0. If the **"url-weekdays"** returns a list of exactly 7 items the value representing that weekday is returned, else the number. These can be any string or integer value, so if you need weeknumbers 1 through 7 starting on Sunday fill **"url-weekdays"** with [2,3,4,5,6,7,1].
+ * **14**: Returns a date range. Uses 2 key-values in data pointing to a value in the **url_data** dict, defaulting to **"start"** and **"end"**. These are two integers giving the days from the **current_day** as set with the [[DataTreeShell.set_current_date()|DataTreeShell#-set_current_datecdate--none]] function. Further from your **data_def** are used: **"url-date-type"** defaulting to `0`, **"url-date-format"** defaulting to `None`, **"url-date-multiplier"** defaulting to `1` and **"url-weekdays"** defaulting to an empty list and **"date-range-splitter"** defaulting to `"~"`.  
+Two dates as described in function **11** are returned separated by the string in **"date-range-splitter"**
 
 ##The data_def language Link extension
