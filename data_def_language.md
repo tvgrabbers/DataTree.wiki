@@ -238,7 +238,21 @@ A function can use several sources of data to determine what output to return:
 Available system functions are:
  * **0**: Needs one string value, being a data-key in the **url_data** dict, whose value is returned. For example `[0, "datavalue"]` will return the value in `url_data["datavalue"]`. If the key does not exists in url_data a warning is issued. As said before, you can leave out the number 0 and just call `["datavalue"]`. If you just call 0 or [0] a key value of "url-var" is assumed, so if it exists `url_data["url-var"]` is returned.
  * **4**: Returns a range. Uses no extra values in data. Uses **url_data["count"]** and **url_data["cnt-offset"]** and from your **data_def** **"default-item-count"** and **"item-range-splitter"**. **"default-item-count"** is the default for **url_data["count"]** and itself like **url_data["cnt-offset"]** defaults to `0`. **"item-range-splitter"** defaults to `"-"`.  
-It returns a range from `url_data["cnt-offset"] * url_data["count"] + 1` to `url_data["cnt-offset"] * url_data["count"] + url_data["count"]`, the two values being separated by **"item-range-splitter"**. So with a **cnt-offset** of 0, a **count** of 100 and the default splitter, `"1-100"` is returned. Raising **count** by one will return `"101-200"`
+It returns a range from `url_data["cnt-offset"] * url_data["count"] + 1` to `url_data["cnt-offset"] * url_data["count"] + url_data["count"]`, the two values being separated by **"item-range-splitter"**. So with a **cnt-offset** of 0, a **count** of 100 and the default splitter, `"1-100"` is returned. Raising **count** by one will return `"101-200"`  
+If your returning page holds a value for The number of items in the page use the **"page-item-count"** keyword to hold a **path_def** to it. The same for the total number and the **"total-item-count"** keyword. You can use these values to calculate any next page fetch. E.g.:
+```
+{
+   "data":{
+        "total-item-count":[{"key":"totalResults", "default": 0}],
+        "page-item-count":[{"key":"entryCount", "default": 0}],
+        ...
+    }
+}
+```
+```
+total_item_count = currentree.searchtree.find_data_value(currentree.data_value(['data',"total-item-count"],list))
+current_item_count = currentree.searchtree.find_data_value(currentree.data_value(['data',"page-item-count"],list))
+```
  * **11**: Returns a date value. Uses 1 key-value in data pointing to a value in the **url_data** dict, defaulting to **"offset"**. This is an integer giving the days from the **current_day** as set with the [[DataTreeShell.set_current_date()|DataTreeShell#-set_current_datecdate--none]] function. Further from your **data_def** are used: **"url-date-type"** defaulting to `0`, **"url-date-format"** defaulting to `None`, **"url-date-multiplier"** defaulting to `1` and **"url-weekdays"** defaulting to an empty list.  
 **"url-date-type"** determines in what format the date is returned:
    * 0 If a valid format string is supplied through the **"url-date-format"** keyword that is used to format the date. Else the offset value in **url_data["offset"]** is returned.
