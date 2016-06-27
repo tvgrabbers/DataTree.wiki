@@ -320,5 +320,6 @@ class DataTree(DataTreeShell):
             <My own link_function 201 that does not give a return value>
             return None
 ```
+[[The tvgrabpyAPI add_on_link_functions.|examples#example-6]]
 
 ####Available Link functions
