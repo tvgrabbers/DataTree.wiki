@@ -1,8 +1,10 @@
 #The data_def language
 * [[Escaping special characters|data_def_language#escaping-special-characters]]  
-* [[The path_def|data_def_language#path_def]]  
-* [[The node_def|data_def_language#node_def]]  
-  * [[The final node_def|data_def_language#the-final-node_def]]  
+* [[The path_def|data_def_language#the-path_def]]  
+* [[The node_def  selection statements|data_def_language#the-node_def]]  
+* [[The final node_def|data_def_language#the-final-node_def]]  
+  * [[Data extraction statements|data_def_language#data-extraction-statements]]  
+  * [[Data manipulation statements|data_def_language#data-manipulation-statements]]  
 * [[The data_def language URL extension|data_def_language#the-data_def-language-url-extension]]  
   * [[Available URL functions|data_def_language#available-url-functions]]  
 * [[The data_def language Link extension|data_def_language#the-data_def-language-link-extension]]  
@@ -52,10 +54,10 @@ This is a different one from the **"values"** keyword contained within the **"da
 ##Escaping special characters
 Special characters sometimes need to be escaped. Be aware that if you read in your **data_def** through the JSON parser, you might have to double escape. for instance: `"split":[["/",-1],["\\.",0]]` (to get a name without the path or the extension). For the splitting in Python you need to escape the dot, but the escape is removed by the JSON parser. If you create your **data_def** as a Python dict/list structure a single escape suffices.
 
-##path_def
+##The path_def
 A [[path_def|Glossary#path_def]] is a list of [[node_defs|Glossary#node_def]]. When walking through this list every [[node_def|Glossary#node_def]] is evaluated to a list of zero or more nodes relative to the current node. On every node in this list the next [[node_def|Glossary#node_def]] is applied, until either no node is found or the last [[node_def|Glossary#node_def]] is reached. In the end this results in a list of zero or more nodes. In special situations this can be the [[NULLnode()|Syntax#datatreegrabnullnode]]. If relevant the final [[node_def|Glossary#node_def]] can contain data_manipulation functions and a pointer to the kind of data to be fetched. If missing this will be for HTML the `text` property and for JSON the `value` property. This [[final node_def|data_def_language#the-final-node_def]] can be either a separate one without node selection parameters or can be contained in the last [[node_def|Glossary#node_def]].
 
-##node_def
+##The node_def
 A [[node_def|Glossary#node_def]] is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] or [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]]:  
 ###Generic:
 ####"path":`<keyword>`
@@ -103,7 +105,7 @@ Select the child(s) containing these key/value pairs in the dict. Be aware of th
 
 ##The final node_def
 or the data definition in the last [[node_def|Glossary#node_def]] in a [[key_def|Glossary#key_def]] or [[value_def|Glossary#value_def]]. This can either be joined with the last actual node definition or in a separate last [[node_def|Glossary#node_def]]. The same language is used to define a [[link-value|Glossary#link-value]] and a [[name-value|Glossary#name-value]].  
-###Selection statements
+###Data extraction statements
 First there is the selection of what data is returned. Only one selection can be made. If you need multiple values from this node use a separate [[value_def|Glossary#value_def]] for each value. If omitted this defaults to `"select":"text"` for HTML and `"select":"value"` for JSON. This both if no selection statement is given or an invalid value is given to "select". The first in the order listed below will be used and any later one ignored. The resulting value can be string, numeric, boolean or None/null. 
 ####"value":`<text>`
 Return this text, but only if the node was found.
