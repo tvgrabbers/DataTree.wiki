@@ -7,7 +7,7 @@ A [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] at [dat
 ####key_def 
 A [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] at [data][key-path] defining the relative path against the [[root-node|Glossary#root-node]]
  to find a set of [[key-nodes|Glossary#key-node]] to further extract data from through the [[value_def|Glossary#value_def]]
-###link_def
+####link_def
 A dict in [values] within the [[data_def|Glossary#data_def]] following the [[Link extension to the data_def language|data_def_language#the-dat_def-language-link-extension]] defining a data value 
 ####node_def
 A dict mostly as part of a [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] defining a node within a DATAtree
