@@ -1,7 +1,7 @@
 #The data_def language
 * [[Escaping special characters|data_def_language#escaping-special-characters]]  
 * [[The path_def|data_def_language#the-path_def]]  
-* [[The node_def|data_def_language#the-node_def]]  
+* [[Node selection statements|data_def_language#node-selection-statements]]    
 * [[The final node_def|data_def_language#the-final-node_def]]  
   * [[Data extraction statements|data_def_language#data-extraction-statements]]  
   * [[Data manipulation statements|data_def_language#data-manipulation-statements]]  
@@ -62,7 +62,7 @@ A [[path_def|Glossary#path_def]] is a list of [[node_defs|Glossary#node_def]] an
 
 When walking through this list every [[node_def|Glossary#node_def]] is evaluated to a list of zero or more nodes relative to the current node. On every node in this list the next [[node_def|Glossary#node_def]] is applied, until either no node is found or the last [[node_def|Glossary#node_def]] is reached. In the end this results in a list of zero or more nodes. In special situations this can be the [[NULLnode()|Syntax#datatreegrabnullnode]]. In a [[key_def|Glossary#key_def]] or a [[value_def|Glossary#value_def]] the final [[node_def|Glossary#node_def]] can contain data_manipulation functions and a pointer to the kind of data to be fetched. If missing this will be for HTML the `text` property and for JSON the `value` property. This [[final node_def|data_def_language#the-final-node_def]] can be either a separate one without node selection parameters or can be contained in the last [[node_def|Glossary#node_def]].
 
-##The node_def
+##Node selection statements
 A [[node_def|Glossary#node_def]] is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] or [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]]:  
 ###Generic:
 ####"path":`<keyword>`
