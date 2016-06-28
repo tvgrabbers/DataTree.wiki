@@ -1,7 +1,7 @@
 #The data_def language
 * [[Escaping special characters|data_def_language#escaping-special-characters]]  
 * [[The path_def|data_def_language#the-path_def]]  
-* [[The node_def  selection statements|data_def_language#the-node_def]]  
+* [[The node_def|data_def_language#the-node_def]]  
 * [[The final node_def|data_def_language#the-final-node_def]]  
   * [[Data extraction statements|data_def_language#data-extraction-statements]]  
   * [[Data manipulation statements|data_def_language#data-manipulation-statements]]  
