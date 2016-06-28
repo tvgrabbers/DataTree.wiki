@@ -1,12 +1,12 @@
 #The data_def language
-[[Escaping special characters|data_def_language#escaping-special-characters]]  
-[[path_def|data_def_language#path_def]]  
-[[node_def|data_def_language#node_def]]  
-[[The final node_def|data_def_language#the-final-node_def]]  
-[[The data_def language URL extension|data_def_language#the-data_def-language-url-extension]]  
-[[Available URL functions|data_def_language#available-url-functions]]  
-[[The data_def language Link extension|data_def_language#the-data_def-language-link-extension]]  
-[[Available Link functions|data_def_language#available-link-functions]]
+* [[Escaping special characters|data_def_language#escaping-special-characters]]  
+* [[The path_def|data_def_language#path_def]]  
+* [[The node_def|data_def_language#node_def]]  
+  * [[The final node_def|data_def_language#the-final-node_def]]  
+* [[The data_def language URL extension|data_def_language#the-data_def-language-url-extension]]  
+  * [[Available URL functions|data_def_language#available-url-functions]]  
+* [[The data_def language Link extension|data_def_language#the-data_def-language-link-extension]]  
+  * [[Available Link functions|data_def_language#available-link-functions]]
 
 [[data_def|Glossary#data_def]] is a dict containing a **"data"** keyword which can contain the following keywords. Unknown keywords will be ignored:
    * **"init-path"** containing a [[path_def|Glossary#path_def]] (also called the [[init_def|Glossary#init_def]]) to the [[start-node|Glossary#start-node]]. If it results in more then one end-node, only the first one will be used.
