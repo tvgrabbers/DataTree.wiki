@@ -16,6 +16,8 @@ A node within a [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnacti
 A dict in **["values"]** within the [[data_def|Glossary#data_def]] following the [[Link extension to the data_def language|data_def_language#the-dat_def-language-link-extension]] defining a data value 
 ####node_def
 A dict mostly as part of a [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] defining a node within a DATAtree
+####NULLnode
+A special return value on a [[DATAnode|Glossary#datanode]] search request. While a return value of None can mean that the node was found but returned None on the final value request. NULLnode means there is no Node to request a value from or to reference to for further searches. It only contains a value attribute with a value of None. It is used as a special return value, when looking for further data values in reference to a [[key-node|Glossary#key-node]] does invalidate that [[key-node|Glossary#key-node]]. At present only possible through a [["member-off"|data_def_language#"member-offvalue_filters-key-value]] statement
 ####path_def
 A set of [[node_defs|Glossary#node_def]] within a [[data_def|Glossary#data_def]] defining the path to a node. The last [[node_def|Glossary#node_def]] normally will also contain details on what data to extract from that node
 ####root-node
