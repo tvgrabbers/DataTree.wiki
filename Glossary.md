@@ -50,7 +50,7 @@
 ####accept-header
 An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It can hold the accept string to use with an URL and returned by the [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] function.
 ####autoclose-tags
-An optional list value in the root of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] to initializing an [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]].
+An optional list value in the root of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] to initializing an [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]]. This is a list of HTML tags that might neither be self-closing nor have a closing tag.
 ####child_index
 Within a [[DATAtree|Glossary#datatree]] every [[DATAnode|Glossary#datanode]] can have zero or more child-nodes. They are indexed from zero up. This is called the child_index and can be used to select a child-node. In a JSON dict this value has no real meaning as in the intermediate Python dict stage the order is randomized. In the future we will add an adapted JSON-decoder that will bypass this stage decoding strait into a [[DATAtree|Glossary#datatree]].
 ####current_date
