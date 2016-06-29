@@ -1,20 +1,84 @@
 #Glossary
+[[accept-header|Glossary#accept-header]]  
+[[autoclose-tags|Glossary#autoclose-tags]]  
+[[child_index|Glossary#child_index]]  
+[[data_def|Glossary#data_def]]  
+[[data-format|Glossary#data-format]]  
+[[DATAnode|Glossary#datanode]]  
+[[DATAtree|Glossary#datatree]]  
+[[date-range-splitter|Glossary#date-range-splitter]]  
+[[date-sequence|Glossary#date-sequence]]  
+[[date-splitter|Glossary#date-splitter]]  
+[[datetimestring|Glossary#datetimestring]]  
+[[default-item-count|Glossary#default-item-count]]  
+[[empty-values|Glossary#empty-values]]  
+[[enclose-with-html-tag|Glossary#enclose-with-html-tag]]  
+[[encoding|Glossary#encoding]]  
+[[init_def|Glossary#init_def]]  
+[[item-range-splitter|Glossary#item-range-splitter]]  
+[[key_def|Glossary#key_def]]  
+[[key-node|Glossary#key-node]]  
+[[link_def|Glossary#link_def]]  
+[[link-value|Glossary#link-value]]  
+[[month-names|Glossary#month-names]]  
+[[name-value|Glossary#name-value]]  
+[[node_def|Glossary#node_def]]  
+[[NULLnode|Glossary#nullnode]]  
+[[path_def|Glossary#path_def]]  
+[[relative-weekdays|Glossary#relative-weekdays]]  
+[[root-node|Glossary#root-node]]  
+[[start-node|Glossary#start-node]]  
+[[str-list-splitter|Glossary#str-list-splitter]]  
+[[time-splitter|Glossary#time-splitter]]  
+[[time-type|Glossary#time-type]]  
+[[timezone|Glossary#timezone]]  
+[[URL_def|Glossary#URL_def]]  
+[[url|Glossary#url]]  
+[[url-data|Glossary#url-data]]  
+[[url-date-format|Glossary#url-date-format]]  
+[[url-date-multiplier|Glossary#url-date-multiplier]]  
+[[url-date-type|Glossary#url-date-type]]  
+[[url-header|Glossary#url-header]]  
+[[url-type|Glossary#url-type]]  
+[[url-weekdays|Glossary#url-weekdays]]  
+[[value_def|Glossary#value_def]]  
+[[value-filters|Glossary#value-filters]]  
+[[weekdays|Glossary#weekdays]]  
+
+####accept-header
+An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It can hold the accept string to use with an URL and returned by the [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] function.
+####autoclose-tags
+An optional list value in the root of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] to initializing an [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]].
 ####child_index
 Within a [[DATAtree|Glossary#datatree]] every [[DATAnode|Glossary#datanode]] can have zero or more child-nodes. They are indexed from zero up. This is called the child_index and can be used to select a child-node. In a JSON dict this value has no real meaning as in the intermediate Python dict stage the order is randomized. In the future we will add an adapted JSON-decoder that will bypass this stage decoding strait into a [[DATAtree|Glossary#datatree]].
 ####data_def
 A JSON or JSON oriented data file defining a HTML or JSON site and how to extract the desired data from it through a [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]]. It consists of several [[path_defs|Glossary#path_def]] and [[node_def|Glossary#node_def]] defining how and where to locate the data. It also can contain several [[URL_defs|Glossary#link_def]] to define the URL and [[link_defs|Glossary#link_def]] for post-processing the found data.
+####data-format
+An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]] holding a web data format string like "text/html" or "application/json"
 ####DATAnode
 A class object containing the associated data from a point in a [[DATAtree|Glossary#datatree]] class object. It is aware of its parents, children and siblings. It represents either a HTML-tag, A JSON-dict, a JSON-list or a JSON-value. See [[DATAnode|Syntax#datatreegrabdatanodedtree-parent--none]], [[HTMLnode|Syntax#datatreegrabhtmlnodedtree-data--none-parent--none]], [[JSONnode|Syntax#datatreegrabjsonnodedtree-data--none-parent--none-key--none]] and [[NULLnode|Syntax#datatreegrabnullnode]] for a class description.
 ####DATAtree 
 A class object containing either a HTML or a JSON datapage in the form of a tree of [[DATAnodes|Glossary#datanode]] where every node is aware of its surrounding nodes making it possible to walk the tree in search of desired data. This allows for a unified way to extract data without any need for the receiving application to be aware of where or how the data is extracted. Any changes in de source data only need adaptation of the [[data_def|Glossary#data_def]] which could at need be retrieved in its latest version from for instance a web-location. See [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]], [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] and [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] for a class description.
+####date-range-splitter
+An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 14 to hold the character to separate the two dates in a date range. It defaults to "~".
 ####date-sequence
 An optional list of characters in the root of the [[data_def|Glossary#data_def]] extracted into the date_sequence parameter of the [[DATAtree|Glossary#datatree]]. It represent the order of items after splitting a date value on the [[date-splitter|Glossary#date-splitter]] character. Only "m", "d", "y" are used. Any other value means to ignore this part of the date value. For instance a weekday. It defaults to `["y","m","d"]`. It also can be added to a [[node_def|Glossary#node_def]] to ad-hoc overrule the default.
 ####date-splitter
 An optional string value in the root of the [[data_def|Glossary#data_def]] extracted into the date_splitter parameter of the [[DATAtree|Glossary#datatree]]. It represent the character to use for splitting a date value into its components. It defaults to `"-"`. It also can be added to a [[node_def|Glossary#node_def]] to ad-hoc overrule the default.
 ####datetimestring
 An optional string value in the root of the [[data_def|Glossary#data_def]] extracted into the datetimestring parameter of the [[DATAtree|Glossary#datatree]]. It can be used to recognize a datetime value using the datetime.datetime.strptime() function. It defaults to u"%Y-%m-%d %H:%M:%S". It also can be added to a [[node_def|Glossary#node_def]] to ad-hoc overrule the default.
+####default-item-count
+An optional integer value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 4 to hold the default length of a range. It defaults to 0.
+####empty-values
+An optional list in the root value of the [[data_def|Glossary#data_def]] used by [[the Link extension to the data_def language|data_def_language#the-dat_def-language-link-extension]]
+####enclose-with-html-tag
+An optional boolean in the root value of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]]. If set to True an HTML page will be encosed with a `<html>` and a `</html>` tag before passing it to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]]. This is needed if the page does not consist out of a single tree.
+####encoding
+An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]] holding the codeset (for instance "utf-8") that is used for the webside returned by the URL.
 ####init_def.
 A [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] at **["data"]["init-path"]** defining how to locate the [[start-node|Glossary#start-node]] to start any search.
+####item-range-splitter
+An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 4 to hold the character to separate the two values in a range. It defaults to "-".
 ####key_def 
 A [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] at **["data"]["key-path"]** or **["data"]["iter"]["key-path"]** defining the relative path against the [[start-node|Glossary#start-node]]
  to find a set of [[key-nodes|Glossary#key-node]] to further extract data from through the associated [[value_defs|Glossary#value_def]].
@@ -48,8 +112,24 @@ An optional string value in the root of the [[data_def|Glossary#data_def]] extra
 An optional list in the root of the [[data_def|Glossary#data_def]] extracted into the time-type parameter of the [[DATAtree|Glossary#datatree]]. The first item should be either 24 or 12 indicating a 24 hour or a 12 hour time system. If 12 is specified it can be followed by the string values indicating "am" and "pm" defaulting to those. It defaults to [24]. It also can be added to a [[node_def|Glossary#node_def]] to ad-hoc overrule the default.
 ####timezone
 An optional string in the root of the [[data_def|Glossary#data_def]] like "Europe/Amsterdam" indicating a timezone. The coresponding datetime.tzinfo object is extracted into the timezone parameter of the [[DATAtree|Glossary#datatree]]. It defaults to "UTC".
+####url
+An optional list or string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. When it is a list the items can be either literal string values or an [[URL_def|Glossary#link_def]] whose return value will be concatenated with the strings to form a complete URL string.
+####url-data
+An optional dict in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It holds the post-data items to return when calling the [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] function. Every dict key can hold either a literal string value or an [[URL_def|Glossary#link_def]]
+####url-date-format
+An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 11 and 14 to hold a format string used when [[url-date-type|Glossary#url-date-type]] is set to 0. It defaults to None implying to return the relative offset to today.
+####url-date-multiplier
+An optional integer value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 11 and 14 to hold a multiplication factor for the timestamp returned when [[url-date-type|Glossary#url-date-type]] is set to 1. It defaults to 1.
+####url-date-type
+An optional integer value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 11 and 14 to define the date format to be used. It defaults to 0.
 ####URL_def
 A dict following the [[URL extension to the data_def language|data_def_language#the-dat_def-language-url-extension]] defining a data value. This is a simple implementation of the [[Link extension to the data_def language|data_def_language#the-dat_def-language-link-extension]] and is used to define part of an URL, an url Header or url post-data.
+####url-header
+An optional dict in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It holds the header items to return when calling the [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] function. Every dict key can hold either a literal string value or an [[URL_def|Glossary#link_def]]
+####url-type
+An integer value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. Not jet used.
+####url-weekdays
+An optional list in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 11 and 14 to hold a list of the 7 weekdays starting with Monday to return when [[url-date-type|Glossary#url-date-type]] is set to 2. If it is empty the weeknumber is returned. It can also hold a different numbering. It has no default.
 ####value_def
 A [[path_def|Glossary#path_def]] at **["data"]["values"]** or **["data"]["iter"]["values"]** defining the data to extract for every [[key-node|Glossary#key-node]].  
 If you want to select independent data-values from the [[DATAtree|Glossary#datatree]] through the [[.find_data_value()|Syntax#find_data_valuepath_def-start_node--none-link--values--none]] function, the same syntax is used.
