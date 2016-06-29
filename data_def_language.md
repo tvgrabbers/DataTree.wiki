@@ -1,7 +1,7 @@
 #The data_def language
 * [[Escaping special characters|data_def_language#escaping-special-characters]]  
 * [[The path_def|data_def_language#the-path_def]]  
-* [[Node selection statements|data_def_language#node-selection-statements]]    
+* [[Node selection statements|data_def_language#node-selection-statements]]  
 * [[The final node_def|data_def_language#the-final-node_def]]  
   * [[Data extraction statements|data_def_language#data-extraction-statements]]  
   * [[Data manipulation statements|data_def_language#data-manipulation-statements]]  
@@ -17,7 +17,7 @@
    * **"values"** containing a list of [[path_defs|Glossary#path_def]] (also each called a [[value_def|Glossary#value_def]]) to the data values to be linked to every [[key-node|Glossary#key-node]]. They are numberd from 1 up, with the [[key-node|Glossary#key-node]] itself being number 0. If it results in multiple end-values, they will be contained within a list.
    * [["--remark--"|data_def_language#--remark--text]]  
 
-Next to the "data" keyword it can contain the following property values. They are used in several data manipulation functions:
+Next to the **"data"** keyword it can contain the following property values. They are used in several data manipulation functions:
  * **"[[month-names|Glossary#month-names]]"** No default
  * **"[[weekdays|Glossary#weekdays]]"** No default
  * **"[[relative-weekdays|Glossary#relative-weekdays]]"** No default
@@ -30,31 +30,31 @@ Next to the "data" keyword it can contain the following property values. They ar
  * **"[[value-filters|Glossary#value-filters]]"** No default
  * **"[[str-list-splitter|Glossary#str-list-splitter]]"** Defaults to `"\|"`
 
-If you use the [[DataTreeShell|DataTreeShell]] wrapper class, some more keywords are recognized on the root-level of the **data_def**. They will be further explained there.
- * **"url"** A string or a list
- * **"url-type"** An integer, not jet used.
- * **"accept-header"** A string
- * **"url-header"** A dict
- * **"url-data"** A dict
- * **"encoding"** A string
- * **"data-format"** A string
- * **"url-date-type"** Defaults to `0`
- * **"url-date-format"** A format string. Defaults to `None`
- * **"url-date-multiplier"** Defaults to `1`
- * **"url-weekdays"** A list
- * **"default-item-count"** Defaults to`0`
- * **"item-range-splitter"** Defaults to `"-"`
- * **"date-range-splitter"** Defaults to `"~"`
- * **"autoclose-tags"** A list
- * **"enclose-with-html-tag"** Defaults to `False`
+If you use the [[DataTreeShell|DataTreeShell]] wrapper class, some more keywords are recognized on the root-level of the **[[data_def|Glossary#data_def]]**. They will be further explained there.
+ * **"[[url|Glossary#url]]"** A string or a list
+ * **"[[url-type|Glossary#url-type]]"** An integer, not jet used.
+ * **"[[accept-header|Glossary#accept-header]]"** A string
+ * **"[[url-header|Glossary#url-header]]"** A dict
+ * **"[[url-data|Glossary#url-data]]"** A dict
+ * **"[[encoding|Glossary#encoding]]"** A string
+ * **"[[data-format|Glossary#data-format]]"** A string
+ * **"[[url-date-type|Glossary#url-date-type]]"** Defaults to `0`
+ * **"[[url-date-format|Glossary#url-date-format]]"** A format string. Defaults to `None`
+ * **"[[url-date-multiplier|Glossary#url-date-multiplier]]"** Defaults to `1`
+ * **"[[url-weekdays|Glossary#url-weekdays]]"** A list
+ * **"[[default-item-count|Glossary#default-item-count]]"** Defaults to`0`
+ * **"[[item-range-splitter|Glossary#item-range-splitter]]"** Defaults to `"-"`
+ * **"[[date-range-splitter|Glossary#date-range-splitter]]"** Defaults to `"~"`
+ * **"[[autoclose-tags|Glossary#autoclose-tags]]"** A list
+ * **"[[enclose-with-html-tag|Glossary#enclose-with-html-tag]]"** Defaults to `False`
  * **"values"** A dict containg a set of [[link_defs|Glossary#link_def]].  
 This is a different one from the **"values"** keyword contained within the **"data"** keyword. See [[the data_def language Link extension|data_def_language#the-data_def-language-link-extension]] for a description.
- * **"empty-values"** Defaults to `[None, ""]`
+ * **"[[empty-values|Glossary#empty-values]]"** Defaults to `[None, ""]`
 
 ##Escaping special characters
-Special characters sometimes need to be escaped. Be aware that if you read in your **data_def** through the JSON parser, you might have to double escape. for instance: `"split":[["/",-1],["\\.",0]]` (to get a name without the path or the extension). For the splitting in Python you need to escape the dot, but the escape is removed by the JSON parser. If you create your **data_def** as a Python dict/list structure a single escape suffices.
+Special characters sometimes need to be escaped. Be aware that if you read in your **[[data_def|Glossary#data_def]]** through the JSON parser, you might have to double escape. for instance: `"split":[["/",-1],["\\.",0]]` (to get a name without the path or the extension). For the splitting in Python you need to escape the dot, but the escape is removed by the JSON parser. If you create your **[[data_def|Glossary#data_def]]** as a Python dict/list structure a single escape suffices.
 
-##The path_def
+##path_def
 A [[path_def|Glossary#path_def]] is a list of [[node_defs|Glossary#node_def]] and exists in several variants:
  * **[[init_def|Glossary#init_def]]**
  * **[[key_def|Glossary#key_def]]**
@@ -213,7 +213,7 @@ Split a string value and return a list. Define the character to split on with th
 This can be relevant if this node can not be used to select the [[key-nodes|Glossary#key-node]], because of its location in the tree or because it is shared by multiple [[key-nodes|Glossary#key-node]].
 
 ##The data_def language URL extension
-To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] you can use **[[URL_def|Glossary#URL_def]]** statements. They can be used in the **"url"** , **"url-header"** and **"url-data"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
+To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] you can use **[[URL_def|Glossary#URL_def]]** statements. They can be used in the **"[[url|Glossary#url]]"** , **"[[url-header|Glossary#url-header]]"** and **"[[url-data|Glossary#url-data]]"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
 [[An example URL definition.|examples#example-6]]  
 URL functions are numbered, where numbers up to 99 are reserved for system provided functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below. You can use your own keywords in [[data_def|Glossary#data_def]] and the **url_data** dict. We however suggest to prefix them with **user-**. This to prevent clashing with future extensions.  
 ```
@@ -242,8 +242,8 @@ A function can use several sources of data to determine what output to return:
 
 ####Available URL functions
  * **0**: Needs one string value, being a data-key in the **url_data** dict, whose value is returned. For example `[0, "datavalue"]` will return the value in `url_data["datavalue"]`. If the key does not exists in url_data a warning is issued. As said before, you can leave out the number 0 and just call `["datavalue"]`. If you just call 0 or [0] a key value of "url-var" is assumed, so if it exists `url_data["url-var"]` is returned.
- * **4**: Returns a range. Uses no extra values in data. Uses **url_data["count"]** and **url_data["cnt-offset"]** and from your **[[data_def|Glossary#data_def]]** **"default-item-count"** and **"item-range-splitter"**. **"default-item-count"** is the default for **url_data["count"]** and itself like **url_data["cnt-offset"]** defaults to `0`. **"item-range-splitter"** defaults to `"-"`.  
-It returns a range from `url_data["cnt-offset"] * url_data["count"] + 1` to `url_data["cnt-offset"] * url_data["count"] + url_data["count"]`, the two values being separated by **"item-range-splitter"**. So with a **cnt-offset** of 0, a **count** of 100 and the default splitter, `"1-100"` is returned. Raising **count** by one will return `"101-200"`  
+ * **4**: Returns a range. Uses no extra values in data. Uses **url_data["count"]** and **url_data["cnt-offset"]** and from your **[[data_def|Glossary#data_def]]** **"[[default-item-count|Glossary#default-item-count]]"** and **"[[item-range-splitter|Glossary#item-range-splitter]]"**. **"[[default-item-count|Glossary#default-item-count]]"** is the default for **url_data["count"]** and itself like **url_data["cnt-offset"]** defaults to `0`. **"[[item-range-splitter|Glossary#item-range-splitter]]"** defaults to `"-"`.  
+It returns a range from `url_data["cnt-offset"] * url_data["count"] + 1` to `url_data["cnt-offset"] * url_data["count"] + url_data["count"]`, the two values being separated by **"[[item-range-splitter|Glossary#item-range-splitter]]"**. So with a **cnt-offset** of 0, a **count** of 100 and the default splitter, `"1-100"` is returned. Raising **count** by one will return `"101-200"`  
 If your returning page holds a value for The number of items in the page use the **"page-item-count"** keyword to hold a [[path_def|Glossary#path_def]] pointing to it. The same for the total number and the **"total-item-count"** keyword. You can use these values to calculate any next page fetch (currentree here is the name of the DataTreeShell object). E.g.:
 ```
 total_item_count = currentree.searchtree.find_data_value(currentree.data_value(['data',"total-item-count"],list))
@@ -256,13 +256,13 @@ Another system that for instance ttvdb.com uses is to number the pages:
 "next-page":[{"key":"links"},{ "key": "next"}],
 "previous-page":[{"key":"links"},{ "key": "prev"}],
 ```
- * **11**: Returns a date value. Uses 1 key-value in data pointing to a value in the **url_data** dict, defaulting to **"offset"**. This is an integer giving the days from the **current_day** as set with the [[DataTreeShell.set_current_date()|DataTreeShell#-set_current_datecdate--none]] function. Further from your **[[data_def|Glossary#data_def]]** are used: **"url-date-type"** defaulting to `0`, **"url-date-format"** defaulting to `None`, **"url-date-multiplier"** defaulting to `1` and **"url-weekdays"** defaulting to an empty list.  
-**"url-date-type"** determines in what format the date is returned:
-   * 0 If a valid format string is supplied through the **"url-date-format"** keyword that is used to format the date. Else the offset value in **url_data["offset"]** is returned.
-   * 1 A timestamp is returned multiplied by the value in the **"url-date-multiplier"** keyword.
-   * 2 The numerical weekday is determined with Monday being 0. If the **"url-weekdays"** returns a list of exactly 7 items the value representing that weekday is returned, else the number. These can be any string or integer value, so if you need weeknumbers 1 through 7 starting on Sunday fill **"url-weekdays"** with [2,3,4,5,6,7,1].
- * **14**: Returns a date range. Uses 2 key-values in data pointing to values in the **url_data** dict, defaulting to **"start"** and **"end"**. These are two integers giving the days from the **current_day** as set with the [[DataTreeShell.set_current_date()|DataTreeShell#-set_current_datecdate--none]] function. Further from your **[[data_def|Glossary#data_def]]** are used: **"url-date-type"** defaulting to `0`, **"url-date-format"** defaulting to `None`, **"url-date-multiplier"** defaulting to `1` and **"url-weekdays"** defaulting to an empty list and **"date-range-splitter"** defaulting to `"~"`.  
-Two dates as described in function **11** are returned separated by the string in **"date-range-splitter"**
+ * **11**: Returns a date value. Uses 1 key-value in data pointing to a value in the **url_data** dict, defaulting to **"offset"**. This is an integer giving the days from the **current_day** as set with the [[DataTreeShell.set_current_date()|DataTreeShell#-set_current_datecdate--none]] function. Further from your **[[data_def|Glossary#data_def]]** are used: **"[[url-date-type|Glossary#url-date-type]]"** defaulting to `0`, **"[[url-date-format|Glossary#url-date-format]]"** defaulting to `None`, **"[[url-date-multiplier|Glossary#url-date-multiplier]]"** defaulting to `1` and **"[[url-weekdays|Glossary#url-weekdays]]"** defaulting to an empty list.  
+**"[[url-date-type|Glossary#url-date-type]]"** determines in what format the date is returned:
+   * 0 If a valid format string is supplied through the **"[[url-date-format|Glossary#url-date-format]]"** keyword that is used to format the date. Else the offset value in **url_data["offset"]** is returned.
+   * 1 A timestamp is returned multiplied by the value in the **"[[url-date-multiplier|Glossary#url-date-multiplier]]"** keyword.
+   * 2 The numerical weekday is determined with Monday being 0. If the **"[[url-weekdays|Glossary#url-weekdays]]"** returns a list of exactly 7 items the value representing that weekday is returned, else the number. These can be any string or integer value, so if you need weeknumbers 1 through 7 starting on Sunday fill **"[[url-weekdays|Glossary#url-weekdays]]"** with [2,3,4,5,6,7,1].
+ * **14**: Returns a date range. Uses 2 key-values in data pointing to values in the **url_data** dict, defaulting to **"start"** and **"end"**. These are two integers giving the days from the **current_day** as set with the [[DataTreeShell.set_current_date()|DataTreeShell#-set_current_datecdate--none]] function. Further from your **[[data_def|Glossary#data_def]]** are used: **"[[url-date-type|Glossary#url-date-type]]"** defaulting to `0`, **"[[url-date-format|Glossary#url-date-format]]"** defaulting to `None`, **"[[url-date-multiplier|Glossary#url-date-multiplier]]"** defaulting to `1` and **"[[url-weekdays|Glossary#url-weekdays]]"** defaulting to an empty list and **"[[date-range-splitter|Glossary#date-range-splitter]]"** defaulting to `"~"`.  
+Two dates as described in function **11** are returned separated by the string in **"[[date-range-splitter|Glossary#date-range-splitter]]"**
 
 ##The data_def language Link extension
 The **"values"** keyword at the root of your **[[data_def|Glossary#data_def]]** contains a dict with each keyword containing a **[[link_def|Glossary#link_def]]**. When calling [[DataTreeShell.link_values(linkdata)|DataTreeShell#link_valueslinkdata]] a dict with every **[[link_def|Glossary#link_def]]** replaced by its resulting value is returned. [[DataTreeShell.extract_datalist()|DataTreeShell#extract_datalistinit_start_node--false]] will do that with the data-lists associated with every [[key-node|Glossary#key-node]] as returned in DATAtree.result. The resulting list of dicts is placed in DataTreeShell.result.  
@@ -271,7 +271,7 @@ This has two advantages:
  * You can combine multiple result values from the data-list into one value. For instance a date and a time into a full datetime value. Or if there are two or more possible locations in the page from where a specific value can be found you can select the first valid one from a list of descending quality. Also the functions in [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]] are more about basic data extraction. Here you can add all kind of specialized custom functions.  
 
 A **[[link_def|Glossary#link_def]]** dict contains at least one of four keywords. The first one found in this order will be used. Successive primary keywords (except for **"default"**) are ignored.  
-[[Some Link data_defs examples.|examples#example-7]]
+[[Some Link_def examples.|examples#example-7]]
 ####Primary keywords
  1. **"varid"**: It must contain an integer value that is an index in the provided **linkdata** list. If an invalid index is supplied a warning is issued. Next to **"varid"** the following secondary keywords are recognized and handled in order:
    * **"max length"**
@@ -285,7 +285,7 @@ Next to **"funcid"** a **"data"** keyword containing a list of data to be delive
    * **"type"**
    * **"calc"**
  1. **"value"**: Returns the containing value.
- 1. **"default"**: When none of the three above returns a valid value this containing value is returned. By default None and "" are seen as invalid, but you can change this list through the **"empty-values"** keyword. It must contain a list, but that can be an empty one.
+ 1. **"default"**: When none of the three above returns a valid value this containing value is returned. By default None and "" are seen as invalid, but you can change this list through the **"[[empty-values|Glossary#empty-values]]"** keyword. It must contain a list, but that can be an empty one.
 
 ####Secundary keywords
  * **"max length"** and **"min length"**:  
