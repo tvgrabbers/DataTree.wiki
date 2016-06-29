@@ -1,6 +1,8 @@
 #Glossary
 [[accept-header|Glossary#accept-header]]  
 [[autoclose-tags|Glossary#autoclose-tags]]  
+[[current_date|Glossary#current_date]]  
+[[current_ordinal|Glossary#current_ordinal]]  
 [[child_index|Glossary#child_index]]  
 [[data_def|Glossary#data_def]]  
 [[data-format|Glossary#data-format]]  
@@ -51,6 +53,10 @@ An optional string value in the root of the [[data_def|Glossary#data_def]] part 
 An optional list value in the root of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] to initializing an [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]].
 ####child_index
 Within a [[DATAtree|Glossary#datatree]] every [[DATAnode|Glossary#datanode]] can have zero or more child-nodes. They are indexed from zero up. This is called the child_index and can be used to select a child-node. In a JSON dict this value has no real meaning as in the intermediate Python dict stage the order is randomized. In the future we will add an adapted JSON-decoder that will bypass this stage decoding strait into a [[DATAtree|Glossary#datatree]].
+####current_date
+This is determined on initialization of any [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] object but can also be set using their [[set_current_date()|Syntax#set_current_datecdate--none]] function. You can pass it any datetime.datetime, datetime.date or ordinal value to set it to another date than today. Next to the datetime.date object also the ordinal is stored in [[current_ordinal|Glossary#current_ordinal]] 
+####current_ordinal
+See [[current_date|Glossary#current_date]]
 ####data_def
 A JSON or JSON oriented data file defining a HTML or JSON site and how to extract the desired data from it through a [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]]. It consists of several [[path_defs|Glossary#path_def]] and [[node_def|Glossary#node_def]] defining how and where to locate the data. It also can contain several [[URL_defs|Glossary#link_def]] to define the URL and [[link_defs|Glossary#link_def]] for post-processing the found data.
 ####data-format
