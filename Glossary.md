@@ -27,8 +27,10 @@
 [[node_def|Glossary#node_def]]  
 [[NULLnode|Glossary#nullnode]]  
 [[path_def|Glossary#path_def]]  
+[[.print_searchtree|Glossery#print_searchtree]]  
 [[relative-weekdays|Glossary#relative-weekdays]]  
 [[root-node|Glossary#root-node]]  
+[[data_def|Glossary#data_def]]  
 [[start-node|Glossary#start-node]]  
 [[str-list-splitter|Glossary#str-list-splitter]]  
 [[time-splitter|Glossary#time-splitter]]  
@@ -104,10 +106,14 @@ A dict mostly as part of a [[path_def|Glossary#path_def]] within a [[data_def|Gl
 A class object used as a special return value on a [[DATAnode|Glossary#datanode]] search request. While a return value of None can mean that the node was found but returned None on the final value request. NULLnode means there is no Node to request a value from or to reference to for further searches. It only contains a value attribute with a value of None. It is used as a special return value, when looking for further data values in reference to a [[key-node|Glossary#key-node]] does invalidate that [[key-node|Glossary#key-node]]. At present only possible through a [["member-off"|data_def_language#member-offvalue_filters-key-value]] statement.
 ####path_def
 A set of [[node_defs|Glossary#node_def]] within a [[data_def|Glossary#data_def]] defining the path to a node. The last [[node_def|Glossary#node_def]] normally will also contain details on what data to extract from that node.
+####.print_searchtree
+A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]], [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] and [[DataTreeShell|DataTreeShell]]. If you set it to True the DATAtree will be printed to the file object set through the **output** startup attribute. This defaults to sys.stdout.
 ####relative-weekdays
-An optional dict in the root of the [[data_def|Glossary#data_def]]. For instance: "relative-weekdays":{"yesterday":-1,"today":0,"tomorrow":1}. The numbers are replaced with ordinals pointing to the right date and the values in [[weekdays|Glossary#weekdays]] are added pointing to today up to a week in the future. The resulting dict is placed in the relative-weekdays parameter of the [[DATAtree|Glossary#datatree]]. It can be used to translate a day to a date value. It has no default.
+An optional dict in the root of the [[data_def|Glossary#data_def]]. For instance: "relative-weekdays":{"yesterday":-1,"today":0,"tomorrow":1}. The numbers are replaced with ordinals pointing to the right date and the values in [[weekdays|Glossary#weekdays]] are added pointing to today up to a week in the future. The resulting dict is placed in the relative_weekdays parameter of the [[DATAtree|Glossary#datatree]]. It can be used to translate a day to a date value. It has no default.
 ####root-node
 The node at the root of a [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]].
+####show_result
+A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]], [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] and [[DataTreeShell|DataTreeShell]]. If you set it to True every step in the search process  will be printed to the file object set through the **output** startup attribute. This defaults to sys.stdout.
 ####start_node
 The node from where all searches start and defined in the [[init_def|Glossary#init_def]] in a [[data_def|Glossary#data_def]].
 ####str-list-splitter
