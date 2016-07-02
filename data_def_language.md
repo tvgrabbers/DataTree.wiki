@@ -206,7 +206,7 @@ A simpler variant to the **"ascii-replace"** function:
  * **"list"**  
 Force the value to be a list. Use this in combination with a **"path":"all"** in a [[value_def|Glossary#value_def]] to force an empty or single value to also return as an empty list or a list with a single item.
  * **"str-list"** (version 1.1)  
-Split a string value and return a list. Define the character to split on with the **"[[str-list-splitter|Glossary#str-list-splitter]]"** keyword or use the default value in **[[self.str_list_splitter|Glossary#str-list-splitter]]** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]].
+Split a string value and return a list. Define the character to split on with the **"[[str-list-splitter|Glossary#str-list-splitter]]"** keyword or use the default value in **[[self.str_list_splitter|Glossary#str-list-splitter]]** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]]. If a keyword **"omit-empty-list-items"** with value True is encountered, all None/null values and empty string values are omitted from the list.
 
 ####"member-off":`<value_filters key-value>`
 [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]] contains a property **[[self.value_filters|Glossary#value-filters]]**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing [[key-node|Glossary#key-node]] is flagged invalid and dumped. Further value searching around this [[key-node|Glossary#key-node]] is stoped. See [[Example 4|examples#example-4]].  
