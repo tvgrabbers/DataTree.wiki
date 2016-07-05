@@ -70,7 +70,8 @@ During node selection you compare values in your DataTree to values given by you
  * Optional in case of a numerical value the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.
  * Optional in case of the **[[index|data_def_language#indexvaluedict]]** keyword, the **"previous"** or **"next"** keyword, meaning to select all results with a lower or a higher index then the stored value. The content after the keyword is not used and ignored.  
 
-Of cause you can also use [[data manipulation statements|data_def_language#data-manipulation-statements]] next to the [[data extraction statements|data_def_language#data-extraction-statements]] from the [[final node_def|data_def_language#the-final-node_def]] syntax to adapt a value before storing it
+Of cause you can also use [[data manipulation statements|data_def_language#data-manipulation-statements]] next to the [[data extraction statements|data_def_language#data-extraction-statements]] from the [[final node_def|data_def_language#the-final-node_def]] syntax to adapt a value before storing it.  
+In case of HTML only text values are valid (except for indexes which are integers). It won give an error, but other kind of values simply won match. For JSON you can use any valid JSON datatype: (string, integer, float, boolean, null).
 
 ###Generic keywords:
 ####"path":`<keyword>`
