@@ -340,7 +340,7 @@ class DataTree(DataTreeShell):
  * **4**: Combine date value in data[0] with time value in data[1]. If data[0] is not a datetime.date object use self.current_date. data[2] must be an integer, but is currenrly not used. If data[3] is a time object and if when combined with data[0] lies before the above datetime.datetime object one day is added. (to correct for a possible midnight passing.)
  * **5**: Return True (or data[2]) if data[1] is present in data[0], else False (or data[3])
  * **6**: Compare the values data[0] and data[1] returning data[2] or True if equal, data[3] or False if unequal and data[4] or None if one of them is None.
- * **7**: Return string data[1] (if present) on data[0] being True. Else data[2]
+ * **7**: Return string data\[1] (if present) on data[0] being True. Else data[2]
  * **8**: Return the longest not empty text value in data
  * **9**: Return the first not empty value in data
  * **10**: look for data[2] in list data[0] and return the corresponding value in list data[1], If not found return data[3] or None if absent
