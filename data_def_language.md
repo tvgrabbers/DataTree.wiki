@@ -65,7 +65,7 @@ When walking through this list every [[node_def|Glossary#node_def]] is evaluated
 ##Node selection statements
 A [[node_def|Glossary#node_def]] is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] or [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]].  
 For an [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] you need at least a **[["tag"|data_def_language#tagname]]**, **[["index"|data_def_language#indexvaluedict]]** or **[["path"|data_def_language#pathkeyword]]** keyword, where **[["tag"|data_def_language#tagname]]** and **[["index"|data_def_language#indexvaluedict]]** can coexist. They are checked in that order, so a **[["path"|data_def_language#pathkeyword]]** keyword is ignored if a **[["tag"|data_def_language#tagname]]** or **[["index"|data_def_language#indexvaluedict]]** is precent.  
-For a [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] you need at least a **[["key"|data_def_language#keyvalue]]**, **[["keys"|data_def_language#list]]** list, **[["keys"|data_def_language#dict]]** dict, **[["index"|data_def_language#indexvaluedict]]** or **[["path"|data_def_language#pathkeyword]]** keyword. They can at present not coexist (as I see no valid reason or possibility for that) and are checked in that order.
+For a [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] you need at least a **[["key"|data_def_language#keyvalue]]**, **[["keys"|data_def_language#keyslist]]** list, **[["keys"|data_def_language#keysdict]]** dict, **[["index"|data_def_language#indexvaluedict]]** or **[["path"|data_def_language#pathkeyword]]** keyword. They can at present not coexist (as I see no valid reason or possibility for that) and are checked in that order.
 ###About values:
 During node selection you compare values in your DataTree to values given by you in your **[[data_def|Glossary#data_def]]**. These can be values like "a text value" or 257, but in case of the **[[index|data_def_language#indexvaluedict]]**, **[[keys|data_def_language#keysdict]]** and **[[attrs|data_def_language#attrsdict]]** keywords can also be links to earlier encountered values you have stored with the **[["link"|data_def_language#link]]** keyword. Instead of a value you supply a **link** dict with:
  * At least the **"link"** keyword containing an integer pointing to an earlier saved value. 
@@ -85,7 +85,7 @@ Be aware of the difference between an HTMLtree and a JSONtree. As a JSON value c
  * "root", jumping to the [[root-node|Glossary#root-node]].  
 This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
 
-####"index":`<value>|dict`
+####"index":`<value>|<dict>`
 This can either contain an absolute [[child_index|Glossary#child_index]] value or a **[["link"|data_def_language#about-values]]** statement.  
 
 Be aware that the index value for a json dict has at present no real meaning as the json parser decodes it to a python dict, which has no predictable ordering. In the future an adapted json parser will be added that bypasses the python dict.
@@ -93,7 +93,7 @@ Be aware that the index value for a json dict has at present no real meaning as 
 See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
 ####"link":`<integer>`
 Store the value of this node under this number to be referenced later. Use [[data extraction|data_def_language#data-extraction-statements]] and [[data manipulation statements|data_def_language#data-manipulation-statements]] from the [[final node_def|data_def_language#the-final-node_def]] syntax to define the value to be stored. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]. You can use this stored value later on to select an **[[index|data_def_language#indexvaluedict]]**, **[[key|data_def_language#keysdict]]** or **[[attribute|data_def_language#attrsdict]]** with this value.
-####"name":dict
+####"name":`<dict>`
 This is a special keyword. The containing dict follows the syntax for the [[final node_def|data_def_language#the-final-node_def]] and the resulting value is stored. When at the end of the [[path_def|Glossary#path_def]] the final value is retrieved it will be put in a dict with this stored name as a keyword. This is especially handy where in HTML the name and value are stored in 'independent' tags. See [[Example 3|examples#example-3]]
 ####"--remark--":`<text>`
 While any unknown keyword will be ignored and could be used to add clarification remarks, use this one to avoid it clashing with future keywords. In general any keyword in form of `"--*****--"` will suffice.  
@@ -101,7 +101,7 @@ While any unknown keyword will be ignored and could be used to add clarification
 ###HTML keywords:
 ####"tag":`<name>`
 Select the tag(s) with this name. tag-names are always lower-case.
-####"attrs":dict
+####"attrs":`<dict>`
 A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case. It is also possible to give a negative selection. Add instead of the content value a dict with the **"not"** keyword followed by a list of values to not select. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"attrs"** dict.
 ####"text":`<text>`
 Select on tags containing this text. Case-sensitive
@@ -111,9 +111,9 @@ Select on tags containing this tailing text. Case-sensitive
 ###JSON keywords:
 ####"key":`<value>`
 Select the child with this key value. Be aware that here JSON-dict and JSON-lists are treated the same, list-value having the list index as a key. The only difference being that a dict has an alpha-numerical key and a list an integer key.
-####"keys":list
+####"keys":`<list>`
 If you want to select multiple children on key value. Use this.
-####"keys":dict
+####"keys":`<dict>`
 (Will in the future for clarity be renamed to **"childkeys"**, also making it possible to coexist with the other **"keys"** keyword. However a dict with the old keyword will still be recognized.)
 Select the child(s) containing these key/value pairs in the dict. Be aware of the difference with the previous two. These are the keys contained in the child dict/list, while the previous two look in the nodes own key-list. You can use it to select among a set of similar nodes that contain a combination of properties (like the attribuse in HTML) and a desired value. Once you have selected this containing node on the basis of its properties, you select the one with the value. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"keys"** dict.  
 
@@ -144,7 +144,7 @@ Convert the value to lower-case. The content after the keyword is not used and i
 Convert the value to upper-case. The content after the keyword is not used and ignored. Only applicable on string values!
 ####"capitalize":
 Convert the first character to upper-case and the rest to lower-case. The content after the keyword is not used and ignored. Only applicable on string values!
-####"ascii-replace":list
+####"ascii-replace":`<list>`
 The containing list can consist of up to 3 values.
  1. The character or character-string to put in place of non-ascii characters
  1. The character or character-string to put in place of 
@@ -155,15 +155,15 @@ Only applicable on string values!
 Strip if present the contained string of the left side of the value. Only applicable on string values!
 ####"rstrip":`<string>`
 Strip if present the contained string of the right side of the value. Only applicable on string values!
-####"sub":list
+####"sub":`<list>`
 Replace sub-string 0 with sub-string 1, You can add multiple replacements after each other in the list. Only applicable on string values!
-####"split":list
+####"split":`<list>`
 Split the value on the first item in the list. Next return the numbered items supplied next, concatenating them with the split string. You can number up from 0 or down from -1. If the split is made on any of `'\\s', '\\t', '\\n', '\\r', '\\f', '\\v', ' '` the concatenating is done with just a space (use `'\\s*'` to split on any number off whitespace characters). If you want to do multiple splits, join them after each other in a containing list. If a split fails the original string is maintained. Only applicable on string values!
 ####"multiplier":`<integer>`
 Multiply with the containing integer, converting first to integer. On failure the original value is maintained.
 ####"divider":`<integer>`
 Divide by the containing integer, converting first to integer. On failure the original value is maintained.
-####"replace":dict
+####"replace":`<dict>`
 If the value converted to lower-case exists as a key-value in the dict, replace it with its value. If it does not replace with None.
 ####"default":`<value>`
 If the value is None return this value. Use especially in conjunction with the previous keyword.
