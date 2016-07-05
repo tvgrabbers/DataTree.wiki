@@ -282,7 +282,7 @@ This has two advantages:
 A **[[link_def|Glossary#link_def]]** dict contains at least one of four keywords. The first one found in this order will be used. Successive primary keywords (except for **"default"**) are ignored.  
 [[Some Link_def examples.|examples#example-7]]
 ####Primary keywords
- 1. **"varid"**: It must contain an integer value that is an index in the provided **linkdata** list. If an invalid index is supplied a warning is issued. Next to **"varid"** the following secondary keywords are recognized and handled in order:
+ 1. **"varid"**: It must contain an integer value that is an index in the extracted **linkdata** list. If an invalid index is supplied a warning is issued. Next to **"varid"** the following secondary keywords are recognized and handled in order:
    * **"max length"**
    * **"min length"**
    * **"regex"**
