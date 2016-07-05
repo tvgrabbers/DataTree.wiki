@@ -1,4 +1,5 @@
-# The Warning Framework
+#The Warning Framework
+[The python Warnings Class](https://docs.python.org/2/library/warnings.html)
 
 As of version 1.1 there is a Warnings Framework in place. It will post a Warning when any non-fatal error occurs while processing a data page. You can set what will be done with the warnings through the **warnaction** option on creating a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] object. **warnaction** is a string and can have the following values:
  * "error": turn warnings into exceptions  
@@ -19,3 +20,5 @@ The Warnings are grouped in an hierarchical structure of UserWarning classes. Th
      * **dtCalcWarning**: Warnings while processing any of the [[Data Manipulation statements|data_def_language#data-manipulation-statements]]
    * **dtUrlWarning**: Warnings while extracting an url through [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]]
    * **dtLinkWarning**: Warnings while processing the link functions through [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]]
+
+You can access the active warnings object for detailed handling through `sys.modules['DataTreeGrab']._warnings`
