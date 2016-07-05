@@ -106,7 +106,7 @@ Select the child with this key value. Be aware that here JSON-dict and JSON-list
 ####"keys":list
 If you want to select multiple children on key value. Use this.
 ####"keys":dict
-Select the child(s) containing these key/value pairs in the dict. Be aware of the difference with the previous two. These are the keys contained in the child dict/list, while the previous two look in the nodes own key-list.
+Select the child(s) containing these key/value pairs in the dict. Be aware of the difference with the previous two. These are the keys contained in the child dict/list, while the previous two look in the nodes own key-list. You can use it to select among a set of similar nodes that contain a combination of properties and a desired value. Once you have selected this containing node on the basis of its properties, you select the one with the value. You can use a **[["link"|data_def_language#indexvaluedict]]** statement as a value in the **"keys"** dict.  
 
 ##The final node_def
 or the data definition in the last [[node_def|Glossary#node_def]] in a [[key_def|Glossary#key_def]] or [[value_def|Glossary#value_def]]. This can either be joined with the last actual node definition or in a separate last [[node_def|Glossary#node_def]]. The same language is used to define a [[link-value|Glossary#link-value]] and a [[name-value|Glossary#name-value]].  
