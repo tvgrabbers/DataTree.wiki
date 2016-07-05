@@ -64,7 +64,15 @@ When walking through this list every [[node_def|Glossary#node_def]] is evaluated
 
 ##Node selection statements
 A [[node_def|Glossary#node_def]] is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] or [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]]:  
-###Generic:
+###About values:
+During node selection you compare values in your DataTree to values given by you in your **[[data_def|Glossary#data_def]]**. These can be values like "a text value" or 257, but in case of the **[[index|data_def_language#indexvaluedict]]**, **[[keys|data_def_language#keysdict]]** and **[[attrs|data_def_language#attrsdict]]** keywords can also be links to earlier encountered values you have stored with the **[["link"|data_def_language#link]]** keyword. Instead of a value you supply a **link** dict with:
+ * At least the **"link"** keyword containing an integer pointing to an earlier saved value. 
+ * Optional in case of a numerical value the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.
+ * Optional in case of the **[[index|data_def_language#indexvaluedict]]** keyword, the **"previous"** or **"next"** keyword, meaning to select all results with a lower or a higher index then the stored value. The content after the keyword is not used and ignored.  
+
+Of cause you can also use [[data manipulation statements|data_def_language#data-manipulation-statements]] next to the [[data extraction statements|data_def_language#data-extraction-statements]] from the [[final node_def|data_def_language#the-final-node_def]] syntax to adapt a value before storing it
+
+###Generic keywords:
 ####"path":`<keyword>`
 This can have the following values:
  * "all", selecting all child-nodes.  
@@ -75,38 +83,35 @@ Be aware of the difference between an HTMLtree and a JSONtree. As a JSON value c
 This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
 
 ####"index":`<value>|dict`
-This can either contain an absolute [[child_index|Glossary#child_index]] value or a dict with:
- * At least the **"link"** keyword pointing to an earlier saved value. 
- * The **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.
- * The **"previous"** or **"next"** keyword, meaning to add all results with a lower or a higher index then the stored value. The content after the keyword is not used and ignored.  
+This can either contain an absolute [[child_index|Glossary#child_index]] value or a **[["link"|data_def_language#about-values]]** statement.  
 
 Be aware that the index value for a json dict has at present no real meaning as the json parser decodes it to a python dict, which has no predictable ordering. In the future an adapted json parser will be added that bypasses the python dict.
 
 See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
 ####"link":`<integer>`
-Store the value of this node under this number to be referenced later. Use [[final node_def|data_def_language#the-final-node_def]] syntax to define the value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]. You can use this stored value later on to select an **[[index|data_def_language#indexvaluedict]]**, **[[key|data_def_language#keysdict]]** or **[[attribute|data_def_language#attrsdict]]** with this value.
+Store the value of this node under this number to be referenced later. Use [[data extraction|data_def_language#data-extraction-statements]] and [[data manipulation statements|data_def_language#data-manipulation-statements]] from the [[final node_def|data_def_language#the-final-node_def]] syntax to define the value to be stored. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]. You can use this stored value later on to select an **[[index|data_def_language#indexvaluedict]]**, **[[key|data_def_language#keysdict]]** or **[[attribute|data_def_language#attrsdict]]** with this value.
 ####"name":dict
 This is a special keyword. The containing dict follows the syntax for the [[final node_def|data_def_language#the-final-node_def]] and the resulting value is stored. When at the end of the [[path_def|Glossary#path_def]] the final value is retrieved it will be put in a dict with this stored name as a keyword. This is especially handy where in HTML the name and value are stored in 'independent' tags. See [[Example 3|examples#example-3]]
 ####"--remark--":`<text>`
 While any unknown keyword will be ignored and could be used to add clarification remarks, use this one to avoid it clashing with future keywords. In general any keyword in form of `"--*****--"` will suffice.  
 
-###HTML:
+###HTML keywords:
 ####"tag":`<name>`
 Select the tag(s) with this name. tag-names are always lower-case.
 ####"attrs":dict
-A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case. It is also possible to give a negative selection. Add instead of the content value a dict with the **"not"** keyword followed by a list of values to not select. You can use a **[["link"|data_def_language#indexvaluedict]]** statement as a value in the **"attrs"** dict.
+A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case. It is also possible to give a negative selection. Add instead of the content value a dict with the **"not"** keyword followed by a list of values to not select. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"attrs"** dict.
 ####"text":`<text>`
 Select on tags containing this text. Case-sensitive
 ####"tail":`<text>`
 Select on tags containing this tailing text. Case-sensitive  
 
-###JSON:
+###JSON keywords:
 ####"key":`<value>`
 Select the child with this key value. Be aware that here JSON-dict and JSON-lists are treated the same, list-value having the list index as a key. The only difference being that a dict has an alpha-numerical key and a list an integer key.
 ####"keys":list
 If you want to select multiple children on key value. Use this.
 ####"keys":dict
-Select the child(s) containing these key/value pairs in the dict. Be aware of the difference with the previous two. These are the keys contained in the child dict/list, while the previous two look in the nodes own key-list. You can use it to select among a set of similar nodes that contain a combination of properties (like the attribuse in HTML) and a desired value. Once you have selected this containing node on the basis of its properties, you select the one with the value. You can use a **[["link"|data_def_language#indexvaluedict]]** statement as a value in the **"keys"** dict.  
+Select the child(s) containing these key/value pairs in the dict. Be aware of the difference with the previous two. These are the keys contained in the child dict/list, while the previous two look in the nodes own key-list. You can use it to select among a set of similar nodes that contain a combination of properties (like the attribuse in HTML) and a desired value. Once you have selected this containing node on the basis of its properties, you select the one with the value. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"keys"** dict.  
 
 ##The final node_def
 or the data definition in the last [[node_def|Glossary#node_def]] in a [[key_def|Glossary#key_def]] or [[value_def|Glossary#value_def]]. This can either be joined with the last actual node definition or in a separate last [[node_def|Glossary#node_def]]. The same language is used to define a [[link-value|Glossary#link-value]] and a [[name-value|Glossary#name-value]].  
