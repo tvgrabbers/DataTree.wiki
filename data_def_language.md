@@ -158,7 +158,7 @@ Strip if present the contained string of the right side of the value. Only appli
 ####"sub":list
 Replace sub-string 0 with sub-string 1, You can add multiple replacements after each other in the list. Only applicable on string values!
 ####"split":list
-Split the value on the first item in the list. Next return the numbered items supplied next, concatenating them with the split string. You can number up from 0 or down from -1. If the split is made on any of ('\\s', '\\t', '\\n', '\\r', '\\f', '\\v', ' ') the concatenating is done with just a space. If you want to do multiple splits, join them after each other in a containing list. If a split fails the original string is maintained. Only applicable on string values!
+Split the value on the first item in the list. Next return the numbered items supplied next, concatenating them with the split string. You can number up from 0 or down from -1. If the split is made on any of `'\\s', '\\t', '\\n', '\\r', '\\f', '\\v', ' '` the concatenating is done with just a space (use `'\\s*'` to split on any number off whitespace characters). If you want to do multiple splits, join them after each other in a containing list. If a split fails the original string is maintained. Only applicable on string values!
 ####"multiplier":`<integer>`
 Multiply with the containing integer, converting first to integer. On failure the original value is maintained.
 ####"divider":`<integer>`
