@@ -84,7 +84,7 @@ Be aware that the index value for a json dict has at present no real meaning as 
 
 See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
 ####"link":`<integer>`
-Store the value of this node under this number to be referenced later. Use [[final node_def|data_def_language#the-final-node_def]] syntax to define the value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
+Store the value of this node under this number to be referenced later. Use [[final node_def|data_def_language#the-final-node_def]] syntax to define the value. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]. You can use this stored value later on to select an **[[index|data_def_language#indexvaluedict]]**, **[[key|data_def_language#keysdict]]** or **[[attribute|data_def_language#attrsdict]]** with this value.
 ####"name":dict
 This is a special keyword. The containing dict follows the syntax for the [[final node_def|data_def_language#the-final-node_def]] and the resulting value is stored. When at the end of the [[path_def|Glossary#path_def]] the final value is retrieved it will be put in a dict with this stored name as a keyword. This is especially handy where in HTML the name and value are stored in 'independent' tags. See [[Example 3|examples#example-3]]
 ####"--remark--":`<text>`
@@ -94,7 +94,7 @@ While any unknown keyword will be ignored and could be used to add clarification
 ####"tag":`<name>`
 Select the tag(s) with this name. tag-names are always lower-case.
 ####"attrs":dict
-A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case. It is also possible to give a negative selection. Add instead of the content value a dict with the **"not"** keyword followed by a list of values to not select.
+A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case. It is also possible to give a negative selection. Add instead of the content value a dict with the **"not"** keyword followed by a list of values to not select. You can use a **[["link"|data_def_language#indexvaluedict]]** statement as a value in the **"attrs"** dict.
 ####"text":`<text>`
 Select on tags containing this text. Case-sensitive
 ####"tail":`<text>`
