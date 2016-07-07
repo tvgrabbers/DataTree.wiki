@@ -102,7 +102,9 @@ While any unknown keyword will be ignored and could be used to add clarification
 ####"tag":`<name>`
 Select the tag(s) with this name. tag-names are always lower-case.
 ####"attrs":`<dict>`
-A dict of attribute names and contents. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case. It is also possible to give a negative selection. Add instead of the content value a dict with the **"not"** keyword followed by a list of values to not select. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"attrs"** dict.
+A dict of attribute names and contents that must be present. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case. It is also possible to give a negative selection. Add instead of the content value a dict with the **"not"** keyword followed by a list of values to not select. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"attrs"** dict.
+####"notattrs":`<dict>`
+A dict of attribute names and contents that may not be present. Use None/null to deselect on the presence of the attribute irrespective of the content. Attribute-names are always lower-case. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"notattrs"** dict.
 ####"text":`<text>`
 Select on tags containing this text. Case-sensitive
 ####"tail":`<text>`
