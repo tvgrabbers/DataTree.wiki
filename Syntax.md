@@ -143,6 +143,8 @@ A function returning a tuple with:
  1. boolean on whether it is beta
  1. boolean on whether it is alfa
 
+You can use it to check on the module version on initializing you script.
+
 ####DataTreeGrab.is_data_value(searchpath, searchtree, [dtype = None, empty_is_false = False])
 This function searches **searchtree** following the keywords in **searchpath**. **searchtree** is a dict/list tree like a **data_def**, **searchpath** is a list of string/integer keys. If the requested value exists it is checked on its type against **dtype**. If **dtype** is None any type suffices except a None/null value. If **empty_is_false** is set to True an empty string, list or dict is also seen as invalid. It returns either True or False. Next to valid Python types **dtype** also accepts the strings "string" and "list". 
  * If dtype = float an int type will also give True. 
