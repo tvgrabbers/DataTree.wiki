@@ -16,6 +16,7 @@ This is the default. If you send the output to a logfile this is a good setting.
 By default warnings are send to sys.stderr. However you can change this to any file or Queue object with the **warngoal** option on creating a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] object. A Queue object is handy when you are working with multiple threads, with your logger on its own thread at the end of the Queue.  
 The Warnings are grouped in an hierarchical structure of UserWarning classes. These are a special case of exceptions:
  * **dtWarning**: All warnings emitted by **DataTreeGrab**
+   * **dtDataWarning**: Warnings on reading your data into the tree or when trying to extract data from an invalid tree.
    * **dtdata_defWarning**: All warnings emitted while processing a data page through a [[data_def|data_def_language#the-data_def-language]]
      * **dtCalcWarning**: Warnings while processing any of the [[Data Manipulation statements|data_def_language#data-manipulation-statements]]
    * **dtUrlWarning**: Warnings while extracting an url through [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]]
