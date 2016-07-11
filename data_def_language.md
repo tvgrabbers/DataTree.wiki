@@ -126,22 +126,25 @@ A dict of keys and contents that may not be present in the child. Use None/null 
 
 ##The final node_def
 or the data definition in the last [[node_def|Glossary#node_def]] in a [[key_def|Glossary#key_def]] or [[value_def|Glossary#value_def]]. This can either be joined with the last actual node definition or in a separate last [[node_def|Glossary#node_def]]. The same language is used to define a [[link-value|Glossary#link-value]] and a [[name-value|Glossary#name-value]].  
+
 ###Data extraction statements
-First there is the selection of what data is returned. Only one selection can be made. If you need multiple values from this node use a separate [[value_def|Glossary#value_def]] for each value. If omitted this defaults to `"select":"text"` for HTML and `"select":"value"` for JSON. This both if no selection statement is given or an invalid value is given to "select". The first in the order listed below will be used and any later one ignored. The resulting value can be string, numeric, boolean or None/null. 
+First there is the selection of what data is returned. Only one selection can be made. If you need multiple values from this node use a separate [[value_def|Glossary#value_def]] for each value. If omitted this defaults to `"select":"text"` for HTML and `"select":"value"` for JSON. This both if no selection statement is given or an invalid value is given to "select". The first in the order listed below will be used and any later one ignored. The resulting value can be string, numeric, boolean or None/null, but through the [[Data manipulation statements|data_def_language#data-manipulation-statements]] can also be converted to datetime, date, time, timedelta values or a list. 
 ####"value":`<text>`
 Return this text, but only if the node was found.
 ####"attr":`<name>`
 Return the content of the named attribute.
 ####"select":`<keyword>`
 Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] or a [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] it can select one of the following properties:
- * "index"
- * "tag"
- * "text"
- * "tail"
- * "key"
- * "value"
- * "presence"  
+ * **"index"**
+ * **"tag"**
+ * **"text"**
+ * **"tail"**
+ * **"key"**
+ * **"value"**
+ * **"presence"**  
 This is a special selection. It will return True if exactly one node is found. Else False is returned.
+ * **"inclusive text"**  
+ In HTML as tags kan be simple layout statements like `<i>`or `<b>`, text can be spread over multiple levels of child nodes. This statement will concatenate the text and tail values from the child nodes to the nodes text value. By default it only goes down one level, but you can add a **"depth"** keyword to indicate going deeper down. You can also add an **"include"** or **"exclude"** keyword with a list of tags to include or exclude. If **"include"** is present, **"exclude"** is ignored. For any tag being excluded (direct or by not being present in **"include"**) only the tail value is added. The text value and text/tail values form any chids are excluded. Concatenated text parts are separated by a space.
 
 ###Data manipulation statements
 After selecting the value, several transformations can be applied to the value. Add any number of them, but any keyword can only exist once. With some ("sub","split") you can add multiple implementations. They are given in the order the keyword presence is checked. Be aware that any special character must be [[escaped|data_def_language#escaping-special-characters]].
