@@ -146,10 +146,10 @@ A function returning a tuple with:
 You can use it to check on the module version on initializing you script.
 
 ####DataTreeGrab.is_data_value(searchpath, searchtree, [dtype = None, empty_is_false = False])
-This function searches **searchtree** following the keywords in **searchpath**. **searchtree** is a dict/list tree like a **data_def**, **searchpath** is a list of string/integer keys. If the requested value exists it is checked on its type against **dtype**. If **dtype** is None any type suffices except a None/null value. If **empty_is_false** is set to True an empty string, list or dict is also seen as invalid. It returns either True or False. Next to valid Python types **dtype** also accepts the strings "string" and "list". 
+This function searches **searchtree** following the keywords in **searchpath**. **searchtree** is a dict/list tree like a **data_def**, **searchpath** is a list of string/integer keys. If the requested value exists it is checked on its type against **dtype**. If **dtype** is None any type suffices except a None/null value. If **empty_is_false** is set to True an empty string, list or dict is also seen as invalid. It returns either True or False. Next to valid Python types and classes as accepted by the python isinstance function **dtype** also accepts the strings "string" and "list". As of version 1.1.3 dtype can also be a tuple of multiple types and classes.
  * If dtype = float an int type will also give True. 
- * str, unicode or 'string' will accept both str and unicode values
- * list, tuple or 'list' will accept both list and tuple values
+ * str, unicode or "string" will accept both str and unicode values
+ * list, tuple or "list" will accept both list and tuple values
 
 ####DataTreeGrab.data_value(searchpath, searchtree, [dtype = None, default = None])
-This function first calls the above function and on True will return the value. On False it will return **default** if set. Else if dtype = str, unicode, dict, list or tupple an empty string, dict or list is returned.
+This function first calls the above function and on True will return the value. On False it will return **default** if set. Else if dtype = str, unicode, dict, list or tupple an empty string, dict or list is returned. It does NOT accept a tuple of values for dtype as a single value is needed to know what empty value to return!
