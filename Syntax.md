@@ -159,11 +159,11 @@ dversion = data_value('version', v, int, 0)
 ```
  is the same as 
 ```
-dversion = v['version'] if ('version' in v and isinstance(v["version"], int)) else 0
+dversion = v['version'] if (isinstance(v, dict) and 'version' in v and isinstance(v["version"], int)) else 0
 ```
 or 
 ```
-if 'version' in v and isinstance(v["version"], int):
+if isinstance(v, dict) and 'version' in v and isinstance(v["version"], int):
     dversion = v['version']
 
 else:
