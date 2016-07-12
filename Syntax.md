@@ -152,4 +152,20 @@ This function searches **searchtree** following the keywords in **searchpath**. 
  * list, tuple or "list" will accept both list and tuple values
 
 ####DataTreeGrab.data_value(searchpath, searchtree, [dtype = None, default = None])
-This function first calls the above function and on True will return the value. On False it will return **default** if set. Else if dtype = str, unicode, dict, list or tupple an empty string, dict or list is returned. It does NOT accept a tuple of values for dtype as a single value is needed to know what empty value to return!
+This function first calls the above function and on True will return the value. On False it will return **default** if set. Else if dtype = str, unicode, dict, list or tupple an empty string, dict or list is returned. It does NOT accept a tuple of values for dtype as a single value is needed to know what empty value to return!  
+For instance: 
+```
+dversion = data_value('version', v, int, 0)
+```
+ is the same as 
+```
+dversion = v['version'] if ('version' in v and isinstance(v["version"], int)) else 0
+```
+or 
+```
+if 'version' in v and isinstance(v["version"], int):
+    dversion = v['version']
+
+else:
+    dversion = 0
+```
