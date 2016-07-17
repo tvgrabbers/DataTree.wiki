@@ -15,14 +15,14 @@ Example of linking to a subdata-list in JSON
 	{"key":"library"},
 	{"path":"all"},
 	{"key":"abstracts"},
-	{"path":"all", "childkeys":{"abstract_key":{"link":1}}},
+	{"childkeys":{"abstract_key":{"link":1}}},
 	{"key":"name","default":""}],
 [{"key":"season_key", "link":2},
 	{"path":"root"},
 	{"key":"library"},
 	{"path":"all"},
 	{"key":"seasons"},
-	{"path":"all", "childkeys":{"season_key":{"link":2}}},
+	{"childkeys":{"season_key":{"link":2}}},
 	{"key":"season_number","default":0, "type":"int"}],
 ```
 The dataset being queried:
