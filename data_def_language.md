@@ -11,11 +11,18 @@
   * [[Available Link functions|data_def_language#available-link-functions]]
 
 [[data_def|Glossary#data_def]] is a dict containing a **"data"** keyword which can contain the following keywords. Unknown keywords will be ignored:
-   * **"init-path"** containing a [[path_def|Glossary#path_def]] (also called the [[init_def|Glossary#init_def]]) to the [[start-node|Glossary#start-node]]. If it results in more then one end-node, only the first one will be used.
-   * **"iter"** containing a list of dicts with each a **"key-path"** and a **"values"** keyword. Can be omitted if only a single set is needed.
-   * **"key-path"** containing a [[path_def|Glossary#path_def]] (also called the [[key_def|Glossary#key_def]]) to a set of [[key-nodes|Glossary#key-node]]
-   * **"values"** containing a list of [[path_defs|Glossary#path_def]] (also each called a [[value_def|Glossary#value_def]]) to the data values to be linked to every [[key-node|Glossary#key-node]]. They are numberd from 1 up, with the [[key-node|Glossary#key-node]] itself being number 0. If it results in multiple end-values, they will be contained within a list.
-   * [["--remark--"|data_def_language#--remark--text]]  
+ * **"sort"** Only valid for a [[DataTreeGrab.JSONtree|Syntax#datatreegrabjsontree]]. With it you can sort any number of lists in the tree through their childdicts before importing using:  
+ ```data_value(path, page, list).sort(key=lambda l: (l[childkeys[0]], l[childkeys[1]], l[childkeys[2]]))```  
+ It contains a list of sort-definition dicts, each containing two keywords like:  
+```"sort":[{"path":["schedule"], "childkeys":["station","unixtime"]}],```  
+  * **"path"** being a list of keywords or indexes to follow to the target list  
+  * **"childkeys"** being a list of keys in the dicts contained in the list to be sorted. You can add a maximum of 3 keys.
+   
+ * **"init-path"** containing a [[path_def|Glossary#path_def]] (also called the [[init_def|Glossary#init_def]]) to the [[start-node|Glossary#start-node]]. If it results in more then one end-node, only the first one will be used.
+ * **"iter"** containing a list of dicts with each a **"key-path"** and a **"values"** keyword. Can be omitted if only a single set is needed.
+ * **"key-path"** containing a [[path_def|Glossary#path_def]] (also called the [[key_def|Glossary#key_def]]) to a set of [[key-nodes|Glossary#key-node]]
+ * **"values"** containing a list of [[path_defs|Glossary#path_def]] (also each called a [[value_def|Glossary#value_def]]) to the data values to be linked to every [[key-node|Glossary#key-node]]. They are numberd from 1 up, with the [[key-node|Glossary#key-node]] itself being number 0. If it results in multiple end-values, they will be contained within a list.
+ * [["--remark--"|data_def_language#--remark--text]]  
 
 Next to the **"data"** keyword it can contain the following property values. They are used in several data manipulation functions:
  * **"[[month-names|Glossary#month-names]]"** No default
@@ -63,9 +70,9 @@ A [[path_def|Glossary#path_def]] is a list of [[node_defs|Glossary#node_def]] an
 When walking through this list every [[node_def|Glossary#node_def]] is evaluated to a list of zero or more nodes relative to the current node. On every node in this list the next [[node_def|Glossary#node_def]] is applied, until either no node is found or the last [[node_def|Glossary#node_def]] is reached. In the end this results in a list of zero or more nodes. In special situations this can be the [[NULLnode()|Syntax#datatreegrabnullnode]]. In a [[key_def|Glossary#key_def]] or a [[value_def|Glossary#value_def]] the final [[node_def|Glossary#node_def]] can contain [[data manipulation|data_def_language#data-manipulation-statements]] functions and a [[pointer|data_def_language#data-extraction-statements]] to the kind of data to be fetched. If missing this will be for HTML the `text` property and for JSON the `value` property. This [[final node_def|data_def_language#the-final-node_def]] can be either a separate one without [[node selection|data_def_language#node-selection-statements]] parameters or can be contained in the last [[node_def|Glossary#node_def]].
 
 ##Node selection statements
-A [[node_def|Glossary#node_def]] is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] or [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]]. As of version 1.1.3 syntax and behaviour has been made more consistent. Any `<value>` can also be a **link** dict as described below.  
-For an [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] you need at least a **[["tag"|data_def_language#tagvalue]]**, **[["tags"|data_def_language#tagslistofvalues]]**, **[["index"|data_def_language#indexvalue]]** or **[["path"|data_def_language#pathkeyword]]** keyword, where **[["tag"|data_def_language#tagvalue]]** and **[["tags"|data_def_language#tagslistofvalues]]** can coexist with **[["index"|data_def_language#indexvalue]]**. They are checked in that order, so a **[["path"|data_def_language#pathkeyword]]** keyword is ignored if a **[["tag"|data_def_language#tagvalue]]** or **[["index"|data_def_language#indexvalue]]** is present.  
-For a [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] you need at least a **[["key"|data_def_language#keyvalue]]**, **[["keys"|data_def_language#keyslistofvalues]]**, **[["index"|data_def_language#indexvalue]]** or **[["path"|data_def_language#pathkeyword]]** keyword. An **[["index"|data_def_language#indexvalue]]** can coexist with a **[["keys"|data_def_language#keyslistofvalues]]** list. They are checked in that order.
+A [[node_def|Glossary#node_def]] is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltree]] or [[JSONtree|Syntax#datatreegrabjsontree]]. As of version 1.1.3 syntax and behaviour has been made more consistent. Any `<value>` can also be a **link** dict as described below.  
+For an [[HTMLtree|Syntax#datatreegrabhtmltree]] you need at least a **[["tag"|data_def_language#tagvalue]]**, **[["tags"|data_def_language#tagslistofvalues]]**, **[["index"|data_def_language#indexvalue]]** or **[["path"|data_def_language#pathkeyword]]** keyword, where **[["tag"|data_def_language#tagvalue]]** and **[["tags"|data_def_language#tagslistofvalues]]** can coexist with **[["index"|data_def_language#indexvalue]]**. They are checked in that order, so a **[["path"|data_def_language#pathkeyword]]** keyword is ignored if a **[["tag"|data_def_language#tagvalue]]** or **[["index"|data_def_language#indexvalue]]** is present.  
+For a [[JSONtree|Syntax#datatreegrabjsontree]] you need at least a **[["key"|data_def_language#keyvalue]]**, **[["keys"|data_def_language#keyslistofvalues]]**, **[["index"|data_def_language#indexvalue]]** or **[["path"|data_def_language#pathkeyword]]** keyword. An **[["index"|data_def_language#indexvalue]]** can coexist with a **[["keys"|data_def_language#keyslistofvalues]]** list. They are checked in that order.
 
 ###About values:
 During node selection you compare values in your DataTree to values given by you in your **[[data_def|Glossary#data_def]]**. These can be values like "a text value" or 257, or can also be links to earlier encountered values you have stored with the **[["link"|data_def_language#link]]** keyword. Instead of a value you supply a **link** dict with:
@@ -134,7 +141,7 @@ Return this text, but only if the node was found.
 ####"attr":`<name>`
 Return the content of the named attribute.
 ####"select":`<keyword>`
-Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] or a [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] it can select one of the following properties:
+Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltree]] or a [[JSONtree|Syntax#datatreegrabjsontree]] it can select one of the following properties:
  * **"index"**
  * **"tag"**
  * **"text"**
@@ -190,7 +197,7 @@ Apply:
 Apply:  
 `date = self.timezone.localize(datetime.datetime.strptime(value, dts))`  
 `value = self.utc.normalize(date.astimezone(self.utc))`  
-Where `dts` is either defined within the [[node_def|Glossary#node_def]] through the **"[[datetimestring|Glossary#datetimestring]]"** keyword or **[[self.datetimestring|Glossary#datetimestring]]** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]]. Also **[[self.timezone|Glossary#timezone]]** is the value defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]] defaulting to UTC.  
+Where `dts` is either defined within the [[node_def|Glossary#node_def]] through the **"[[datetimestring|Glossary#datetimestring]]"** keyword or **[[self.datetimestring|Glossary#datetimestring]]** as defined in [[DATAtree|Syntax#datatreegrabdatatree]]. Also **[[self.timezone|Glossary#timezone]]** is the value defined in [[DATAtree|Syntax#datatreegrabdatatree]] defaulting to UTC.  
  * **"time"**  
  An basis of the **[[self.time_type|Glossary#time-type]]** value is determined wether this is a 12 or a 24 hour time. This can be overruled in the [[node_def|Glossary#node_def]] through the **"[[time-type|Glossary#time-type]]"** keyword. If a 12 hour type is defined, the end of the string as checked for an "am" or "pm" value (or the coresponding values defined in **[[self.time_type|Glossary#time-type]]/**"[[time-type|Glossary#time-type]]"**).
 Next the value is split on **[[self.time_splitter|Glossary#time-splitter]]** or an in the [[node_def|Glossary#node_def]] through the **"[[time-splitter|Glossary#time-splitter]]"** keyword provided ad-hoc character. The resulting values are used as hour, minutes and seconds to construct a datetime.time object, adding 12 houres if a pm value was indicated.
@@ -225,10 +232,10 @@ A simpler variant to the **"ascii-replace"** function:
  * **"list"**  
 Force the value to be a list. Use this in combination with a **"path":"all"** in a [[value_def|Glossary#value_def]] to force an empty or single value to also return as an empty list or a list with a single item.
  * **"str-list"** (version 1.1)  
-Split a string value and return a list. Define the character to split on with the **"[[str-list-splitter|Glossary#str-list-splitter]]"** keyword or use the default value in **[[self.str_list_splitter|Glossary#str-list-splitter]]** as defined in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]]. If a keyword **"omit-empty-list-items"** with value True is encountered, all None/null values and empty string values are omitted from the list.
+Split a string value and return a list. Define the character to split on with the **"[[str-list-splitter|Glossary#str-list-splitter]]"** keyword or use the default value in **[[self.str_list_splitter|Glossary#str-list-splitter]]** as defined in [[DATAtree|Syntax#datatreegrabdatatree]]. If a keyword **"omit-empty-list-items"** with value True is encountered, all None/null values and empty string values are omitted from the list.
 
 ####"member-off":`<value_filters key-value>`
-[[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdout-warnaction--default-warngoal--sysstderr]] contains a property **[[self.value_filters|Glossary#value-filters]]**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing [[key-node|Glossary#key-node]] is flagged invalid and dumped. Further value searching around this [[key-node|Glossary#key-node]] is stoped. See [[Example 4|examples#example-4]].  
+[[DATAtree|Syntax#datatreegrabdatatree]] contains a property **[[self.value_filters|Glossary#value-filters]]**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing [[key-node|Glossary#key-node]] is flagged invalid and dumped. Further value searching around this [[key-node|Glossary#key-node]] is stoped. See [[Example 4|examples#example-4]].  
 This can be relevant if this node can not be used to select the [[key-nodes|Glossary#key-node]], because of its location in the tree or because it is shared by multiple [[key-nodes|Glossary#key-node]].
 
 ##The data_def language URL extension
@@ -287,7 +294,7 @@ Two dates as described in function **11** are returned separated by the string i
 The **"values"** keyword at the root of your **[[data_def|Glossary#data_def]]** contains a dict with each keyword containing a **[[link_def|Glossary#link_def]]**. When calling [[DataTreeShell.link_values(linkdata)|DataTreeShell#link_valueslinkdata]] a dict with every **[[link_def|Glossary#link_def]]** replaced by its resulting value is returned. [[DataTreeShell.extract_datalist()|DataTreeShell#extract_datalistinit_start_node--false]] will do that with the data-lists associated with every [[key-node|Glossary#key-node]] as returned in DATAtree.result. The resulting list of dicts is placed in DataTreeShell.result.  
 This has two advantages:
  * Working with a dict in your program is easier as the meaning of every value is implied by the keyword and adding a new keyword can not disturb the other keywords.
- * You can combine multiple result values from the data-list into one value. For instance a date and a time into a full datetime value. Or if there are two or more possible locations in the page from where a specific value can be found you can select the first valid one from a list of descending quality. Also the functions in [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]] are more about basic data extraction. Here you can add all kind of specialized custom functions.  
+ * You can combine multiple result values from the data-list into one value. For instance a date and a time into a full datetime value. Or if there are two or more possible locations in the page from where a specific value can be found you can select the first valid one from a list of descending quality. Also the functions in [[DATAtree|Syntax#datatreegrabdatatree]] are more about basic data extraction. Here you can add all kind of specialized custom functions.  
 
 A **[[link_def|Glossary#link_def]]** dict contains at least one of four keywords. The first one found in this order will be used. Successive primary keywords (except for **"default"**) are ignored.  
 [[Some Link_def examples.|examples#example-7]]
