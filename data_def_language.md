@@ -11,7 +11,7 @@
   * [[Available Link functions|data_def_language#available-link-functions]]
 
 [[data_def|Glossary#data_def]] is a dict containing a **"data"** keyword which can contain the following keywords. Unknown keywords will be ignored:
- * **"sort"** Only valid for a [[DataTreeGrab.JSONtree|Syntax#datatreegrabjsontree]]. With it you can sort any number of lists in the tree through their childdicts before importing using:  
+ * **"sort"** Only valid for a [[DataTreeGrab.JSONtree|Syntax#datatreegrabjsontree]] called through [[DataTreeShell|DataTreeShell]]. With it you can sort any number of lists in the tree through their childdicts before importing using:  
  ```data_value(path, page, list).sort(key=lambda l: (l[childkeys[0]], l[childkeys[1]], l[childkeys[2]]))```  
  It contains a list of sort-definition dicts, each containing two keywords like:  
 ```"sort":[{"path":["schedule"], "childkeys":["station","unixtime"]}],```  
