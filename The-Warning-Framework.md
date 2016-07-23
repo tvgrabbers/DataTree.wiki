@@ -34,4 +34,5 @@ If you choose to use a queue as your **warngoal** every warning is put there as 
  * the message text
  * the [[caller_id|Glossary#caller_id]]
  * the [[severity|Glossary#severity]]
-You can access the active warnings object for detailed handling through `sys.modules['DataTreeGrab']._warnings`
+
+You can access the active warnings object for detailed handling through `sys.modules['DataTreeGrab']._warnings` and we will in the future add pass-through functions to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] and [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]]
