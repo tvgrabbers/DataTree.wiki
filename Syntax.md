@@ -2,9 +2,14 @@
 
 ##The classes
 
-####DataTreeGrab.DATAtree([output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
+####DataTreeGrab.DATAtree()
+Options:
+ * output=sys.stdout
+ * warnaction = "default"
+ * [[warngoal|Glossary|#warngoal]] = sys.stderr
+ * [[caller_id|Glossary#caller_id]] = 0
 
-This is the class [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] and [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] are derived from. You can use it to create your own tree definition. It contains several settable properties, used on data-extraction:
+This is the class [[HTMLtree|Syntax#datatreegrabhtmltree]] and [[JSONtree|Syntax#datatreegrabjsontree]] are derived from. You can use it to create your own tree definition. It contains several settable attributes, used on data-extraction:
  * **.print_searchtree** = False  
 Debug setting. If set to True the result of every step through the tree is send to .fle
  * **.show_result** = False  
@@ -66,8 +71,17 @@ Calls the [[DataTreeGrab.is_data_value|Syntax#datatreegrabis_data_valuesearchpat
 ##### .data_value(searchpath, [dtype = None, default = None])  
 Calls the [[DataTreeGrab.data_value|Syntax#datatreegrab.data_valuesearchpath-searchtree-dtype--none-default--none]] function with the [[data_def|Glossary#data_def]] as searchtree 
 
-####DataTreeGrab.HTMLtree(data[, autoclose_tags = [], print_tags = False, output = sys.stdout, warnaction = "default", warngoal = sys.stderr])
-This is the wrapper around [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]] to read in the HTMLpage and to deal with the specific HTML properties. It contains the following additional properties:
+####DataTreeGrab.HTMLtree()
+Options:
+ * data
+ * autoclose_tags = []
+ * print_tags = False
+ * output=sys.stdout
+ * warnaction = "default"
+ * [[warngoal|Glossary|#warngoal]] = sys.stderr
+ * [[caller_id|Glossary#caller_id]] = 0
+
+This is the wrapper around [[DATAtree|Syntax#datatreegrabdatatree]] to read in the HTMLpage and to deal with the specific HTML properties. It contains the following additional attributes:
  * **.print_tags** = print_tags  
 Debug setting. If set to True the result of parsing through the HTML page is send to .fle
  * **[[.autoclose_tags|Glossary#autoclose-tags]]** = autoclose_tags  
@@ -77,15 +91,28 @@ The root node from where to build the tree
  * **[[.start_node|Glossary#start-node]]** = self.root  
 The node to start any search
 
-####DataTreeGrab.JSONtree(data[, output=sys.stdout, warnaction = "default", warngoal = sys.stderr])
-This is the wrapper around [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]] to read in the JSONpage and to deal with the specific JSON properties. At present it only accepts, through the jsonparser, converted data.  It contains the following additional properties:
+####DataTreeGrab.HTMLtree()
+Options:
+ * data
+ * output=sys.stdout
+ * warnaction = "default"
+ * [[warngoal|Glossary|#warngoal]] = sys.stderr
+ * [[caller_id|Glossary#caller_id]] = 0
+
+This is the wrapper around [[DATAtree|Syntax#datatreegrabdatatree]] to read in the JSONpage and to deal with the specific JSON properties. At present it only accepts, through the jsonparser, converted data.  It contains the following additional attributes:
  * **.root** = JSONnode(self, data, key='ROOT')  
 The root node from where to build the tree.
  * **[[.start_node|Glossary#start-node]]** = self.root  
 The node to start any search
 
-####DataTreeGrab.DATAnode(dtree[, parent = None])
-The basic node definition, containing the basic properties and several search function. In part these are empty functions defined in the subClasses.
+####DataTreeGrab.DATAnode()
+Options:
+ * dtree
+ * parent = None
+
+The basic node definition, containing the basic attributes and several search function. In part these are empty functions defined in the [[HTMLnode|Syntax#datatreegrabhtmlnode]] and [[JSONnode|Syntax#datatreegrabjsonnode]] subClasses.  
+
+Attributes:
  * **.dtree** = dtree
  * **.parent** = parent
  * **.children** = []
@@ -108,7 +135,13 @@ Retrieve the value for the [[final node_def|data_def_language#the-final-node_def
  * **.print_node**([print_all=False])  
 Used by the print_tree function and the show_result property
 
-####DataTreeGrab.HTMLnode(dtree[, data = None, parent = None])
+####DataTreeGrab.HTMLnode()
+Options:
+ * dtree
+ * data = None
+ * parent = None  
+
+Attributes:
  * **.tag** = u''
  * **.text** = u''
  * **.tail** = u''
@@ -118,7 +151,14 @@ Used by the print_tree function and the show_result property
  * **.get_attribute**(name)
  * **.is_attribute**(name[, value = None])
 
-####DataTreeGrab.JSONnode(dtree[, data = None, parent = None, key = None])
+####DataTreeGrab.JSONnode()
+Options:
+ * dtree
+ * data = None
+ * parent = None
+ * key = None
+
+Attributes:
  * **.type** = "value"
  * **.key** = key
  * **.keys** = []
@@ -129,8 +169,15 @@ Used by the print_tree function and the show_result property
  
 ####DataTreeGrab.NULLnode()
 
-####DataTreeGrab.DataTreeShell(data_def, data = None, warnaction = "default", warngoal = sys.stderr)
-This is a wrapper around [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] and [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]]. It allows for extraction of an url, autodetects on whether the data is JSON or HTML and has functionality to further process the datalists coming out of the tree to a dict. Hereby you can combine multiple values, add your own functions etc.
+####DataTreeGrab.DataTreeShell()
+Options:
+ * [[data_def|Glossary#data_def]]
+ * data = None
+ * warnaction = "default"
+ * [[warngoal|Glossary#warngoal]] = sys.stderr
+ * [[caller_id|Glossary#caller_id]] = 0
+
+This is a wrapper around [[HTMLtree|Syntax#datatreegrabhtmltree]] and [[JSONtree|Syntax#datatreegrabjsontree]]. It allows for extraction of an url, autodetects on whether the data is JSON or HTML and has functionality to further process the datalists coming out of the tree to a dict. Hereby you can combine multiple values, add your own functions etc. See also the [[DataTreeShell|DataTreeShell]] page.
 
 ## The functions
 ####DataTreeGrab.version()
