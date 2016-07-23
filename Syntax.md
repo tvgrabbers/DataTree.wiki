@@ -91,7 +91,7 @@ The root node from where to build the tree
  * **[[.start_node|Glossary#start-node]]** = self.root  
 The node to start any search
 
-####DataTreeGrab.HTMLtree()
+####DataTreeGrab.JSONtree()
 Options:
  * data
  * output=sys.stdout
