@@ -6,11 +6,12 @@ The following functions in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdou
 #####  * [[.is_data_value(¨searchpath[, dtype = None, empty_is_false = False])|Syntax#is_data_valuesearchpath-dtype--none-empty_is_false--false]]
 #####  * [[.data_value(¨searchpath[, dtype = None, default = None])|Syntax#data_valuesearchpath-dtype--none-default--none]]
 
-It takes the following attributes:
+It takes the following options:
  * **[[data_def|Glossary#data_def]]** Mandatory
  * **data** Optional. Most of the time the data won't jet be available at initialization.
  * **warnaction** See [[the Warning Framework|The-Warning-Framework]]
- * **warngoal** See [[the Warning Framework|The-Warning-Framework]]
+ * **[[warngoal|Glossary#warngoal]]** See [[the Warning Framework|The-Warning-Framework]]
+ * **[[caller_id|Glossary#caller_id]]** The ID to use for warning messages.
 
 ##The Functions
 ####.init_data_def([[[data_def|Glossary#data_def]] = None, init_start_node = True)
