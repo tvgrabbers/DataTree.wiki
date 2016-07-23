@@ -6,6 +6,7 @@ The following functions in [[DATAtree|Syntax#datatreegrabdatatreeoutput-sysstdou
 #####  * [[.is_data_value(¨searchpath[, dtype = None, empty_is_false = False])|Syntax#is_data_valuesearchpath-dtype--none-empty_is_false--false]]
 #####  * [[.data_value(¨searchpath[, dtype = None, default = None])|Syntax#data_valuesearchpath-dtype--none-default--none]]
 
+**DataTreeGrab.DataTreeShell()**  
 It takes the following options:
  * **[[data_def|Glossary#data_def]]** Mandatory
  * **data** Optional. Most of the time the data won't jet be available at initialization.
