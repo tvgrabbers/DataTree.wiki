@@ -55,24 +55,24 @@
 ####accept-header
 An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It can hold the accept string to use with an URL and returned by the [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] function.
 ####autoclose-tags
-An optional list value in the root of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] to initializing an [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]]. This is a list of HTML tags that might neither be self-closing nor have a closing tag.
+An optional list value in the root of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|DataTreeShell]] to initializing an [[HTMLtree|Syntax#datatreegrabhtmltree]]. This is a list of HTML tags that might neither be self-closing nor have a closing tag.
 ####caller_id
-The numerical ID of a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] as given on creation and used by the [[warning framework|the-Warning-Framework]]. Any filter created with caller_id `0` is generic.  
+The numerical ID of a [[HTMLtree|Syntax#datatreegrabhtmltree]], [[JSONtree|Syntax#datatreegrabjsontree]] or [[DataTreeShell|DataTreeShell]] as given on creation and used by the [[warning framework|the-Warning-Framework]]. Any filter created with caller_id `0` is generic.  
 If you choose to use a queue object as your [[warngoal|Glossary|#warngoal]] it is returned together with the message.
 ####child_index
 Within a [[DATAtree|Glossary#datatree]] every [[DATAnode|Glossary#datanode]] can have zero or more child-nodes. They are indexed from zero up. This is called the child_index and can be used to select a child-node. In a JSON dict this value has no real meaning as in the intermediate Python dict stage the order is randomized. In the future we will add an adapted JSON-decoder that will bypass this stage decoding strait into a [[DATAtree|Glossary#datatree]].
 ####current_date
-This is determined on initialization of any [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] object but can also be set using their [[set_current_date()|Syntax#set_current_datecdate--none]] function. You can pass it any datetime.datetime, datetime.date or ordinal value to set it to another date than today. Next to the datetime.date object also the ordinal is stored in [[current_ordinal|Glossary#current_ordinal]] 
+This is determined on initialization of any [[HTMLtree|Syntax#datatreegrabhtmltree]], [[JSONtree|Syntax#datatreegrabjsontree]] or [[DataTreeShell|DataTreeShell]] object but can also be set using their [[set_current_date()|Syntax#set_current_datecdate--none]] function. You can pass it any datetime.datetime, datetime.date or ordinal value to set it to another date than today. Next to the datetime.date object also the ordinal is stored in [[current_ordinal|Glossary#current_ordinal]] 
 ####current_ordinal
 See [[current_date|Glossary#current_date]]
 ####data_def
-A JSON or JSON oriented data file defining a HTML or JSON site and how to extract the desired data from it through a [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]]. It consists of several [[path_defs|Glossary#path_def]] and [[node_def|Glossary#node_def]] defining how and where to locate the data. It also can contain several [[URL_defs|Glossary#link_def]] to define the URL and [[link_defs|Glossary#link_def]] for post-processing the found data.
+A JSON or JSON oriented data file defining a HTML or JSON site and how to extract the desired data from it through a [[DATAtree|Syntax#datatreegrabdatatree]]. It consists of several [[path_defs|Glossary#path_def]] and [[node_def|Glossary#node_def]] defining how and where to locate the data. It also can contain several [[URL_defs|Glossary#link_def]] to define the URL and [[link_defs|Glossary#link_def]] for post-processing the found data.
 ####data-format
 An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]] holding a web data format string like "text/html" or "application/json"
 ####DATAnode
-A class object containing the associated data from a point in a [[DATAtree|Glossary#datatree]] class object. It is aware of its parents, children and siblings. It represents either a HTML-tag, A JSON-dict, a JSON-list or a JSON-value. See [[DATAnode|Syntax#datatreegrabdatanodedtree-parent--none]], [[HTMLnode|Syntax#datatreegrabhtmlnodedtree-data--none-parent--none]], [[JSONnode|Syntax#datatreegrabjsonnodedtree-data--none-parent--none-key--none]] and [[NULLnode|Syntax#datatreegrabnullnode]] for a class description.
+A class object containing the associated data from a point in a [[DATAtree|Glossary#datatree]] class object. It is aware of its parents, children and siblings. It represents either a HTML-tag, A JSON-dict, a JSON-list or a JSON-value. See [[DATAnode|Syntax#datatreegrabdatanode]], [[HTMLnode|Syntax#datatreegrabhtmlnode]], [[JSONnode|Syntax#datatreegrabjsonnode]] and [[NULLnode|Syntax#datatreegrabnullnode]] for a class description.
 ####DATAtree 
-A class object containing either a HTML or a JSON datapage in the form of a tree of [[DATAnodes|Glossary#datanode]] where every node is aware of its surrounding nodes making it possible to walk the tree in search of desired data. This allows for a unified way to extract data without any need for the receiving application to be aware of where or how the data is extracted. Any changes in de source data only need adaptation of the [[data_def|Glossary#data_def]] which could at need be retrieved in its latest version from for instance a web-location. See [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]], [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]] and [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] for a class description.
+A class object containing either a HTML or a JSON datapage in the form of a tree of [[DATAnodes|Glossary#datanode]] where every node is aware of its surrounding nodes making it possible to walk the tree in search of desired data. This allows for a unified way to extract data without any need for the receiving application to be aware of where or how the data is extracted. Any changes in de source data only need adaptation of the [[data_def|Glossary#data_def]] which could at need be retrieved in its latest version from for instance a web-location. See [[DATAtree|Syntax#datatreegrabdatatree]], [[HTMLtree|Syntax#datatreegrabhtmltree]] and [[JSONtree|Syntax#datatreegrabjsontree]] for a class description.
 ####date-range-splitter
 An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 14 to hold the character to separate the two dates in a date range. It defaults to "~".
 ####date-sequence
@@ -86,7 +86,7 @@ An optional integer value in the root of the [[data_def|Glossary#data_def]] part
 ####empty-values
 An optional list in the root value of the [[data_def|Glossary#data_def]] used by [[the Link extension to the data_def language|data_def_language#the-dat_def-language-link-extension]]
 ####enclose-with-html-tag
-An optional boolean in the root value of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]]. If set to True an HTML page will be encosed with a `<html>` and a `</html>` tag before passing it to [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]]. This is needed if the page does not consist out of a single tree.
+An optional boolean in the root value of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|DataTreeShell]]. If set to True an HTML page will be encosed with a `<html>` and a `</html>` tag before passing it to [[HTMLtree|Syntax#datatreegrabhtmltree]]. This is needed if the page does not consist out of a single tree.
 ####encoding
 An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]] holding the codeset (for instance "utf-8") that is used for the webside returned by the URL.
 ####init_def.
@@ -97,7 +97,7 @@ An optional string value in the root of the [[data_def|Glossary#data_def]] part 
 A [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] at **["data"]["key-path"]** or **["data"]["iter"]["key-path"]** defining the relative path against the [[start-node|Glossary#start-node]]
  to find a set of [[key-nodes|Glossary#key-node]] to further extract data from through the associated [[value_defs|Glossary#value_def]].
 ####key_node
-A node within a [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]] found through a [[key_def|Glossary#key_def]]. It is the ancher-point to a data-set as defined by a set of [[value_defs|Glossary#value_def]].
+A node within a [[DATAtree|Syntax#datatreegrabdatatree]] found through a [[key_def|Glossary#key_def]]. It is the ancher-point to a data-set as defined by a set of [[value_defs|Glossary#value_def]].
 ####link_def
 A dict in **["values"]** within the [[data_def|Glossary#data_def]] following the [[Link extension to the data_def language|data_def_language#the-dat_def-language-link-extension]] defining a data value.
 ####link-value
@@ -113,11 +113,11 @@ A class object used as a special return value on a [[DATAnode|Glossary#datanode]
 ####path_def
 A set of [[node_defs|Glossary#node_def]] within a [[data_def|Glossary#data_def]] defining the path to a node. The last [[node_def|Glossary#node_def]] normally will also contain details on what data to extract from that node.
 ####.print_searchtree
-A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]], [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] and [[DataTreeShell|DataTreeShell]]. If you set it to True the DATAtree will be printed to the file object set through the **output** startup attribute. This defaults to sys.stdout.
+A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatree]], [[HTMLtree|Syntax#datatreegrabhtmltree]], [[JSONtree|Syntax#datatreegrabjsontree]] and [[DataTreeShell|DataTreeShell]]. If you set it to True the DATAtree will be printed to the file object set through the **output** startup attribute. This defaults to sys.stdout.
 ####relative-weekdays
 An optional dict in the root of the [[data_def|Glossary#data_def]]. For instance: "relative-weekdays":{"yesterday":-1,"today":0,"tomorrow":1}. The numbers are replaced with ordinals pointing to the right date and the values in [[weekdays|Glossary#weekdays]] are added pointing to today up to a week in the future. The resulting dict is placed in the relative_weekdays parameter of the [[DATAtree|Glossary#datatree]]. It can be used to translate a day to a date value. It has no default.
 ####root-node
-The node at the root of a [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]].
+The node at the root of a [[DATAtree|Syntax#datatreegrabdatatree]].
 ####severity
 All warnings issued have a severity ID:
  * 1 meaning probably fatal. These are mostly dtDataWarnings, but also a missing or invalid part of your [[data_def|Glossary#data_def]] will be seen as severity 1
@@ -126,7 +126,7 @@ All warnings issued have a severity ID:
 
 If you choose to use a queue object as your [[warngoal|Glossary|#warngoal]] it is returned together with the message.
 ####show_result
-A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]], [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] and [[DataTreeShell|DataTreeShell]]. If you set it to True every step in the search process  will be printed to the file object set through the **output** startup attribute. This defaults to sys.stdout.
+A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatree]], [[HTMLtree|Syntax#datatreegrabhtmltree]], [[JSONtree|Syntax#datatreegrabjsontree]] and [[DataTreeShell|DataTreeShell]]. If you set it to True every step in the search process  will be printed to the file object set through the **output** startup attribute. This defaults to sys.stdout.
 ####start_node
 The node from where all searches start and defined in the [[init_def|Glossary#init_def]] in a [[data_def|Glossary#data_def]].
 ####str-list-splitter
