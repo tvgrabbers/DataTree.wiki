@@ -1,6 +1,7 @@
 #Glossary
 [[accept-header|Glossary#accept-header]]  
 [[autoclose-tags|Glossary#autoclose-tags]]  
+[[caller_id|Glossary#caller_id]]  
 [[current_date|Glossary#current_date]]  
 [[current_ordinal|Glossary#current_ordinal]]  
 [[child_index|Glossary#child_index]]  
@@ -30,6 +31,7 @@
 [[.print_searchtree|Glossary#print_searchtree]]  
 [[relative-weekdays|Glossary#relative-weekdays]]  
 [[root-node|Glossary#root-node]]  
+[[severity|Glossary#severity]]  
 [[.show_result|Glossary#show_result]]  
 [[start-node|Glossary#start-node]]  
 [[str-list-splitter|Glossary#str-list-splitter]]  
@@ -47,12 +49,16 @@
 [[url-weekdays|Glossary#url-weekdays]]  
 [[value_def|Glossary#value_def]]  
 [[value-filters|Glossary#value-filters]]  
+[[warngoal|Glossary|#warngoal]]  
 [[weekdays|Glossary#weekdays]]  
 
 ####accept-header
 An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It can hold the accept string to use with an URL and returned by the [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] function.
 ####autoclose-tags
 An optional list value in the root of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] to initializing an [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]]. This is a list of HTML tags that might neither be self-closing nor have a closing tag.
+####caller_id
+The numerical ID of a [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags-print_tagsfalse-outputsysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-outputsysstdout-warnaction--default-warngoal--sysstderr]] or [[DataTreeShell|Syntax#datatreegrabdatatreeshelldata_def-data--none-warnaction--default-warngoal--sysstderr]] as given on creation and used by the [[warning framework|the-Warning-Framework]]. Any filter created with caller_id `0` is generic.  
+If you choose to use a queue object as your [[warngoal|Glossary|#warngoal]] it is returned together with the message.
 ####child_index
 Within a [[DATAtree|Glossary#datatree]] every [[DATAnode|Glossary#datanode]] can have zero or more child-nodes. They are indexed from zero up. This is called the child_index and can be used to select a child-node. In a JSON dict this value has no real meaning as in the intermediate Python dict stage the order is randomized. In the future we will add an adapted JSON-decoder that will bypass this stage decoding strait into a [[DATAtree|Glossary#datatree]].
 ####current_date
@@ -112,6 +118,13 @@ A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysst
 An optional dict in the root of the [[data_def|Glossary#data_def]]. For instance: "relative-weekdays":{"yesterday":-1,"today":0,"tomorrow":1}. The numbers are replaced with ordinals pointing to the right date and the values in [[weekdays|Glossary#weekdays]] are added pointing to today up to a week in the future. The resulting dict is placed in the relative_weekdays parameter of the [[DATAtree|Glossary#datatree]]. It can be used to translate a day to a date value. It has no default.
 ####root-node
 The node at the root of a [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]].
+####severity
+All warnings issued have a severity ID:
+ * 1 meaning probably fatal. These are mostly dtDataWarnings, but also a missing or invalid part of your [[data_def|Glossary#data_def]] will be seen as severity 1
+ * 2 meaning the warning probably was caused by an error in your data_def
+ * 4 meaning something occurred, but it very probably was not serious and caused by variations in your data page. 
+
+If you choose to use a queue object as your [[warngoal|Glossary|#warngoal]] it is returned together with the message.
 ####show_result
 A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatreeoutput--sysstdout-warnaction--default-warngoal--sysstderr]], [[HTMLtree|Syntax#datatreegrabhtmltreedata-autoclose_tags---print_tags--false-output--sysstdout-warnaction--default-warngoal--sysstderr]], [[JSONtree|Syntax#datatreegrabjsontreedata-output--sysstdout-warnaction--default-warngoal--sysstderr]] and [[DataTreeShell|DataTreeShell]]. If you set it to True every step in the search process  will be printed to the file object set through the **output** startup attribute. This defaults to sys.stdout.
 ####start_node
@@ -147,5 +160,11 @@ A [[path_def|Glossary#path_def]] at **["data"]["values"]** or **["data"]["iter"]
 If you want to select independent data-values from the [[DATAtree|Glossary#datatree]] through the [[.find_data_value()|Syntax#find_data_valuepath_def-start_node--none-link--values--none]] function, the same syntax is used.
 ####value-filters
 An optional dict in the root of the [[data_def|Glossary#data_def]] extracted into the value_filters parameter of the [[DATAtree|Glossary#datatree]]. It can be used to through a [["member-off"|data_def_language#member-offvalue_filters-key-value]] statement to filter out invalid [[key-nodes|Glossary#key-node]]. It has no default.
+####warngoal
+The file or queue object to receive all warnings. With a queue object the warning is put there as a three part tuple:
+ * the message text
+ * the [[caller_id|Glossary#caller_id]]
+ * the [[severity|Glossary#severity]]
+
 ####weekdays
 An optional list of 7 integer or string values in the root of the [[data_def|Glossary#data_def]] extracted into the weekdays parameter of the [[DATAtree|Glossary#datatree]]. It represent the names of the days of the week starting with Monday. It is used in constructing the relative_weekdays attribute.
