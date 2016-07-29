@@ -542,7 +542,7 @@ class DataTree(DataTreeShell):
                 return [data[0][:data[1]], data[0][data[1]:]]
 
             # Return unlisted values to infofiles in a fid 14 dict
-            if fid == 107:
+            if fid == 201:
                 if len(data) < 2 or not isinstance(data[0], (list, tuple)):
                     return default
 
@@ -562,33 +562,6 @@ class DataTree(DataTreeShell):
 
                         if self.config.write_info_files:
                             self.config.infofiles.addto_detail_list(u'new %s dataitem %s => %s' % (self.source.source, k, v))
-
-            # Return unlisted values to infofiles in a fid 10 list set
-            if fid == 108:
-                if not self.config.write_info_files:
-                    return
-
-                if len(data) < 3 or not isinstance(data[0], (list,tuple)) or not isinstance(data[1], (list,tuple)) or not isinstance(data[2], (list,tuple)):
-                    return
-
-                for index in range(len(data[2])):
-                    data[2][index] = data[2][index].lower().strip()
-
-                for index in range(len(data[0])):
-                    data[0][index] = data[0][index].lower().strip()
-
-                for index in range(len(data[0])):
-                    if data[0][index].lower() in data[2]:
-                        continue
-
-                    if data[0][index].lower() in self.config.roletrans.keys():
-                        continue
-
-                    if index >= len(data[1]):
-                        self.config.infofiles.addto_detail_list(u'new %s dataitem %s' % (self.source.source, data[0][index]))
-
-                    else:
-                        self.config.infofiles.addto_detail_list(u'new %s dataitem %s => %s' % (self.source.source, data[0][index], data[1][index]))
 
         except:
             self.config.log([self.config.text('fetch', 69, ('link', fid, self.source.source)), traceback.format_exc()], 1)
