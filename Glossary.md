@@ -33,7 +33,7 @@
 [[root-node|Glossary#root-node]]  
 [[severity|Glossary#severity]]  
 [[.show_result|Glossary#show_result]]  
-[[start-node|Glossary#start-node]]  
+[[start_node|Glossary#start_node]]  
 [[str-list-splitter|Glossary#str-list-splitter]]  
 [[time-splitter|Glossary#time-splitter]]  
 [[time-type|Glossary#time-type]]  
@@ -90,7 +90,7 @@ An optional boolean in the root value of the [[data_def|Glossary#data_def]] used
 ####encoding
 An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]] holding the codeset (for instance "utf-8") that is used for the webside returned by the URL.
 ####init_def.
-A [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] at **["data"]["init-path"]** defining how to locate the [[start-node|Glossary#start-node]] to start any search.
+A [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] at **["data"]["init-path"]** defining how to locate the [[start_node|Glossary#start_node]] to start any search.
 ####item-range-splitter
 An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 4 to hold the character to separate the two values in a range. It defaults to "-".
 ####key_def 
