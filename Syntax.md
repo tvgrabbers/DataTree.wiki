@@ -200,6 +200,7 @@ This function searches **searchtree** following the keywords in **searchpath**. 
 
 ####DataTreeGrab.data_value(searchpath, searchtree, [dtype = None, default = None])
 This function first calls the above function and on True will return the value. On False it will return **default** if set. Else if dtype = str, unicode, dict, list or tupple an empty string, dict or list is returned. It does NOT accept a tuple of values for dtype as a single value is needed to know what empty value to return!  
+**Be aware that a default of `None` means no default. So only in case dtype not being str, unicode, dict, list or tupple `None`is returned!**  
 For instance: 
 ```
 dversion = data_value('version', v, int, 0)
