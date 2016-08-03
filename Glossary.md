@@ -84,7 +84,7 @@ An optional string value in the root of the [[data_def|Glossary#data_def]] extra
 ####default-item-count
 An optional integer value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 4 to hold the default length of a range. It defaults to 0.
 ####empty-values
-An optional list in the root value of the [[data_def|Glossary#data_def]] used by [[the Link extension to the data_def language|data_def_language#the-dat_def-language-link-extension]]
+An optional list in the root value of the [[data_def|Glossary#data_def]] used by [[the Link extension to the data_def language|data_def_language#the-data_def-language-link-extension]]
 ####enclose-with-html-tag
 An optional boolean in the root value of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|DataTreeShell]]. If set to True an HTML page will be encosed with a `<html>` and a `</html>` tag before passing it to [[HTMLtree|Syntax#datatreegrabhtmltree]]. This is needed if the page does not consist out of a single tree.
 ####encoding
