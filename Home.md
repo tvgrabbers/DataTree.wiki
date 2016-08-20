@@ -3,6 +3,7 @@
 [**The DataTreeShell class or pre and post processing**](https://github.com/tvgrabbers/DataTree/wiki/DataTreeShell)  
 [**Some examples**](https://github.com/tvgrabbers/DataTree/wiki/examples)  
 [**The Warnings framework**](https://github.com/tvgrabbers/DataTree/wiki/The-Warning-Framework)  
+[**Testing your data_defs**](https://github.com/tvgrabbers/DataTree/wiki/testing)  
 [**Glossary**](https://github.com/tvgrabbers/DataTree/wiki/Glossary)  
 
 The DataTreeGrab module consists of two main classes: the [[DataTreeGrab.HTMLtree|Syntax#datatreegrabhtmltree]] class and the 
