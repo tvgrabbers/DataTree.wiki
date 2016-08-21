@@ -29,5 +29,19 @@ The return values are:
 3: No valid struct was found to test the file  
 4: The file was recognized and tested but serious errors were found  
 
-Next to the filename the testfile function also accepts the name of a test_struct. These are listed in `json_struct-files.json` which is downloaded to ~/.json_struct, so check there for the available structs. At present they not by far are complete, but updates will get downloaded automatically. If you are interested in the struct syntax look at the description in test_json_struct.py.  
-Errors and the like are written to stderr, the report is written to stdout. You can adapt this by replacing respectively the log and the report class function.  
+The testfile function accepts up to three parameters:
+* file_name
+* struct_name: If you leave this None, the program tries to determine the kind of JSON file it is testing. The available structs are listed in `json_struct-files.json` which is downloaded to ~/.json_struct, so check there for the available structs. At present they not by far are complete, but updates will get downloaded automatically. If you are interested in the struct syntax look at the description in test_json_struct.py.  
+* report_level: This defaults to -1 or ALL. Add the desired ones or subtract the undesired ones from -1
+  *   1: Missing required keys
+  *   2: Errors on required values and on either selection
+  *   4: Errors on not required keys
+  *   8: Missing sugested keys without a default
+  *  16: Missing sugested keys
+  *  32: Missing optional keys without a default
+  *  64: Missing optional keys
+  * 128: Unused keys
+  * 256: Unknown keys
+  * 512: Report on either selection (without errors)
+
+Errors and the like are written to stderr, the report is written to stdout. You can adapt this by replacing respectively the log and the report class function or you can pipe the report to a file. 
