@@ -44,4 +44,10 @@ The testfile function accepts up to three parameters:
   * 256: Unknown keys
   * 512: Report on either selection (without errors)
 
-Errors and the like are written to stderr, the report is written to stdout. You can adapt this by replacing respectively the log and the report class function or you can pipe the report to a file. 
+Errors and the like are written to stderr, the report is written to stdout. You can adapt this by replacing respectively the log and the report class function or you can pipe the report to a file.  
+
+On initializing the `test_JSON()` class you can add the following parameters:
+* encoding: defaulting to 'utf-8'
+* struct_file: defaulting to 'json_struct-files', being the json file holding a list of structs and the file containing them.
+* struct_path: defaulting to '~/.json_struct, being the path to locally store the struct files.
+ 
