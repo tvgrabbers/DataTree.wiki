@@ -112,7 +112,11 @@ A dict mostly as part of a [[path_def|Glossary#path_def]] within a [[data_def|Gl
 ####NULLnode
 A class object used as a special return value on a [[DATAnode|Glossary#datanode]] search request. While a return value of None can mean that the node was found but returned None on the final value request. NULLnode means there is no Node to request a value from or to reference to for further searches. It only contains a value attribute with a value of None. It is used as a special return value, when looking for further data values in reference to a [[key-node|Glossary#key-node]] does invalidate that [[key-node|Glossary#key-node]]. At present only possible through a [["member-off"|data_def_language#member-offvalue_filters-key-value]] statement.
 ####path_def
-A set of [[node_defs|Glossary#node_def]] within a [[data_def|Glossary#data_def]] defining the path to a node. The last [[node_def|Glossary#node_def]] normally will also contain details on what data to extract from that node.
+A set of [[node_defs|Glossary#node_def]] within a [[data_def|Glossary#data_def]] defining the path to a node. The last [[node_def|Glossary#node_def]] normally will also contain details on what data to extract from that node. It exists in three flavours:
+ * [[init_def|Glossary#init_def]]
+ * [[key_def|Glossary#key_def]]
+ * [[value_def|Glossary#value_def]]
+
 ####.print_searchtree
 A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatree]], [[HTMLtree|Syntax#datatreegrabhtmltree]], [[JSONtree|Syntax#datatreegrabjsontree]] and [[DataTreeShell|DataTreeShell]]. If you set it to True the DATAtree will be printed to the file object set through the **output** startup attribute. This defaults to sys.stdout.
 ####relative-weekdays
