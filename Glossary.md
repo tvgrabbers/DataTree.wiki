@@ -108,7 +108,7 @@ An optional list of 13 string values in the root of the [[data_def|Glossary#data
 ####name-value
 A value extracted and saved during a [[DATAtree|Glossary#datatree]] search using the **"[[name|data_def_language#namedict]]"** keyword. The final value then will be return in a dict with this as the key.
 ####node_def
-A dict mostly as part of a [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] defining a node within a DATAtree.
+A dict mostly as part of a [[path_def|Glossary#path_def]] within a [[data_def|Glossary#data_def]] defining zero or more nodes relative to the current node within a DATAtree. It also can contain statements to define data to retrieve either as an end value in a [[key_def|Glossary#key_def]] or a [[value_def|Glossary#value_def]] or to store for later reference as a [[link-value|Glossary#link-value]].
 ####NULLnode
 A class object used as a special return value on a [[DATAnode|Glossary#datanode]] search request. While a return value of None can mean that the node was found but returned None on the final value request. NULLnode means there is no Node to request a value from or to reference to for further searches. It only contains a value attribute with a value of None. It is used as a special return value, when looking for further data values in reference to a [[key-node|Glossary#key-node]] does invalidate that [[key-node|Glossary#key-node]]. At present only possible through a [["member-off"|data_def_language#member-offvalue_filters-key-value]] statement.
 ####path_def
