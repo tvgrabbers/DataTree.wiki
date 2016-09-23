@@ -166,7 +166,7 @@ Convert the first character to upper-case and the rest to lower-case. The conten
 The containing list can consist of up to 3 values.
  1. The character or character-string to put in place of non-ascii characters
  1. The character or character-string to put in place of 
- 1. the list of characters contained in here. This replacement will be done before the general replacement.  
+ 1. the list of characters contained in here. This should be in the form of a string with the characters enclosed in `[]`. This replacement will be done before the general replacement.  
 Only applicable on string values!
 
 ####"lstrip":`<string>`
