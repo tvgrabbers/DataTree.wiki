@@ -198,9 +198,9 @@ Apply:
 Apply:  
 `date = self.timezone.localize(datetime.datetime.strptime(value, dts))`  
 `value = self.utc.normalize(date.astimezone(self.utc))`  
-Where `dts` is either defined within the [[node_def|Glossary#node_def]] through the **"[[datetimestring|Glossary#datetimestring]]"** keyword or **[[self.datetimestring|Glossary#datetimestring]]** as defined in [[DATAtree|Syntax#datatreegrabdatatree]]. Also **[[self.timezone|Glossary#timezone]]** is the value defined in [[DATAtree|Syntax#datatreegrabdatatree]] defaulting to UTC.  
+Where `dts` is either defined within the [[node_def|Glossary#node_def]] through the **"[[datetimestring|Glossary#datetimestring]]"** keyword or through **[[self.datetimestring|Glossary#datetimestring]]** as defined in [[DATAtree|Syntax#datatreegrabdatatree]]. Also **[[self.timezone|Glossary#timezone]]** is the value defined in [[DATAtree|Syntax#datatreegrabdatatree]] defaulting to UTC.  
  * **"time"**  
- An basis of the **[[self.time_type|Glossary#time-type]]** value is determined wether this is a 12 or a 24 hour time. This can be overruled in the [[node_def|Glossary#node_def]] through the **"[[time-type|Glossary#time-type]]"** keyword. If a 12 hour type is defined, the end of the string as checked for an "am" or "pm" value (or the coresponding values defined in **[[self.time_type|Glossary#time-type]]/**"[[time-type|Glossary#time-type]]"**).
+ On basis of the **[[self.time_type|Glossary#time-type]]** value is determined wether this is a 12 or a 24 hour time. This can be overruled in the [[node_def|Glossary#node_def]] through the **"[[time-type|Glossary#time-type]]"** keyword. If a 12 hour type is defined, the end of the string is checked for an "am" or "pm" value (or the coresponding values defined in **[[self.time_type|Glossary#time-type]]/"[[time-type|Glossary#time-type]]"**).
 Next the value is split on **[[self.time_splitter|Glossary#time-splitter]]** or an in the [[node_def|Glossary#node_def]] through the **"[[time-splitter|Glossary#time-splitter]]"** keyword provided ad-hoc character. The resulting values are used as hour, minutes and seconds to construct a datetime.time object, adding 12 houres if a pm value was indicated.
  * **"timedelta"**  
 Apply:  
