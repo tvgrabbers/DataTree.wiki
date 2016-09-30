@@ -43,6 +43,7 @@ If you use the [[DataTreeShell|DataTreeShell]] wrapper class, some more keywords
  * **"[[data-format|Glossary#data-format]]"** A string
  * **"[[date-range-splitter|Glossary#date-range-splitter]]"** Defaults to `"~"`
  * **"[[default-item-count|Glossary#default-item-count]]"** Defaults to`0`
+ * **"[[empty-values|Glossary#empty-values]]"** Defaults to `[None, ""]`
  * **"[[enclose-with-html-tag|Glossary#enclose-with-html-tag]]"** Defaults to `False`
  * **"[[encoding|Glossary#encoding]]"** A string
  * **"[[item-range-splitter|Glossary#item-range-splitter]]"** Defaults to `"-"`
@@ -58,7 +59,6 @@ If you use the [[DataTreeShell|DataTreeShell]] wrapper class, some more keywords
  * **"[[url-weekdays|Glossary#url-weekdays]]"** A list
  * **"values"** A dict containg a set of [[link_defs|Glossary#link_def]].  
 This is a different one from the **"values"** keyword contained within the **"data"** keyword. See [[the data_def language Link extension|data_def_language#the-data_def-language-link-extension]] for a description.
- * **"[[empty-values|Glossary#empty-values]]"** Defaults to `[None, ""]`
 
 ##Escaping special characters
 Special characters sometimes need to be escaped. Be aware that if you read in your **[[data_def|Glossary#data_def]]** through the JSON parser, you might have to double escape. for instance: `"split":[["/",-1],["\\.",0]]` (to get a name without the path or the extension). For the splitting in Python you need to escape the dot, but the escape is removed by the JSON parser. If you create your **[[data_def|Glossary#data_def]]** as a Python dict/list structure a single escape suffices.
