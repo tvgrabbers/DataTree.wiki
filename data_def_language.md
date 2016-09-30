@@ -25,35 +25,37 @@
  * [["--remark--"|data_def_language#--remark--text]]  
 
 Next to the **"data"** keyword it can contain the following property values. They are used in several data manipulation functions:
- * **"[[month-names|Glossary#month-names]]"** No default
- * **"[[weekdays|Glossary#weekdays]]"** No default
- * **"[[relative-weekdays|Glossary#relative-weekdays]]"** No default
  * **"[[datetimestring|Glossary#datetimestring]]"** Defaults to `u"%Y-%m-%d %H:%M:%S"`
- * **"[[time-splitter|Glossary#time-splitter]]"** Defaults to `":"`
- * **"[[time-type|Glossary#time-type]]"** Defaults to [24]
  * **"[[date-sequence|Glossary#date-sequence]]"** Defaults to `["y","m","d"]`
  * **"[[date-splitter|Glossary#date-splitter]]"** Defaults to `"-"`
+ * **"[[month-names|Glossary#month-names]]"** No default
+ * **"[[relative-weekdays|Glossary#relative-weekdays]]"** No default
+ * **"[[str-list-splitter|Glossary#str-list-splitter]]"** Defaults to `"\|"`
+ * **"[[time-splitter|Glossary#time-splitter]]"** Defaults to `":"`
+ * **"[[time-type|Glossary#time-type]]"** Defaults to [24]
  * **"[[timezone|Glossary#timezone]]"** Defaults to `"UTC"`
  * **"[[value-filters|Glossary#value-filters]]"** No default
- * **"[[str-list-splitter|Glossary#str-list-splitter]]"** Defaults to `"\|"`
+ * **"[[weekdays|Glossary#weekdays]]"** No default
 
 If you use the [[DataTreeShell|DataTreeShell]] wrapper class, some more keywords are recognized on the root-level of the **[[data_def|Glossary#data_def]]**. They will be further explained there.
- * **"[[url|Glossary#url]]"** A string or a list
- * **"[[url-type|Glossary#url-type]]"** An integer, not jet used.
  * **"[[accept-header|Glossary#accept-header]]"** A string
- * **"[[url-header|Glossary#url-header]]"** A dict
- * **"[[url-data|Glossary#url-data]]"** A dict
- * **"[[encoding|Glossary#encoding]]"** A string
+ * **"[[autoclose-tags|Glossary#autoclose-tags]]"** A list
  * **"[[data-format|Glossary#data-format]]"** A string
+ * **"[[date-range-splitter|Glossary#date-range-splitter]]"** Defaults to `"~"`
+ * **"[[default-item-count|Glossary#default-item-count]]"** Defaults to`0`
+ * **"[[enclose-with-html-tag|Glossary#enclose-with-html-tag]]"** Defaults to `False`
+ * **"[[encoding|Glossary#encoding]]"** A string
+ * **"[[item-range-splitter|Glossary#item-range-splitter]]"** Defaults to `"-"`
+ * **"[[text_replace|Glossary#text_replace]]"** A list of regex pairs
+ * **"[[unquote_html|Glossary#unquote_html]]"** A list of regexes
+ * **"[[url|Glossary#url]]"** A string or a list
+ * **"[[url-data|Glossary#url-data]]"** A dict
  * **"[[url-date-type|Glossary#url-date-type]]"** Defaults to `0`
  * **"[[url-date-format|Glossary#url-date-format]]"** A format string. Defaults to `None`
  * **"[[url-date-multiplier|Glossary#url-date-multiplier]]"** Defaults to `1`
+ * **"[[url-header|Glossary#url-header]]"** A dict
+ * **"[[url-type|Glossary#url-type]]"** An integer, not defined, but used by tv_grab_py_API.
  * **"[[url-weekdays|Glossary#url-weekdays]]"** A list
- * **"[[default-item-count|Glossary#default-item-count]]"** Defaults to`0`
- * **"[[item-range-splitter|Glossary#item-range-splitter]]"** Defaults to `"-"`
- * **"[[date-range-splitter|Glossary#date-range-splitter]]"** Defaults to `"~"`
- * **"[[autoclose-tags|Glossary#autoclose-tags]]"** A list
- * **"[[enclose-with-html-tag|Glossary#enclose-with-html-tag]]"** Defaults to `False`
  * **"values"** A dict containg a set of [[link_defs|Glossary#link_def]].  
 This is a different one from the **"values"** keyword contained within the **"data"** keyword. See [[the data_def language Link extension|data_def_language#the-data_def-language-link-extension]] for a description.
  * **"[[empty-values|Glossary#empty-values]]"** Defaults to `[None, ""]`
