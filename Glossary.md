@@ -87,7 +87,7 @@ An optional integer value in the root of the [[data_def|Glossary#data_def]] part
 ####empty-values
 An optional list in the root value of the [[data_def|Glossary#data_def]] used by [[the Link extension to the data_def language|data_def_language#the-data_def-language-link-extension]]
 ####enclose-with-html-tag
-An optional boolean in the root value of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|DataTreeShell]]. If set to True an HTML page will be encosed with a `<html>` and a `</html>` tag before passing it to [[HTMLtree|Syntax#datatreegrabhtmltree]]. This is needed if the page does not consist out of a single tree.
+An optional boolean in the root of the [[data_def|Glossary#data_def]] used by [[DataTreeShell|DataTreeShell]]. If set to True an HTML page will be encosed with a `<html>` and a `</html>` tag before passing it to [[HTMLtree|Syntax#datatreegrabhtmltree]]. This is needed if the page does not consist out of a single tree.
 ####encoding
 An optional string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]] holding the codeset (for instance "utf-8") that is used for the webside returned by the URL.
 ####init_def.
@@ -136,12 +136,16 @@ A boolean debug attribute of [[DATAtree|Syntax#datatreegrabdatatree]], [[HTMLtre
 The node from where all searches start and defined in the [[init_def|Glossary#init_def]] in a [[data_def|Glossary#data_def]].
 ####str-list-splitter
 An optional dict in the root of the [[data_def|Glossary#data_def]] extracted into the datetimestring parameter of the [[DATAtree|Glossary#datatree]]. It can be used to recognize a datetime value using the datetime.datetime.strptime() function. It defaults to u"%Y-%m-%d %H:%M:%S". It also can be added to a [[node_def|Glossary#node_def]] to ad-hoc overrule the default.
+####text_replace
+An optional keyword in the root of a HTML [[data_def|Glossary#data_def]] used by [[DataTreeShell|DataTreeShell]]. It's a list of regex pairs to use in the re.sub() command to identify and replace potential errors or problems in the HTML page prior to importing it into the [[HTMLtree|Syntax#datatreegrabhtmltree]] For instance on a certain page sometimes the layout word "theme-text" is added after a class statement making it difficult to use it for parsing the tree. `["class=\"([-a-z]*?) theme-text\"", "class=\"\\g<1>\""]` will remove that word.
 ####time-splitter
 An optional string value in the root of the [[data_def|Glossary#data_def]] extracted into the time_splitter parameter of the [[DATAtree|Glossary#datatree]]. It represent the character to use for splitting a time value into its components. It defaults to `":"`. It also can be added to a [[node_def|Glossary#node_def]] to ad-hoc overrule the default.
 ####time-type
 An optional list in the root of the [[data_def|Glossary#data_def]] extracted into the time-type parameter of the [[DATAtree|Glossary#datatree]]. The first item should be either 24 or 12 indicating a 24 hour or a 12 hour time system. If 12 is specified it can be followed by the string values indicating "am" and "pm" defaulting to those. It defaults to [24]. It also can be added to a [[node_def|Glossary#node_def]] to ad-hoc overrule the default.
 ####timezone
 An optional string in the root of the [[data_def|Glossary#data_def]] like "Europe/Amsterdam" indicating a timezone. The coresponding datetime.tzinfo object is extracted into the timezone parameter of the [[DATAtree|Glossary#datatree]]. It defaults to "UTC".
+####unquote_html
+An optional keyword in the root of a HTML [[data_def|Glossary#data_def]] used by [[DataTreeShell|DataTreeShell]]. It's a list of regexs to identify (attribute)text locations containing illegal `", < an >` characters replacing them with the correct codes `&quot;, &lt; and &gt;`. For instance: `"<h6 class=\"title[-\\s\\w]*?\">\\n(.*?)\\n(?:span class=\"broadcaster\">.*?</span>)?.*?/h6>"` will look for a "h6" tag with attribute class="title" (with an optional extra layout parameter and also optional containing "span" tag) and parses the containing text. Only the groups (sections contained in hooks) are parsed. If you need to use a group that like in the above example should not be parsed, start it with `?:`.
 ####url
 An optional list or string value in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. When it is a list the items can be either literal string values or an [[URL_def|Glossary#link_def]] whose return value will be concatenated with the strings to form a complete URL string.
 ####url-data
