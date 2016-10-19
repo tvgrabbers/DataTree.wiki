@@ -27,11 +27,11 @@ if len(cmd) >2:
     sys.exit(testjson.test_file(cmd[1], report_level = int(cmd[2])))
 ```
 The return values are:  
-0: The file was recognized and tested without serious errors  
-1: Unable to open the file  
-2: JSON errors were issued  
-3: No valid struct was found to test the file  
-4: The file was recognized and tested but serious errors were found  
+* 0: The file was recognized and tested without serious errors  
+* 1: Unable to open the file  
+* 2: JSON errors were issued  
+* 3: No valid struct was found to test the file  
+* 4: The file was recognized and tested but serious errors were found  
 
 The testfile function accepts up to three parameters:
 * file_name
