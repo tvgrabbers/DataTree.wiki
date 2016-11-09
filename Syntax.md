@@ -15,7 +15,13 @@ Debug setting. If set to True the result of every step through the tree is send 
  * **.show_result** = False  
 Debug setting. If set to True the end result is send to .fle
  * **.fle** = output  
-The output used for the two previous settings and containing the parameter given on creation. This should be a pointer to a file object opened earlier.
+The output used for the two previous settings and containing the parameter given on creation. This should be a pointer to a file object opened earlier. It is set by the above output parameter.
+ * **.show_progress** = False  
+ As the [[.extract_datalist()|syntax#extract_datalistdata_def--none]] script can take several minutes to complete, you might choose to run it in a background thread. This should be save as both the [[DATAtrees|Syntax#datatreegrabdatatree]] and the [[DATAnodes|Syntax#datatreegrabdatanode]] contain an RLock() that is called before any potential data-changing action. If you want to show progress in another thread you can set this Flag to True.
+ * **.progress_queue** = Queue()  
+ If the above [[.show_progress|Syntax#show_progress]] Flag is set to True, during execution of the [[.extract_datalist()|syntax#extract_datalistdata_def--none]] script two part tuples are inserted into this Queue() object. First on extracting the [[key-nodes|Glossary#key-node]] a 0 followed by the number of [[key-nodes|Glossary#key-node]] and subsequently a value from 1 to that total followed again by the total count. You can for instance use a division of the two tuple values as a progress percentage to show on screen.
+ * **.quit** = False  
+This Flag is while running the [[.extract_datalist()|syntax#extract_datalistdata_def--none]] checked before extracting a dataset for every found [[key-node|Glossary#key-node]]. If found True the extraction process is imediatly aborted. It is mostly intended, as this script can on large datasets take several minutes to complete, to be used in a multithreading environment to savely abort execution on a user abort or a fatal error in one of the other threads. We might later include checking this Flag in other locations.
  * **.extract_from_parent** = False  
 True for JSON and False for HTML. This is to equalize the behaviour of the two tree-types and has to do with JSON data being only present at the end-point, without any children, while in HTML data can be present everywhere. Only potentially relevant on creating your own tree definition.
  * **.result** = []  
@@ -25,10 +31,10 @@ The result of a search
  * **[[.current_ordinal|Glossary#current_ordinal]]**
   Today as an ordinal. Used by many date related functions as a default. Settable with the [[set_current_date()|Syntax#set_current_datecdate--none]] function.
  * **[[.month_names|Glossary#month-names]]** = []  
-A list of the month-names. This can be either short or long names, just what this page uses. As the first month is 1, they first item should be a dummy one.  
+A list of the month-names. This can be either short or long names, just what this page uses. As the first month is 1, the first item should be a dummy one.  
 See the [["date"|data_def_language#type]] keyword  
  * **[[.weekdays|Glossary#weekdays]]** = []  
-A list of weekday starting with Monday. This can be either short or long names, just what this page uses.  
+A list of weekdays starting with Monday. This can be either short or long names, just what this page uses.  
  * **[[.relative_weekdays|Glossary#relative-weekdays]]** = {}  
 A dict with daynames like "today", "yesterday" as key and their relative position to today as value.  
 e.g. `{"yesterday":-1,"today":0,:"tomorrow":1}`. This dict will be updated with the weekdays above and their relative position for today up to a week in the future.  
@@ -63,7 +69,7 @@ Store a [[data_def|Glossary#data_def]] and extract any values to fill the above 
 ##### .find_start_node([data_def = None])  
 By default the [[start-node|Glossary#start-node]] for any search is the root. This function lets you define another [[start-node|Glossary#start-node]]. It looks in [[data_def|Glossary#data_def]] for an "init-path" keyword containing a [[init_def|Glossary#init_def]] leading to the new [[start-node|Glossary#start-node]]. If [[data_def|Glossary#data_def]] is omitted an earlier stored [[data_def|Glossary#data_def]] is used.  
 ##### .find_data_value(path_def[, start_node = None, link_values = None])  
-This function lets you extract a list of zero or more data-values and is used by the next function. [[path_def|Glossary#path_def]] is a list of [[node_defs|Glossary#node_def]] to follow. [[start-node|Glossary#start-node]] if undefined is either the root or the one set through the above function. If defined it should be one of the [[DATAnodes|Glossary#datanode]] in the tree. `link_values` is used to store [[values|Glossary#link-value]] during a search as defined by the "link" keyword.
+This function lets you extract a list of zero or more data-values and is used by the next function. [[path_def|Glossary#path_def]] is a list of [[node_defs|Glossary#node_def]] to follow. [[start-node|Glossary#start-node]] if undefined is either the root or the one set through the above function. If defined it should be one of the [[DATAnodes|Glossary#datanode]] in the tree. `link_values` is for internal use to store and transfer [[values|Glossary#link-value]] during a search as defined by the "link" keyword and should if you call this function yourself be left to value None.
 ##### .extract_datalist([data_def = None])  
 This is the main function. It looks in [[data_def|Glossary#data_def]] for first the "key-path" keyword to find the [[key-nodes|Glossary#key-node]] and next the "values" keyword to find the corresponding values. A list of multiple "key-path", "values" sets can be contained within the "iter" keyword. If [[data_def|Glossary#data_def]] is omitted an earlier stored data_def is used
 ##### .is_data_value(searchpath, [dtype = None, empty_is_false = False])  
