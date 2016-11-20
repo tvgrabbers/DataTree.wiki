@@ -1,10 +1,11 @@
-[**A description of the classes and functions**](https://github.com/tvgrabbers/DataTree/wiki/Syntax)  
-[**The language used to describe what to extract and how**](https://github.com/tvgrabbers/DataTree/wiki/data_def_language)  
-[**The DataTreeShell class or pre and post processing**](https://github.com/tvgrabbers/DataTree/wiki/DataTreeShell)  
-[**Some examples**](https://github.com/tvgrabbers/DataTree/wiki/examples)  
-[**The Warnings framework**](https://github.com/tvgrabbers/DataTree/wiki/The-Warning-Framework)  
-[**Testing your data_defs**](https://github.com/tvgrabbers/DataTree/wiki/testing)  
-[**Glossary**](https://github.com/tvgrabbers/DataTree/wiki/Glossary)  
+**A description of [the classes](https://github.com/tvgrabbers/DataTree/wiki/Syntax) and its functions**  
+**[The language](https://github.com/tvgrabbers/DataTree/wiki/data_def_language) used to describe what to extract and how**  
+**[The DataTreeShell class](https://github.com/tvgrabbers/DataTree/wiki/DataTreeShell) or pre and post processing**  
+**[Some examples](https://github.com/tvgrabbers/DataTree/wiki/examples)**  
+**[Multi-threading](https://github.com/tvgrabbers/DataTree/wiki/multithreading)**  
+**[Warnings, Errors and other messages](https://github.com/tvgrabbers/DataTree/wiki/The-Warning-Framework)**  
+**[Testing](https://github.com/tvgrabbers/DataTree/wiki/testing) your data_defs**  
+**[Glossary](https://github.com/tvgrabbers/DataTree/wiki/Glossary)**  
 
 The DataTreeGrab module consists of two main classes: the [[DataTreeGrab.HTMLtree|Syntax#datatreegrabhtmltree]] class and the 
 [[DataTreeGrab.JSONtree|Syntax#datatreegrabjsontree]] class. They read a given HTML or JSON page into a tree of nodes with properties and both derive from the [[DataTreeGrab.DATAtree|Syntax#datatreegrabdatatree]] class.  
