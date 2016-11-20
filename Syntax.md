@@ -1,4 +1,18 @@
 #The syntax
+* [[The Classes|syntax#the-classes]]  
+  * [[DataTreeGrab.DATAtree()|syntax#datatreegrabdatatree]]  
+  * [[DataTreeGrab.HTMLtree()|syntax#datatreegrabhtmltree]]  
+  * [[DataTreeGrab.JSONtree()|syntax#datatreegrabjsontree]]  
+  * [[DataTreeGrab.DATAnode()|syntax#datatreegrabdatanode]]  
+  * [[DataTreeGrab.HTMLnode()|syntax#datatreegrabhtmlnode]]  
+  * [[DataTreeGrab.JSONnode()|syntax#datatreegrabjsonnode]]  
+  * [[DataTreeGrab.NULLnode()|syntax#datatreegrabnullnode]]  
+  * [[DataTreeGrab.DataTreeShell()|syntax#datatreegrabdatatreeshell]]  
+* [[The functions|syntax#the-functions]]  
+  * [[DataTreeGrab.version()|syntax#]datatreegrabversion]  
+  * [[DataTreeGrab.is_data_value()|syntax#datatreegrabis_data_valuesearchpath-searchtree-dtype--none-empty_is_false--false]]  
+  * [[DataTreeGrab.data_value()|syntax#datatreegrabdata_valuesearchpath-searchtree-dtype--none-default--none]]  
+  * [[DataTreeGrab.extend_list()|syntax#datatreegrabextend_listbase_list-extend_list]]  
 
 ##The classes
 
@@ -223,3 +237,8 @@ if isinstance(v, dict) and 'version' in v and isinstance(v["version"], int):
 else:
     dversion = 0
 ```
+
+####DataTreeGrab.extend_list(base_list, extend_list)
+Basicly this function will extend **base_list** with **extend_list** returning the result, but will also check a few things.
+* If **base_list** is not a list it will make it a list containing **base_list**.
+* if **extend_list** is not a list it will use append in stead of extend.
