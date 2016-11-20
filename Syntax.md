@@ -9,7 +9,7 @@
   * [[DataTreeGrab.NULLnode()|syntax#datatreegrabnullnode]]  
   * [[DataTreeGrab.DataTreeShell()|syntax#datatreegrabdatatreeshell]]  
 * [[The functions|syntax#the-functions]]  
-  * [[DataTreeGrab.version()|syntax#]datatreegrabversion]  
+  * [[DataTreeGrab.version()|syntax#]datatreegrabversion]]  
   * [[DataTreeGrab.is_data_value()|syntax#datatreegrabis_data_valuesearchpath-searchtree-dtype--none-empty_is_false--false]]  
   * [[DataTreeGrab.data_value()|syntax#datatreegrabdata_valuesearchpath-searchtree-dtype--none-default--none]]  
   * [[DataTreeGrab.extend_list()|syntax#datatreegrabextend_listbase_list-extend_list]]  
