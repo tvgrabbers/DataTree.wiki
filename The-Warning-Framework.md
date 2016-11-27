@@ -63,7 +63,7 @@ Next to using these warnings to detect problems several functions as of version 
  * 3: DataTreeGrab.dtDataDefInvalid
  * 7: DataTreeGrab.dtNoData
  
-The values 4 to 6 are reserved for future codes. As a non zero value is interpreted as True, you can also evaluate the return value as a boolean. A True value will mean the function failed.  
+The values 4 to 6 are reserved for future codes. As a non zero value is interpreted as True, you can also evaluate the return value as a boolean. A True value will mean the function failed (or on code dtNoData returned no data).  
 
 Also the [[DataTreeShell|DataTreeShell]] class stores the current code in the **DataTreeGrab.errorcode** attribute. On initializtion untill a dataset is properly read into the tree it will have a value of **DataTreeGrab.dtDataInvalid**. Next to the above errorcodes it can also contain minor errorcodes occuring on [[data_def|Glossary#data_def]] and data initialization not necessarily resulting in a failure added to the main state-code. At present these are:
 * 8: DataTreeGrab.dtSortFailed
@@ -72,7 +72,7 @@ Also the [[DataTreeShell|DataTreeShell]] class stores the current code in the **
 * 64: DataTreeGrab.dtTimeZoneFailed
 * 128: DataTreeGrab.dtCurrentDateFailed
 
-Use 7: DataTreeGrab.dtFatalError to filter out the main state-code or use:  
+Use DataTreeGrab.dtFatalError to filter out the main state-code or use:  
 DataTreeGrab.check_errorcode(only_fatal = True, code = None, text_values = False)  
 By default it will return the main state-code between 0 and 7. Set only_fatal to False to get the full value. Giving code an integer value will first check if it contains a main state-code that matches the actual value and return that added with the result of the rest of code value anded with DataTreeGrab.errorcode. If both result negative None is returned.  If the main state-code part in code is the full 7, the actual main state-code is included in the return value.
 If you want to use the value in a log you can set text_values to True. A list of strings will be returned describing first the main state-code followed by any minor codes as were included in the integer return value. The above None value equals an empty list.
