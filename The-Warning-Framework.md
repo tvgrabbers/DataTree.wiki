@@ -61,8 +61,9 @@ Next to using these warnings to detect problems several functions as of version 
  * 1: DataTreeGrab.dtDataInvalid
  * 2: DataTreeGrab.dtStartNodeInvalid
  * 3: DataTreeGrab.dtDataDefInvalid
+ * 7: DataTreeGrab.dtNoData
  
-The values 4 to 7 are reserved for future codes. As a non zero value is interpreted as True, you can also evaluate the return value as a boolean. A True value will mean the function failed.  
+The values 4 to 6 are reserved for future codes. As a non zero value is interpreted as True, you can also evaluate the return value as a boolean. A True value will mean the function failed.  
 
 Also the [[DataTreeShell|DataTreeShell]] class stores the current code in the **DataTreeGrab.errorcode** attribute. On initializtion untill a dataset is properly read into the tree it will have a value of **DataTreeGrab.dtDataInvalid**. Next to the above errorcodes it can also contain minor errorcodes occuring on [[data_def|Glossary#data_def]] and data initialization not necessarily resulting in a failure added to the main state-code. At present these are:
 * 8: DataTreeGrab.dtSortFailed
