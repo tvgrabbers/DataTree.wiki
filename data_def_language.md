@@ -1,4 +1,4 @@
-#The data_def language
+# The data_def language
 * [[Escaping special characters|data_def_language#escaping-special-characters]]  
 * [[The path_def|data_def_language#the-path_def]]  
 * [[Node selection statements|data_def_language#node-selection-statements]]  
@@ -60,10 +60,10 @@ If you use the [[DataTreeShell|DataTreeShell]] wrapper class, some more keywords
  * **"values"** A dict containg a set of [[link_defs|Glossary#link_def]].  
 This is a different one from the **"values"** keyword contained within the **"data"** keyword. See [[the data_def language Link extension|data_def_language#the-data_def-language-link-extension]] for a description.
 
-##Escaping special characters
+## Escaping special characters
 Special characters sometimes need to be escaped. Be aware that if you read in your **[[data_def|Glossary#data_def]]** through the JSON parser, you might have to double escape. for instance: `"split":[["/",-1],["\\.",0]]` (to get a name without the path or the extension). For the splitting in Python you need to escape the dot, but the escape is removed by the JSON parser. If you create your **[[data_def|Glossary#data_def]]** as a Python dict/list structure a single escape suffices.
 
-##path_def
+## path_def
 A [[path_def|Glossary#path_def]] is a list of [[node_defs|Glossary#node_def]] and exists in several variants:
  * **[[init_def|Glossary#init_def]]**
  * **[[key_def|Glossary#key_def]]**
@@ -71,13 +71,13 @@ A [[path_def|Glossary#path_def]] is a list of [[node_defs|Glossary#node_def]] an
 
 When walking through this list every [[node_def|Glossary#node_def]] is evaluated to a list of zero or more nodes relative to the current node. On every node in this list the next [[node_def|Glossary#node_def]] is applied, until either no node is found or the last [[node_def|Glossary#node_def]] is reached. In the end this results in a list of zero or more nodes. In special situations this can be the [[NULLnode()|Syntax#datatreegrabnullnode]]. In a [[key_def|Glossary#key_def]] or a [[value_def|Glossary#value_def]] the final [[node_def|Glossary#node_def]] can contain [[data manipulation|data_def_language#data-manipulation-statements]] functions and a [[pointer|data_def_language#data-extraction-statements]] to the kind of data to be fetched. If missing this will be for HTML the `text` property and for JSON the `value` property. This [[final node_def|data_def_language#the-final-node_def]] can be either a separate one without [[node selection|data_def_language#node-selection-statements]] parameters or can be contained in the last [[node_def|Glossary#node_def]].
 
-##Node selection statements
+## Node selection statements
 A [[node_def|Glossary#node_def]] is a dict defining zero or more nodes relative to the current node. To that effect you can use several keywords, some generic, some specific to [[HTMLtree|Syntax#datatreegrabhtmltree]] or [[JSONtree|Syntax#datatreegrabjsontree]]. As of version 1.1.3 syntax and behaviour has been made more consistent. Any `<value>` can also be a **link** dict as described below.  
 For an [[HTMLtree|Syntax#datatreegrabhtmltree]] you need at least a **[["path"|data_def_language#pathkeyword]]**, **[["tag"|data_def_language#tagvalue]]**, **[["tags"|data_def_language#tagslistofvalues]]** or **[["index"|data_def_language#indexvalue]]** keyword, where **[["tag"|data_def_language#tagvalue]]** and **[["tags"|data_def_language#tagslistofvalues]]** can coexist with **[["index"|data_def_language#indexvalue]]**. They are checked in that order, so a **[["tags"|data_def_language#tagslistofvalues]]** keyword is ignored if a **[["path"|data_def_language#pathkeyword]]** or **[["tag"|data_def_language#tagvalue]]** is present.  
 For a [[JSONtree|Syntax#datatreegrabjsontree]] you need at least a **[["path"|data_def_language#pathkeyword]]** , **[["key"|data_def_language#keyvalue]]**, **[["keys"|data_def_language#keyslistofvalues]]** or **[["index"|data_def_language#indexvalue]]** keyword. An **[["index"|data_def_language#indexvalue]]** can coexist with a **[["keys"|data_def_language#keyslistofvalues]]** list. They are checked in that order.  
 If neither of those keywords are present, the next [[node_def|Glossary#node_def]] is applied to the same node, but first it is checked for any **[["link"|data_def_language#linkinteger]]** or **[["name"|data_def_language#namedict]]** statements. You best combine those with a regular [[node_def|Glossary#node_def]], but sometimes you cannot, mainly if you need a link from your starting node or if you want to store multiple links on one node.
 
-###About values:
+### About values:
 During node selection you compare values in your DataTree to values given by you in your **[[data_def|Glossary#data_def]]**. These can be values like "a text value" or 257, or can also be links to earlier encountered values you have stored with the **[["link"|data_def_language#link]]** keyword. Instead of a value you supply a **link** dict with:
  * At least the **"link"** keyword containing an integer pointing to an earlier saved value. 
  * Optional in case of a numerical value the **"calc"** keyword containing a list of first **"plus"** or **"min"** followed by an integer. This later value being added or subtracted from the stored value.
@@ -86,8 +86,8 @@ During node selection you compare values in your DataTree to values given by you
 Of cause you can also use [[data manipulation statements|data_def_language#data-manipulation-statements]] next to the [[data extraction statements|data_def_language#data-extraction-statements]] from the [[final node_def|data_def_language#the-final-node_def]] syntax to adapt a value before storing it.  
 In case of HTML only text values are valid (except for indexes which are integers). It won give an error, but other kind of values simply won match. For JSON you can use any valid JSON datatype: (string, integer, float, boolean, null). Depending on where you use it of cause. A key for instance can only match an integer or string. Everywhere `<value>` or `<list of values>` is indicated you can use a **link** dict.
 
-###Generic keywords:
-####"path":`<keyword>`
+### Generic keywords:
+#### "path":`<keyword>`
 This can have the following values:
  * "all", selecting all child-nodes.  
 The result differs on whether you use it in an [[init_def|Glossary#init_def]], [[key_def|Glossary#key_def]] or one of the [[value_defs|Glossary#value_def]]. The first one can only result in one end-node, so after the first successful hit the rest is ignored. In a [[key_def|Glossary#key_def]] every resulting end-node is added as an independent [[key-node|Glossary#key-node]]. A [[value_def|Glossary#value_def]] acts somewhere in between. If it results in more then one end-value, they are gathered into one list for that [[key-node|Glossary#key-node]]/value combination.
@@ -96,54 +96,54 @@ Be aware of the difference between an HTMLtree and a JSONtree. As a JSON value c
  * "root", jumping to the [[root-node|Glossary#root-node]].  
 This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
 
-####"index":`<value>`
+#### "index":`<value>`
 This can either contain an absolute [[child_index|Glossary#child_index]] value or a **[["link"|data_def_language#about-values]]** statement.  
 
 Be aware that the index value for a json dict has at present no real meaning as the json parser decodes it to a python dict, which has no predictable ordering. In the future an adapted json parser will be added that bypasses the python dict.
 
 See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
-####"link":`<integer>`
+#### "link":`<integer>`
 Store the value for every qualifying node under this number to be referenced later. If there is no node selection keyword present in the [[node_def|Glossary#node_def]], the value is extracted from the current node. Use [[data extraction|data_def_language#data-extraction-statements]] and [[data manipulation statements|data_def_language#data-manipulation-statements]] from the [[final node_def|data_def_language#the-final-node_def]] syntax to define the value to be stored. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]. You can use this stored value later on to select an **[[index|data_def_language#indexvalue]]**, **[[tag|data_def_language#tagvalue]]**, **[[key|data_def_language#keyvalue]]**, **[[attribute|data_def_language#attrsdictlistofdicts]]** or **[[childkey|data_def_language#childkeysdictlistofdicts]]** with this value.
-####"name":`<dict>`
+#### "name":`<dict>`
 This is a special keyword. The containing dict follows the syntax for the [[final node_def|data_def_language#the-final-node_def]] and the resulting value, extracted from the current node is stored. When at the end of the [[path_def|Glossary#path_def]] the final value is retrieved it will be put in a dict with this stored name as a keyword. This is especially handy where in HTML the name and value are stored in 'independent' tags. You can define successive names in one [[value_def|Glossary#value_def]] to create nested dicts, but normally that is not advisable. **You should never add a name keyword to an [[init_def|Glossary#init_def]] or a [[key_def|Glossary#key_def]]. It will be applied and any successive value search will fail as the result will not be a [[DataNode|glossary#datanode]] but a dict.** See [[Example 3|examples#example-3]]
-####"--remark--":`<text>`
+#### "--remark--":`<text>`
 While any unknown keyword will be ignored and could be used to add clarification remarks, use this one to avoid it clashing with future keywords. In general any keyword in form of `"--*****--"` will suffice.  
 
-###HTML keywords:
-####"tag":`<value>`
+### HTML keywords:
+#### "tag":`<value>`
 Select the tag(s) with this name. tag-names are always lower-case. The value kan be a **[["link"|data_def_language#about-values]]**.
-####"tags":`<list of values>`
+#### "tags":`<list of values>`
 The same as above, but with a list of multiple values/[["links"|data_def_language#about-values]].
-####"attrs":`<dict>|<list of dicts>`
+#### "attrs":`<dict>|<list of dicts>`
 A dict of attribute names and contents that must be present. Use None/null to not select on the content of the attribute. Attribute-names are always lower-case. If you want to give multiple possible values, contain them in a list. An empty list is the opposite of None/Null so in essence does invalidate the statement as no match is possible. Use None/Null to match attributes without value instead. It is also possible to give a negative selection. Add instead of the content value a dict with the **"not"** keyword followed by a list of values to not select. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"attrs"** dict. All attribute/value pairs must satisfy. If you want to give multiply alternative sets combine them in a list within the **"attrs"** dict (so **or** in stead of **and**).
-####"notattrs":`<dict>|<list of dicts>`
+#### "notattrs":`<dict>|<list of dicts>`
 A dict of attribute names and contents that may not be present. Use None/null to deselect on the presence of the attribute irrespective of the content. Attribute-names are always lower-case. If you want to give multiple possible values, contain them in a list. An empty list is the opposite of None/Null so in essence does invalidate the statement as no match is possible. Use None/Null to match attributes without value instead. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"notattrs"** dict. The difference with using the **"not"** keyword together with **"attrs"** is that then the attribute must be present, but not with those values, whereas now the attribute may or may not be present only not with the given values. All attribute/value pairs must satisfy. If you want to give multiply alternative sets combine them in a list within the **"notattrs"** dict (so **or** in stead of **and**).
-####"text":`<text>`
+#### "text":`<text>`
 Select on tags containing this text. Case-sensitive. The full text must match but can also be a **[["link"|data_def_language#about-values]]** statement.
-####"tail":`<text>`
+#### "tail":`<text>`
 Select on tags containing this tailing text. Case-sensitive. The full text must match but can also be a **[["link"|data_def_language#about-values]]** statement.  
 
-###JSON keywords:
+### JSON keywords:
 In general **[["key"|data_def_language#keyvalue]]**, **[["keys"|data_def_language#keyslistofvalues]]**, **[["childkeys"|data_def_language#childkeysdictlistofdicts]]** and **[["notchildkeys"|data_def_language#notchildkeysdictlistofdicts]]** follow the same syntax as respectively **[["tag"|data_def_language#tagvalue]]**, **[["tags"|data_def_language#tagslistofvalues]]**, **[["attrs"|data_def_language#attrsdictlistofdicts]]** and **[["notattrs"|data_def_language#notattrsdictlistofdicts]]**. A **[["keys"|data_def_language#keyslistofvalues]]** keyword containing a dict is for backward compatibility seen as a **[["childkeys"|data_def_language#childkeysdictlistofdicts]]** statement.
-####"key":`<value>`
+#### "key":`<value>`
 Select the child with this key value. Be aware that here JSON-dict and JSON-lists are treated the same, list-value having the list index as a key. The only difference being that a dict has an alpha-numerical key and a list an integer key. So for a JSON list this is the same as **[["index"|data_def_language#indexvalue]]**. The value kan be a **[["link"|data_def_language#about-values]]**.
-####"keys":`<list of values>`
+#### "keys":`<list of values>`
 If you want to select multiple children on key value. Use this.
-####"childkeys":`<dict>|<list of dicts>`
+#### "childkeys":`<dict>|<list of dicts>`
 Select the child(s) containing these key/value pairs in the dict. Be aware of the difference with the previous two. These are the keys contained in the child dict/list, while the previous two look in the nodes own key-list. You can use it to select among a set of similar nodes that contain a combination of properties (like the attribute in HTML) and a desired value. Once you have selected this containing node on the basis of its properties, you select the one with the value. If you want to give multiple possible values, contain them in a list. An empty list is the opposite of None/Null so in essence does invalidate the statement as no match is possible. It is also possible to give a negative selection. Add instead of the content value a dict with the **"not"** keyword followed by a list of values to not select. You can use a **[["link"|data_def_language#about-values]]** statement as a value. If you want to give multiply alternative sets combine them in a list within the **"childkeys"** dict (so **or** in stead of **and**).  
-####"notchildkeys":`<dict>|<list of dicts>`
+#### "notchildkeys":`<dict>|<list of dicts>`
 A dict of keys and contents that may not be present in the child. Use None/null to deselect on the presence of the key irrespective of the content. If you want to give multiple possible values, contain them in a list. An empty list is the opposite of None/Null so in essence does invalidate the statement as no match is possible. You can use a **[["link"|data_def_language#about-values]]** statement as a value in the **"notchildkeys"** dict. The difference with using the **"not"** keyword together with **"childkeys"** is that then the childkey must be present, but not with those values, whereas now the childkey may or may not be present only not with the given values. All key/value pairs must satisfy. If you want to give multiply alternative sets combine them in a list within the **"notchildkeys"** dict (so **or** in stead of **and**).
 
-##The final node_def
+## The final node_def
 or the data definition in the last [[node_def|Glossary#node_def]] in a [[key_def|Glossary#key_def]] or [[value_def|Glossary#value_def]]. This can either be joined with the last actual node definition or in a separate last [[node_def|Glossary#node_def]]. The same language is used to define a [[link-value|Glossary#link-value]] and a [[name-value|Glossary#name-value]].  
 
-###Data extraction statements
+### Data extraction statements
 First there is the selection of what data is returned. Only one selection can be made. If you need multiple values from this node use a separate [[value_def|Glossary#value_def]] for each value. If omitted this defaults to `"select":"text"` for HTML and `"select":"value"` for JSON. This both if no selection statement is given or an invalid value is given to "select". The first in the order listed below will be used and any later one ignored. The resulting value can be string, numeric, boolean or None/null, but through the [[Data manipulation statements|data_def_language#data-manipulation-statements]] can also be converted to datetime, date, time, timedelta values or a list. 
-####"value":`<text>`
+#### "value":`<text>`
 Return this text, but only if the node was found.
-####"attr":`<name>`
+#### "attr":`<name>`
 Return the content of the named attribute.
-####"select":`<keyword>`
+#### "select":`<keyword>`
 Depending on whether it is a [[HTMLtree|Syntax#datatreegrabhtmltree]] or a [[JSONtree|Syntax#datatreegrabjsontree]] it can select one of the following properties:
  * **"index"**
  * **"tag"**
@@ -156,42 +156,42 @@ This is a special selection. It will return True if exactly one node is found. E
  * **"inclusive text"**  
  In HTML as tags kan be simple layout statements like `<i>`or `<b>`, text can be spread over multiple levels of child nodes. This statement will concatenate the text and tail values from the child nodes to the nodes text value. By default it only goes down one level, but you can add a **"depth"** keyword to indicate going deeper down. You can also add an **"include"** or **"exclude"** keyword with a list of tags to include or exclude. If **"include"** is present, **"exclude"** is ignored. For any tag being excluded (direct or by not being present in **"include"**) only the tail value is added. The text value and text/tail values form any chids are excluded. Concatenated text parts are separated by a space.
 
-###Data manipulation statements
+### Data manipulation statements
 After selecting the value, several transformations can be applied to the value. Add any number of them, but any keyword can only exist once. With some ("sub","split") you can add multiple implementations. They are given in the order the keyword presence is checked. Be aware that any special character must be [[escaped|data_def_language#escaping-special-characters]].
-####"lower":
+#### "lower":
 Convert the value to lower-case. The content after the keyword is not used and ignored. Only applicable on string values!
-####"upper":
+#### "upper":
 Convert the value to upper-case. The content after the keyword is not used and ignored. Only applicable on string values!
-####"capitalize":
+#### "capitalize":
 Convert the first character to upper-case and the rest to lower-case. The content after the keyword is not used and ignored. Only applicable on string values!
-####"ascii-replace":`<list>`
+#### "ascii-replace":`<list>`
 The containing list can consist of up to 3 values.
  1. The character or character-string to put in place of non-ascii characters
  1. The character or character-string to put in place of 
  1. the list of characters contained in here. This should be in the form of a string with the characters enclosed in `[]`. This replacement will be done before the general replacement.  
 Only applicable on string values!
 
-####"lstrip":`<string>`
+#### "lstrip":`<string>`
 Strip if present the contained string of the left side of the value. Only applicable on string values!
-####"rstrip":`<string>`
+#### "rstrip":`<string>`
 Strip if present the contained string of the right side of the value. Only applicable on string values!
-####"sub":`<list>`
+#### "sub":`<list>`
 Replace sub-string 0 with sub-string 1, You can add multiple replacements after each other in the list. Only applicable on string values!
-####"split":`<list>`
+#### "split":`<list>`
 Split the value on the first item in the list. Next return the numbered items supplied next, concatenating them with the split string. You can number up from 0 or down from -1. If the split is made on any of `'\\s', '\\t', '\\n', '\\r', '\\f', '\\v', ' '` the concatenating is done with just a space (use `'\\s*'` to split on any number off whitespace characters). If you want to do multiple splits, join them after each other in a containing list. If a split fails the original string is maintained. Only applicable on string values!
-####"multiplier":`<integer>`
+#### "multiplier":`<integer>`
 Multiply with the containing integer, converting first to integer. On failure the original value is maintained.
-####"divider":`<integer>`
+#### "divider":`<integer>`
 Divide by the containing integer, converting first to integer. On failure the original value is maintained.
-####"replace":`<dict>`
+#### "replace":`<dict>`
 If the value converted to lower-case exists as a key-value in the dict, replace it with its value. If it does not replace with None.
-####"default":`<value>`
+#### "default":`<value>`
 If the value is None return this value. Use especially in conjunction with the previous keyword.
-####"first":
+#### "first":
 Only return the first found value. The content after the keyword is not used and ignored.
-####"last":
+#### "last":
 Only return the last found value. The content after the keyword is not used and ignored.
-####"type":
+#### "type":
 Force the value to be of the named type. On failure the original value is maintained.
  * **"timestamp"**  
 Apply:  
@@ -237,11 +237,11 @@ Force the value to be a list. Use this in combination with a **"path":"all"** in
  * **"str-list"** (version 1.1)  
 Split a string value and return a list. Define the character to split on with the **"[[str-list-splitter|Glossary#str-list-splitter]]"** keyword or use the default value in **[[self.str_list_splitter|Glossary#str-list-splitter]]** as defined in [[DATAtree|Syntax#datatreegrabdatatree]]. If a keyword **"omit-empty-list-items"** with value True is encountered, all None/null values and empty string values are omitted from the list.
 
-####"member-off":`<value_filters key-value>`
+#### "member-off":`<value_filters key-value>`
 [[DATAtree|Syntax#datatreegrabdatatree]] contains a property **[[self.value_filters|Glossary#value-filters]]**. This is a dict where each key contains a list of values. If the retrieved value is not found in this list the value is set to [[NULLnode|Syntax#datatreegrabnullnode]] and thereby the containing [[key-node|Glossary#key-node]] is flagged invalid and dumped. Further value searching around this [[key-node|Glossary#key-node]] is stoped. See [[Example 4|examples#example-4]].  
 This can be relevant if this node can not be used to select the [[key-nodes|Glossary#key-node]], because of its location in the tree or because it is shared by multiple [[key-nodes|Glossary#key-node]].
 
-##The data_def language URL extension
+## The data_def language URL extension
 To extract URL data with [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]] you can use **[[URL_def|Glossary#URL_def]]** statements. They can be used in the **"[[url|Glossary#url]]"** , **"[[url-header|Glossary#url-header]]"** and **"[[url-data|Glossary#url-data]]"** keywords. The first is a list of strings and functions that are concatenated to an url string. The other two are a dict of header and post-data items to send with the url. We suggest using the [Requests](http://requests.readthedocs.io/en/master/) package to fetch your url.  
 [[An example URL definition.|examples#example-6]]  
 URL functions are numbered, where numbers up to 99 are reserved for system provided functions and higher numbers can be used for self defined functions. If you want to create your own functions, follow the scheme as in the example below. You can use your own keywords in [[data_def|Glossary#data_def]] and the **url_data** dict. We however suggest to prefix them with **user-**. This to prevent clashing with future extensions.  
@@ -269,7 +269,7 @@ A function can use several sources of data to determine what output to return:
  * A value supplied through the **url_data** dict supplied on calling [[DataTreeGrab.get_url()|DataTreeShell#get_urlurl_data--none]].
  * A value supplied in the [[URL_def|Glossary#URL_def]] in your **[[data_def|Glossary#data_def]]**. This often is a pointer to data in the **url_data** dict.  
 
-####Available URL functions
+#### Available URL functions
  * **0**: Needs one string value, being a data-key in the **url_data** dict, whose value is returned. For example `[0, "datavalue"]` will return the value in `url_data["datavalue"]`. If the key does not exists in url_data a warning is issued. As said before, you can leave out the number 0 and just call `["datavalue"]`. If you just call 0 or [0] a key value of "url-var" is assumed, so if it exists `url_data["url-var"]` is returned.
  * **4**: Returns a range. Uses no extra values in data. Uses **url_data["count"]** and **url_data["cnt-offset"]** and from your **[[data_def|Glossary#data_def]]** **"[[default-item-count|Glossary#default-item-count]]"** and **"[[item-range-splitter|Glossary#item-range-splitter]]"**. **"[[default-item-count|Glossary#default-item-count]]"** is the default for **url_data["count"]** and itself like **url_data["cnt-offset"]** defaults to `0`. **"[[item-range-splitter|Glossary#item-range-splitter]]"** defaults to `"-"`.  
 It returns a range from `url_data["cnt-offset"] * url_data["count"] + 1` to `url_data["cnt-offset"] * url_data["count"] + url_data["count"]`, the two values being separated by **"[[item-range-splitter|Glossary#item-range-splitter]]"**. So with a **cnt-offset** of 0, a **count** of 100 and the default splitter, `"1-100"` is returned. Raising **count** by one will return `"101-200"`  
@@ -293,7 +293,7 @@ Another system that for instance ttvdb.com uses is to number the pages:
  * **14**: Returns a date range. Uses 2 key-values in data pointing to values in the **url_data** dict, defaulting to **"start"** and **"end"**. These are two integers giving the days from the **current_day** as set with the [[DataTreeShell.set_current_date()|DataTreeShell#-set_current_datecdate--none]] function. Further from your **[[data_def|Glossary#data_def]]** are used: **"[[url-date-type|Glossary#url-date-type]]"** defaulting to `0`, **"[[url-date-format|Glossary#url-date-format]]"** defaulting to `None`, **"[[url-date-multiplier|Glossary#url-date-multiplier]]"** defaulting to `1` and **"[[url-weekdays|Glossary#url-weekdays]]"** defaulting to an empty list and **"[[date-range-splitter|Glossary#date-range-splitter]]"** defaulting to `"~"`.  
 Two dates as described in function **11** are returned separated by the string in **"[[date-range-splitter|Glossary#date-range-splitter]]"**
 
-##The data_def language Link extension
+## The data_def language Link extension
 The **"values"** keyword at the root of your **[[data_def|Glossary#data_def]]** contains a dict with each keyword containing a **[[link_def|Glossary#link_def]]**. When calling [[DataTreeShell.link_values(linkdata)|DataTreeShell#link_valueslinkdata]] a dict with every **[[link_def|Glossary#link_def]]** replaced by its resulting value is returned. [[DataTreeShell.extract_datalist()|DataTreeShell#extract_datalistinit_start_node--false]] will do that with the data-lists associated with every [[key-node|Glossary#key-node]] as returned in DATAtree.result. The resulting list of dicts is placed in DataTreeShell.result.  
 This has two advantages:
  * Working with a dict in your program is easier as the meaning of every value is implied by the keyword and adding a new keyword can not disturb the other keywords.
@@ -301,7 +301,7 @@ This has two advantages:
 
 A **[[link_def|Glossary#link_def]]** dict contains at least one of four keywords. The first one found in this order will be used. Successive primary keywords (except for **"default"**) are ignored.  
 [[Some Link_def examples.|examples#example-7]]
-####Primary keywords
+#### Primary keywords
  1. **"varid"**: It must contain an integer value that is an index in the extracted **linkdata** list. If an invalid index is supplied a warning is issued. Next to **"varid"** the following secondary keywords are recognized and handled in order:
    * **"max length"**
    * **"min length"**
@@ -316,7 +316,7 @@ Next to **"funcid"** a **"data"** keyword containing a list of data to be delive
  1. **"value"**: Returns the containing value.
  1. **"default"**: When none of the three above returns a valid value this containing value is returned. By default None and "" are seen as invalid, but you can change this list through the **"[[empty-values|Glossary#empty-values]]"** keyword. It must contain a list, but that can be an empty one.
 
-####Secundary keywords
+#### Secundary keywords
  * **"max length"** and **"min length"**:  
 You can limit the maximum and minimum value or length of a variable. With int and float values this is done on their value. str, unicode, list and dict values are tested on their length. If they are to big, small, short or long None is returned and a warning is issued.
  * **"regex"**: This must contain a valid regex returning at least one valid group and is applied to the result of the coexisting **"varid"** or **"funcid"**. On failure None is returned and a warning is issued.
@@ -353,7 +353,7 @@ class DataTree(DataTreeShell):
 ```
 [[The tvgrabpyAPI add_on_link_functions.|examples#example-8]]
 
-####Available Link functions
+#### Available Link functions
  * **0**: Strip data[1] from the end of data[0] if present and make sure it's unicode
  * **2**: Concatenate string-parts in data and make sure it's unicode
  * **3**: Get 1 or more parts of a path in data[0]. data[1] is an integer or a list of integers pointing to the index(es) of the resulting list after the split. Concatenate the parts again with a "/".
