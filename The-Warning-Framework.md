@@ -1,9 +1,9 @@
-#Warnings, Errors and other messages
+# Warnings, Errors and other messages
 
 [[Warnings|The-Warning-Framework#the-warning-framework]]
 [[Error Codes|The-Warning-Framework#error-codes]]
 
-###The Warning Framework
+### The Warning Framework
 [The python Warnings Class](https://docs.python.org/2/library/warnings.html)
 
 As of version 1.1 there is a Warnings Framework in place. With version 1.1.4 we have created our own implementation, leaving out the command-line interface and adding some extra filtering options and making it more thread-proof. It will post a Warning when any non-fatal error occurs while processing a data page. You can set what will be done with the warnings through the **warnaction** option on creating a [[HTMLtree|Syntax#datatreegrabhtmltree]], [[JSONtree|Syntax#datatreegrabjsontree]] or [[DataTreeShell|DataTreeShell]] object. **warnaction** is a string and can have the following values:
@@ -55,7 +55,7 @@ sys.modules['DataTreeGrab']._warnings.simplefilter("error", dtDataWarning, calle
 will turn `dtDataWarning` warnings of severity 1 for the DataTree into exceptions. These can occure on DATAtree initialization and on the [[find_start_node|Syntax#find_start_nodedata_def--none]], [[find_data_value|Syntax#find_data_valuepath_def-start_node--none-link_values--none]] and [[extract_datalist functions|Syntax#extract_datalistdata_def--none]] functions. For the [[DataTreeShell|DataTreeShell]] class they can occure on the [[init_data_def|DataTreeShell#init_data_defdata_def--none-init_start_node--true]], [[init_data|DataTreeShell#init_datadata-init_start_node--true]] and [[extract_datalist|DataTreeShell#extract_datalistinit_start_node--false]] functions.  
 **Always add specific filters after initializing the DATAtree or DataTreeShell classes as on initializing, the generic rule for that caller_id is added to the start of the list of filters and all filters for that caller_id are removed.** Before version 1.3.1 this also happend on initializing the DATAtree from DataTreeShell on calling the [[init_data|DataTreeShell#init_datadata-init_start_node--true]] function. Now if a caller_id already exists and warnaction is set to None all filter rules are left as is. If the caller_id does not jet exist None is replaced by the "default" warnaction. For the DATAtree classes therefore a not specified warnaction defaults to None. The DataTreeShell class will still always reset the warning filters on initialization, defaulting to "default".
 
-###Error codes
+### Error codes
 Next to using these warnings to detect problems several functions as of version 1.3.1 return an errorcode. These functions are [[find_start_node|Syntax#find_start_nodedata_def--none]] and [[extract_datalist functions|Syntax#extract_datalistdata_def--none]] from the DATAtree classes and [[init_data|DataTreeShell#init_datadata-init_start_node--true]] and [[extract_datalist|DataTreeShell#extract_datalistinit_start_node--false]] form the [[DataTreeShell|DataTreeShell]] class. This is a value ranging from 0 to 7. As the exact values could change in the future you should use the following constants to check:
  * 0: DataTreeGrab.dtDataOK
  * 1: DataTreeGrab.dtDataInvalid

@@ -7,7 +7,7 @@
 [[Some Link data_defs.|examples#example-7]]  
 [[My add_on_link_functions|examples#example-8]]  
 
-##Example 1
+## Example 1
 Example of linking to a subdata-list in JSON
 ```
 [{"key":"abstract_key", "link":1},
@@ -54,7 +54,7 @@ The dataset being queried:
 
 ```
 As no further data definition is added, the link will contain the default being the key value. Next in the abstracts and seasons list, the dict containing this value under the abstract_key/season_key is selected.
-##Example 2
+## Example 2
 Retrieve the same value both from the current JSON-list item and the next. Do not use this on JSON dicts as Python does randomize the order of items in a dict. See the dataset in the previous example. Here the index value is selected to be stored in the link, going to the next item in the list.
 ```
 [{"key":"unixtime", "type":"timestamp"}],
@@ -85,7 +85,7 @@ With the following dataset:
 	</div>
 </div>
 ```
-##Example 3
+## Example 3
 Linking two tags as a name/value pair. The text content of the label tag is stored in lower-case and with the trailing ":" removed. The name definition seems on the wrong place as you would expect it in the `{"tag":"label"}` node_def. On thinking deeper you will realize that you're still in the parent node at that moment.
 ```
 [{"tag":"div", "attrs":{"class":null}},
@@ -119,7 +119,7 @@ On the following dataset:
     </div>
 </div>
 ```
-##Example 4
+## Example 4
 An example of using the "member-off" keyword. Any resulting value of this selection not in the **self.value_filters["channelid"]** list will result in the containing keynode being dumped. As this value is retrieved from a node way up the tree, covering multiple desired keynodes, it can not be used as a keynode. You can of cause filter the resulting data afterwards, but by doing this early, you reduce the amount of data retrieved and probably reduce on needed memory and time. 
 ```
 "key-path":[
@@ -138,7 +138,7 @@ An example of using the "member-off" keyword. Any resulting value of this select
 		{"path":"parent","attr":"class","split":[["\\s",0]],"member-off":"channelid"}],
 ```
 
-##Example 5
+## Example 5
 In case you have a list of keynodes divided into groups by intermediate nodes, you can select the last occurrence of that intermediate node with the "previous" and "last" keywords. Check this html code:
 ```
 <TABLE cellpadding="0" cellspacing="0" border="0">
@@ -200,7 +200,7 @@ And the following `data_def`:
 		{"tag":"a", "attr":"name", "replace":{"a":11,"b":11,"c":17,"d":17}, "last":""}]
 ]}
 ```
-##Example 6
+## Example 6
 An URL defenition
 ```
 {
@@ -219,7 +219,7 @@ An URL defenition
     }
 }
 ```
-##Example 7
+## Example 7
 Some Link data_defs.
 ```
 {
@@ -238,7 +238,7 @@ Some Link data_defs.
 }
 
 ```
-##Example 8
+## Example 8
 The add_on_link_functions used in tvgrabpyAPI.
 ```
 from DataTreeGrab import DataTreeShell, is_data_value, data_value

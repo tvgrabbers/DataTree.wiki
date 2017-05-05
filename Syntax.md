@@ -1,4 +1,4 @@
-#The syntax
+# The syntax
 * [[The Classes|syntax#the-classes]]  
   * [[DataTreeGrab.DATAtree()|syntax#datatreegrabdatatree]]  
   * [[DataTreeGrab.HTMLtree()|syntax#datatreegrabhtmltree]]  
@@ -14,9 +14,9 @@
   * [[DataTreeGrab.data_value()|syntax#datatreegrabdata_valuesearchpath-searchtree-dtype--none-default--none]]  
   * [[DataTreeGrab.extend_list()|syntax#datatreegrabextend_listbase_list-extend_list]]  
 
-##The classes
+## The classes
 
-####DataTreeGrab.DATAtree()
+#### DataTreeGrab.DATAtree()
 Options:
  * output=sys.stdout
  * warnaction = "default"
@@ -91,7 +91,7 @@ Calls the [[DataTreeGrab.is_data_value|Syntax#datatreegrabis_data_valuesearchpat
 ##### .data_value(searchpath, [dtype = None, default = None])  
 Calls the [[DataTreeGrab.data_value|Syntax#datatreegrab.data_valuesearchpath-searchtree-dtype--none-default--none]] function with the [[data_def|Glossary#data_def]] as searchtree 
 
-####DataTreeGrab.HTMLtree()
+#### DataTreeGrab.HTMLtree()
 Options:
  * data
  * autoclose_tags = []
@@ -111,7 +111,7 @@ The root node from where to build the tree
  * **[[.start_node|Glossary#start-node]]** = self.root  
 The node to start any search
 
-####DataTreeGrab.JSONtree()
+#### DataTreeGrab.JSONtree()
 Options:
  * data
  * output=sys.stdout
@@ -125,7 +125,7 @@ The root node from where to build the tree.
  * **[[.start_node|Glossary#start-node]]** = self.root  
 The node to start any search
 
-####DataTreeGrab.DATAnode()
+#### DataTreeGrab.DATAnode()
 Options:
  * dtree
  * parent = None
@@ -155,7 +155,7 @@ Retrieve the value for the [[final node_def|data_def_language#the-final-node_def
  * **.print_node**([print_all=False])  
 Used by the print_tree function and the show_result property
 
-####DataTreeGrab.HTMLnode()
+#### DataTreeGrab.HTMLnode()
 Options:
  * dtree
  * data = None
@@ -171,7 +171,7 @@ Attributes:
  * **.get_attribute**(name)
  * **.is_attribute**(name[, value = None])
 
-####DataTreeGrab.JSONnode()
+#### DataTreeGrab.JSONnode()
 Options:
  * dtree
  * data = None
@@ -187,9 +187,9 @@ Attributes:
  * **.get_child**(key)
  * **.match_node**([[node_def|Glossary#node_def]] = None, link_values = None, last_node_def = False])  
  
-####DataTreeGrab.NULLnode()
+#### DataTreeGrab.NULLnode()
 
-####DataTreeGrab.DataTreeShell()
+#### DataTreeGrab.DataTreeShell()
 Options:
  * [[data_def|Glossary#data_def]]
  * data = None
@@ -200,7 +200,7 @@ Options:
 This is a wrapper around [[HTMLtree|Syntax#datatreegrabhtmltree]] and [[JSONtree|Syntax#datatreegrabjsontree]]. It allows for extraction of an url, autodetects on whether the data is JSON or HTML and has functionality to further process the datalists coming out of the tree to a dict. Hereby you can combine multiple values, add your own functions etc. See also the [[DataTreeShell|DataTreeShell]] page.
 
 ## The functions
-####DataTreeGrab.version()
+#### DataTreeGrab.version()
 A function returning a tuple with:
  1. The name
  1. major version number
@@ -212,13 +212,13 @@ A function returning a tuple with:
 
 You can use it to check on the module version on initializing you script.
 
-####DataTreeGrab.is_data_value(searchpath, searchtree, [dtype = None, empty_is_false = False])
+#### DataTreeGrab.is_data_value(searchpath, searchtree, [dtype = None, empty_is_false = False])
 This function searches **searchtree** following the keywords in **searchpath**. **searchtree** is a dict/list tree like a **data_def**, **searchpath** is a list of string/integer keys. If the requested value exists it is checked on its type against **dtype**. If **dtype** is None any type suffices except a None/null value. If **empty_is_false** is set to True an empty string, list or dict is also seen as invalid. It returns either True or False. Next to valid Python types and classes as accepted by the python isinstance function **dtype** also accepts the strings "string" and "list". As of version 1.1.3 dtype can also be a tuple of multiple types and classes.
  * If dtype = float an int type will also give True. 
  * str, unicode or "string" will accept both str and unicode values
  * list, tuple or "list" will accept both list and tuple values
 
-####DataTreeGrab.data_value(searchpath, searchtree, [dtype = None, default = None])
+#### DataTreeGrab.data_value(searchpath, searchtree, [dtype = None, default = None])
 This function first calls the above function and on True will return the value. On False it will return **default** if set. Else if dtype = str, unicode, dict, list or tupple an empty string, dict or list is returned. It does NOT accept a tuple of values for dtype as a single value is needed to know what empty value to return!  
 **Be aware that a default of `None` means no default. So in case dtype being str, unicode, dict, list or tupple the implied default of `""`, `{}` or `[]` is returned!**  
 For instance: 
@@ -238,7 +238,7 @@ else:
     dversion = 0
 ```
 
-####DataTreeGrab.extend_list(base_list, extend_list)
+#### DataTreeGrab.extend_list(base_list, extend_list)
 Basicly this function will extend **base_list** with **extend_list** returning the result, but will also check a few things.
 * If **base_list** is not a list it will make it a list containing **base_list**.
 * if **extend_list** is not a list it will use append in stead of extend.
