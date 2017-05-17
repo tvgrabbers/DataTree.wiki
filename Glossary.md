@@ -168,6 +168,7 @@ An integer value in the root of the [[data_def|Glossary#data_def]] part of [[the
 An optional list in the root of the [[data_def|Glossary#data_def]] part of [[the data_def language URL extension|data_def_language#the-data_def-language-url-extension]]. It is used by function 11 and 14 to hold a list of the 7 weekdays starting with Monday to return when [[url-date-type|Glossary#url-date-type]] is set to 2. If it is empty the weeknumber is returned. It can also hold a different numbering. It has no default.
 #### value_def
 A [[path_def|Glossary#path_def]] at **["data"]["values"]** or **["data"]["iter"]["values"]** defining the data to extract for every [[key-node|Glossary#key-node]].  
+As of version 1.3.3 you can also use **["data"]["values2"]** or **["data"]["iter"]["values2"]** for a second instance with the incompatible **"node"** keyword, leaving the old [[path_def|Glossary#path_def]] in place for older DataTreeGrab instances.
 If you want to select independent data-values from the [[DATAtree|Glossary#datatree]] through the [[.find_data_value()|Syntax#find_data_valuepath_def-start_node--none-link--values--none]] function, the same syntax is used.
 #### value-filters
 An optional dict in the root of the [[data_def|Glossary#data_def]] extracted into the value_filters parameter of the [[DATAtree|Glossary#datatree]]. It can be used to through a [["member-off"|data_def_language#member-offvalue_filters-key-value]] statement to filter out invalid [[key-nodes|Glossary#key-node]]. It has no default.
