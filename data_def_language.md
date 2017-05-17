@@ -15,13 +15,14 @@
  ```data_value(path, page, list).sort(key=lambda l: (l[childkeys[0]], l[childkeys[1]], l[childkeys[2]]))```  
  It contains a list of sort-definition dicts, each containing two keywords like:  
 ```"sort":[{"path":["schedule"], "childkeys":["station","unixtime"]}],```  
-  * **"path"** being a list of keywords or indexes to follow to the target list  
-  * **"childkeys"** being a list of keys in the dicts contained in the list to be sorted. You can add a maximum of 3 keys.
+   * **"path"** being a list of keywords or indexes to follow to the target list  
+   * **"childkeys"** being a list of keys in the dicts contained in the list to be sorted. You can add a maximum of 3 keys.
    
  * **"init-path"** containing a [[path_def|Glossary#path_def]] (also called the [[init_def|Glossary#init_def]]) to the [[start-node|Glossary#start-node]]. If it results in more then one end-node, only the first one will be used.
  * **"iter"** containing a list of dicts with each a **"key-path"** and a **"values"** keyword. Can be omitted if only a single set is needed.
  * **"key-path"** containing a [[path_def|Glossary#path_def]] (also called the [[key_def|Glossary#key_def]]) to a set of [[key-nodes|Glossary#key-node]]
  * **"values"** containing a list of [[path_defs|Glossary#path_def]] (also each called a [[value_def|Glossary#value_def]]) to the data values to be linked to every [[key-node|Glossary#key-node]]. They are numberd from 1 up, with the [[key-node|Glossary#key-node]] itself being number 0. If it results in multiple end-values, they will be contained within a list.
+ * **"values2"** with version 1.3.3 the possibility to store node references is introduced. By using this to directly jump back to them, significant speed increase can be achieved. I have seen searches run more then 30% faster. Using this however makes your data_defs incompatible with older versions of DataTreeGrab. By leaving the old **"values"** tree intact and creating a new adapted **"values2"** tree, your data_def will run both with the newer and the older versions.
  * [["--remark--"|data_def_language#--remark--text]]  
 
 Next to the **"data"** keyword it can contain the following property values. They are used in several data manipulation functions:
@@ -84,7 +85,8 @@ During node selection you compare values in your DataTree to values given by you
  * Optional in case of the **[[index|data_def_language#indexvalue]]** keyword, the **"previous"** or **"next"** keyword, meaning to select all results with a lower or a higher index then the stored value. The content after the keyword is not used and ignored.  
 
 Of cause you can also use [[data manipulation statements|data_def_language#data-manipulation-statements]] next to the [[data extraction statements|data_def_language#data-extraction-statements]] from the [[final node_def|data_def_language#the-final-node_def]] syntax to adapt a value before storing it.  
-In case of HTML only text values are valid (except for indexes which are integers). It won give an error, but other kind of values simply won match. For JSON you can use any valid JSON datatype: (string, integer, float, boolean, null). Depending on where you use it of cause. A key for instance can only match an integer or string. Everywhere `<value>` or `<list of values>` is indicated you can use a **link** dict.
+In case of HTML only text values are valid (except for indexes which are integers). It won't give an error, but other kind of values simply won't match. For JSON you can use any valid JSON datatype: (string, integer, float, boolean, null). Depending on where you use it of cause. A key for instance can only match an integer or string. Everywhere `<value>` or `<list of values>` is indicated you can use a **link** dict.  
+Stored links in the **[[key_def|Glossary#key_def]]** are passed on to its **[[value_defs|Glossary#value_def]]** and from one **[[value_defs|Glossary#value_def]]** to the next.
 
 ### Generic keywords:
 #### "path":`<keyword>`
@@ -95,6 +97,7 @@ The result differs on whether you use it in an [[init_def|Glossary#init_def]], [
 Be aware of the difference between an HTMLtree and a JSONtree. As a JSON value can not contain children, the default start-point there is the containing dict/list, so you do not first go to the parent to access the siblings. In an HTMLtree you do first go to the parent to access the siblings. This is only relevant for the first [[node_def|Glossary#node_def]] in a [[value_def|Glossary#value_def]]
  * "root", jumping to the [[root-node|Glossary#root-node]].  
 This can be relevant where in JSON a main-list contains pointers to other data-lists. See [[Example 1|examples#example-1]]
+ * Any integer value used with the **[["node"|data_def_language#nodeinteger]]** keyword to store a link to a previously accessed **node**
 
 #### "index":`<value>`
 This can either contain an absolute [[child_index|Glossary#child_index]] value or a **[["link"|data_def_language#about-values]]** statement.  
@@ -102,6 +105,9 @@ This can either contain an absolute [[child_index|Glossary#child_index]] value o
 Be aware that the index value for a json dict has at present no real meaning as the json parser decodes it to a python dict, which has no predictable ordering. In the future an adapted json parser will be added that bypasses the python dict.
 
 See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]
+#### "node":`<integer>`
+Store a reference to every qualifying node under this number. If there is no node selection keyword present in the [[node_def|Glossary#node_def]], the current node is referenced. Use the **[["path"|data_def_language#pathkeyword]]** keyword with the integer value to jump back to this node instead of slowly crawling to it.  
+This keyword is introduced with version 1.3.3. Using it makes your data_def incompatible with older versions, but can increase speed significantly.
 #### "link":`<integer>`
 Store the value for every qualifying node under this number to be referenced later. If there is no node selection keyword present in the [[node_def|Glossary#node_def]], the value is extracted from the current node. Use [[data extraction|data_def_language#data-extraction-statements]] and [[data manipulation statements|data_def_language#data-manipulation-statements]] from the [[final node_def|data_def_language#the-final-node_def]] syntax to define the value to be stored. See [[Example 1|examples#example-1]] and [[Example 2|examples#example-2]]. You can use this stored value later on to select an **[[index|data_def_language#indexvalue]]**, **[[tag|data_def_language#tagvalue]]**, **[[key|data_def_language#keyvalue]]**, **[[attribute|data_def_language#attrsdictlistofdicts]]** or **[[childkey|data_def_language#childkeysdictlistofdicts]]** with this value.
 #### "name":`<dict>`
