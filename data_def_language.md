@@ -372,4 +372,4 @@ class DataTree(DataTreeShell):
  * **9**: Return the first not empty value in data
  * **10**: look for data[2] in list data[0] and return the corresponding value in list data[1], If not found return data[3] or None if absent
  * **11**: look for data[1] in the keys from dict data[0] and return the corresponding value
- * **12**: Remove data[1] from the string in data[0] if present and make sure it's unicode (**new in version 1.3.3** Previously present in tvgrabpyAPI as function 105)
+ * **12**: Remove data[1] from the string in data[0] if present and make sure it's unicode (**new in version 1.3.3**)
