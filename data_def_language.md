@@ -361,7 +361,7 @@ class DataTree(DataTreeShell):
 
 #### Available Link functions
  * **0**: Strip data[1] from the end of data[0] if present and make sure it's unicode
- * **1**: Strip data[1] from the start of data[0] if present and make sure it's unicode (new in version 1.3.3)
+ * **1**: Strip data[1] from the start of data[0] if present and make sure it's unicode (**new in version 1.3.3** Previously present in tvgrabpyAPI as function 109)
  * **2**: Concatenate string-parts in data and make sure it's unicode
  * **3**: Get 1 or more parts of a path in data[0]. data[1] is an integer or a list of integers pointing to the index(es) of the resulting list after the split. Concatenate the parts again with a "/".
  * **4**: Combine date value in data[0] with time value in data[1]. If data[0] is not a datetime.date object use self.current_date. data[2] must be an integer, but is currenrly not used. If data[3] is a time object and if when combined with data[0] lies before the above datetime.datetime object one day is added. (to correct for a possible midnight passing.)
@@ -372,4 +372,4 @@ class DataTree(DataTreeShell):
  * **9**: Return the first not empty value in data
  * **10**: look for data[2] in list data[0] and return the corresponding value in list data[1], If not found return data[3] or None if absent
  * **11**: look for data[1] in the keys from dict data[0] and return the corresponding value
- * **12**: Remove data[1] from the string in data[0] if present and make sure it's unicode (new in version 1.3.3)
+ * **12**: Remove data[1] from the string in data[0] if present and make sure it's unicode (**new in version 1.3.3** Previously present in tvgrabpyAPI as function 105)
